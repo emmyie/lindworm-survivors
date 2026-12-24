@@ -91,21 +91,22 @@ fn store(world: &World, name: &str) {
         let base = format!("{} {} {}", place(item.center), place(item.half), item.angle.raw());
         let color = item.color;
         let what = match item.look {
-            Look::Shape { form, corner, border, border_color } => {
+            Look::Shape { form, corner, border, border_color, .. } => {
                 format!("shape {base} {color:?} {form:?} {corner} {border} {border_color:?}")
             }
             Look::Sprite(it) => format!(
                 "sprite {base} {color:?} {} {} {} {} {}",
                 it.picture, it.columns, it.rows, it.number, it.flip
             ),
-            Look::Text(words, align) => {
-                let side = match align {
+            Look::Text(it) => {
+                let side = match it.align {
                     Align::Left => -1,
                     Align::Center => 0,
                     Align::Right => 1,
                 };
-                format!("text {base} {color:?} {side} {words}")
+                format!("text {base} {color:?} {side} {}", it.text)
             }
+            Look::Tiles(..) => unreachable!("this game has no maps"),
         };
         writeln!(lines, "{}", what.replace('\n', " ")).unwrap();
     }
