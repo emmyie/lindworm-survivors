@@ -28,7 +28,8 @@ From the research on Vampire Survivors and the games after it:
   Calm and pressure alternate. There is a limit on how many are alive at once.
 - **Power from both sides.** Mobs grow with time, and the player grows faster if the build
   is good.
-- **Always something left over.** Gold from a lost run still buys something.
+- **Always something left over.** Gold from a lost run still buys something. Besides what lies
+  on the ground, every full minute pays: 10, 15 or 25 gold, depending on the level.
 
 ## The run
 
@@ -58,6 +59,26 @@ Two charms have no evolution: Iron Mail and Four-Leaf Clover.
 | Trollwood | Vatte, night raven, wolf, wisp, troll | The Troll King |
 | The Barrows | Draugr, myling, gast, bone archer, barrow wight | The Barrow King |
 | Worm's Fell | Frost wolf, rime wisp, wormling, valravn, rime troll | The Lindworm |
+
+The barrows have walls above and below. The other two levels never end.
+
+## How hard it is
+
+A bot walks away from mobs and toward gems, and takes sensible cards. It is no good player,
+so it shows how levels and heroes compare, not how often a person wins. Two rules came out of
+measuring:
+
+- **A level begins with weak mobs, however late it comes.** The third one first began with mobs
+  that took five arrows. Nobody leveled up, and every run was lost after three minutes. Now
+  health starts low everywhere and grows faster in later levels. A test watches over it.
+- **A shop is measured by gold, not by percent.** The second life and the extra projectile
+  cost a third of everything and decide the most.
+
+| Level | Gold spent before | Runs that the bot wins, of 32 |
+|---|---|---|
+| Trollwood | 0 | 20 |
+| The Barrows | 1500 | 13 |
+| Worm's Fell | 3000 | 10 |
 
 ## How it is built
 

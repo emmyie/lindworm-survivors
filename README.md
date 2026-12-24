@@ -1,0 +1,66 @@
+# Lindworm Survivors
+
+A survivors-like made with the Lindworm engine. You only walk. Your weapons fight by
+themselves, and with every level you choose what to become. After ten minutes the boss comes.
+
+- **3 levels**, each with 5 kinds of mobs, a look, music and a boss of its own. Winning one
+  opens the next.
+- **6 heroes**, 5 of them for gold.
+- **10 weapons** with 7 levels, **12 charms** with 5 levels, and **10 evolutions**.
+- **14 upgrades** that stay for every run.
+- Everything works with keys, the mouse or a controller.
+
+## Play
+
+In the editor, open this folder and press F5. Without the editor, start one of these:
+
+- `exports/linux/lindworm-survivors`
+- `exports/windows/lindworm-survivors.exe`
+- `exports/web/index.html`, in a browser
+
+The editor forgets gold, upgrades and unlocked heroes and levels after every run. The
+exported games remember them. To try things out in the editor, set `test_gold` or
+`test_opens_all` on `Game` in the scene `main`, and take that back before you export.
+
+| | Keys | Controller |
+|---|---|---|
+| Walk, choose | W A S D or arrows | Left stick or D-pad |
+| Press | Enter or Space | A |
+| Take a card | 1 to 4 | |
+| Pause | Escape or P | Start |
+| Back | Escape or Backspace | B |
+
+## How a weapon evolves
+
+Bring it to level 7, own the charm that belongs to it, and open a chest. Elites
+carry chests. Every card names what belongs together, and so does the book of items.
+
+## Change things
+
+| What | Where |
+|---|---|
+| Mobs, bosses and heroes | `scenes/mobs`, `scenes/bosses`, `scenes/heroes` |
+| Waves, and how hard a level is | the objects in `scenes/levels` |
+| Weapons, charms and evolutions | the tables in `src/items.rs` |
+| Upgrades and their prices | `src/gifts.rs` |
+| Pictures | `tools/art`, then `python3 tools/make_pictures.py` |
+| Sounds and music | `tools/audio`, then `python3 tools/make_sounds.py` |
+
+The two scripts write over the files in `pictures` and `sounds`, so change either the script
+or the file, not both.
+
+## Test and measure
+
+`cargo test --release` takes a few seconds. These tools only run when they are asked for:
+
+```sh
+# 32 whole runs of the bot: level, runs, gold spent in the shop before, number of the hero
+BALANCE="levels/barrows 32 1500 0" cargo test --release tools::balance -- --ignored --nocapture
+# What each weapon does alone against a crowd
+cargo test --release tools::weapons -- --ignored --nocapture
+# A picture of a level after 5 and 45 seconds, without a window
+LOOK="levels/trollwood 1 5 45" cargo test --release tools::look -- --ignored
+python3 tools/look.py target/look/levels-trollwood-*.txt
+```
+
+The design, and why it is like this, is in `docs/DESIGN.md`.
