@@ -291,7 +291,9 @@ pub fn burn(world: &mut World) {
             Strike { weapon: patch.weapon, damage: patch.damage, ..Strike::default() },
         );
         let is_burning = patch.burns.run_every(fx!(0.35));
-        world.sprite[id].color = Color::WHITE.with_opacity((left * fx!(2.5)).min(fx!(0.9)));
+        // The fire around the hero is always there, and must not hide what is in it.
+        let most = if patch.around.is_some() { fx!(0.55) } else { fx!(0.9) };
+        world.sprite[id].color = Color::WHITE.with_opacity((left * fx!(2.5)).min(most));
         if !is_burning {
             continue;
         }
@@ -324,12 +326,8 @@ pub fn circle(world: &mut World) {
         let position = goal + angle.direction() * numbers.area;
         world.place[id].position = position;
         let push = angle.direction() * numbers.push;
-        let hit = Strike {
-            weapon: stone.weapon,
-            damage: numbers.damage,
-            push,
-            ..Strike::default()
-        };
+        let hit =
+            Strike { weapon: stone.weapon, damage: numbers.damage, push, ..Strike::default() };
         for near in grid.touching(position, fx!(0.55)) {
             let stone = &mut world.stone[id];
             if !stone.hits.contains(&near.id) {

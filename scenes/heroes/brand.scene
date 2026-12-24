@@ -1,6 +1,6 @@
 lindworm-scene 1
 
-object 13b4533d Brand
+object 56bff678 Brand
   place
   sprite
     picture brand.png
@@ -8,5 +8,5 @@ object 13b4533d Brand
   animation
     frames stand
   hero
-    max_health 85
+    max_health 95
     might 1.2

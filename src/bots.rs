@@ -30,7 +30,7 @@ fn choose(world: &World, menu: EntityId) -> Pad {
         return Pad::default();
     };
     let place = world.objects.place(&world.place, row).position;
-    let buttons: &[Button] = if world.tick % 20 == 0 { &[Button::MouseLeft] } else { &[] };
+    let buttons: &[Button] = if world.tick.is_multiple_of(20) { &[Button::MouseLeft] } else { &[] };
     world.press(buttons, place)
 }
 

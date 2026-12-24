@@ -114,7 +114,8 @@ pub fn update(world: &mut World) {
     }
     let is_clicked = use_mouse(world, menu, &rows);
     let is_awake = !world.menu[menu].wakes.is_running();
-    if is_awake && (is_clicked || world.keys.pressed("start")) {
+    let is_card = is_awake && use_numbers(world, menu, &rows);
+    if is_awake && (is_clicked || is_card || world.keys.pressed("start")) {
         press(world, menu);
     }
     let chosen = world.menu[menu].chosen;
@@ -315,6 +316,20 @@ fn use_mouse(world: &mut World, menu: EntityId, rows: &[EntityId]) -> bool {
     is_new && !is_on_bar
 }
 
+/// Chooses a card by its number. Returns whether one was.
+fn use_numbers(world: &mut World, menu: EntityId, rows: &[EntityId]) -> bool {
+    let keys = [Button::Digit1, Button::Digit2, Button::Digit3, Button::Digit4];
+    let Some(number) = keys.into_iter().position(|key| world.keys.pressed(key)) else {
+        return false;
+    };
+    let mut cards = rows.iter().filter(|row| world.row[**row].does == Does::TakeCard);
+    let card = cards.nth(number).copied();
+    if card.is_some() {
+        world.menu[menu].chosen = card;
+    }
+    card.is_some()
+}
+
 /// Whether the mouse is on a shape, or not further from it than `around`.
 fn is_mouse_over(world: &World, id: EntityId, around: Fx) -> bool {
     let way = world.mouse() - world.objects.place(&world.place, id).position;
@@ -332,6 +347,13 @@ fn drag(world: &mut World, row: EntityId) {
     let part = way / world.shape[bar].size.x + fx!(0.5);
     let steps = (part * Fx::int(most - least) + fx!(0.5)).floor();
     settings::set_tenths(world, does, least + steps);
+}
+
+/// Shows all rows of a new menu, which would only happen in the next tick otherwise.
+pub fn refresh(world: &mut World, menu: EntityId) {
+    for id in rows_of(world, menu) {
+        show(world, id, false);
+    }
 }
 
 /// Shows what is set, and whether the row is chosen.

@@ -23,12 +23,20 @@ fn look() {
     let level = words.next().unwrap();
     let seed = words.next().unwrap().parse().unwrap();
     let mut run = Run::new(seed, &scenes_at(level));
+    // With `UP`, the hero walks to the upper end instead of fighting.
+    let way = std::env::var("UP").is_ok().then_some(vec2!(0, 1));
     if std::env::var("SHOP").is_ok() {
-        buy_everything(&mut run.world, 100);
+        spend(&mut run.world, 20_000);
     }
     for second in words.map(|word| word.parse::<i32>().unwrap()) {
         while stage::seconds(&run.world) < second && run.world.results.ids().is_empty() {
-            run.step(steer(&run.world));
+            let pad = match way {
+                Some(way) if run.world.menu.ids().is_empty() => {
+                    run.world.act(&[], &[("move", way)], Vec2::ZERO)
+                }
+                _ => steer(&run.world),
+            };
+            run.step(pad);
         }
         store(&run.world, &format!("{}-{second}", level.replace('/', "-")));
     }
@@ -110,21 +118,27 @@ fn place(place: Vec2) -> String {
     format!("{} {}", place.x, place.y)
 }
 
-/// Fills this much of the shop, in hundredths.
-fn buy_everything(world: &mut World, part: i32) {
-    for gift in &gifts::GIFTS {
-        let level = (gift.most * part + 50) / 100;
-        save::set_number(world, &format!("gift {}", gift.key), level);
+/// Spends this much gold in the shop, always on what is cheapest. Returns what is left.
+fn spend(world: &mut World, mut gold: i32) -> i32 {
+    loop {
+        let offers = (0..gifts::GIFTS.len())
+            .filter_map(|gift| gifts::price(world, gift).map(|price| (price, gift)));
+        let Some((price, gift)) = offers.min().filter(|(price, _)| *price <= gold) else {
+            return gold;
+        };
+        gold -= price;
+        let level = gifts::level(world, gift) + 1;
+        save::set_number(world, &format!("gift {}", gifts::GIFTS[gift].key), level);
     }
 }
 
 /// How whole runs of the bot go. Set `BALANCE` to a level, the number of runs, how much
-/// of the shop was bought in hundredths, and the number of the hero, such as
-/// `levels/barrows 8 50 0`.
+/// gold was spent in the shop before, and the number of the hero, such as
+/// `levels/barrows 8 1500 0`.
 #[test]
 #[ignore = "only prints"]
 fn balance() {
-    let wanted = std::env::var("BALANCE").expect("set BALANCE, such as `levels/barrows 8 50 0`");
+    let wanted = std::env::var("BALANCE").expect("set BALANCE, such as `levels/barrows 8 1500 0`");
     let words: Vec<&str> = wanted.split_whitespace().collect();
     let number = |index: usize| words.get(index).map_or(0, |word| word.parse().unwrap());
     let (level, part, hero) = (words[0], number(2), number(3));
@@ -143,7 +157,7 @@ fn balance() {
 
 fn whole_run(level: &str, seed: u64, part: i32, hero: i32) -> String {
     let mut run = Run::new(seed, &scenes_at(level));
-    buy_everything(&mut run.world, part);
+    spend(&mut run.world, part);
     for (_, game) in run.world.game.iter_mut() {
         game.hero = hero;
     }
@@ -169,9 +183,8 @@ fn whole_run(level: &str, seed: u64, part: i32, hero: i32) -> String {
         }
         second = now;
         let weapons = arsenal::weapons(world).into_iter().map(|id| &world.weapon[id]);
-        let mut items: Vec<String> = weapons
-            .map(|it| format!("{:?}{}:{}k", it.item, it.level, it.done / 1000))
-            .collect();
+        let mut items: Vec<String> =
+            weapons.map(|it| format!("{:?}{}:{}k", it.item, it.level, it.done / 1000)).collect();
         let charms = arsenal::charms(world).into_iter().map(|id| &world.charm[id]);
         items.extend(charms.map(|charm| format!("{:?}{}", charm.item, charm.level)));
         last = format!("{} kills, {} gold: {}", it.kills, it.gold.floor(), items.join(" "));

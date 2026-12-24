@@ -343,6 +343,32 @@ def small_things():
     finish(c, (32, 39, 28, 3), "ribs")
 
 
+def wall():
+    """The side of a barrow: large stones, and earth on top of them."""
+    c = Canvas(96, 72)
+    random = np.random.default_rng(6)
+    c.fill(c.y > 0, (17, 15, 22))
+    stone = [ramp(it, 6) for it in (0x4E4C5A, 0x474553, 0x56545F)]
+    for row, (y, tall) in enumerate([(26, 15), (41, 15), (56, 15)]):
+        x = -(row % 2) * 12
+        while x < 96:
+            wide = [24, 24, 24, 24][random.integers(0, 4)]
+            colors = stone[random.integers(0, 3)]
+            for left in (x, x + 96) if x < 0 else (x,):
+                c.poly([(left + 1, y + 2), (left + 3, y), (left + wide - 3, y), (left + wide - 1, y + 3), (left + wide - 1, y + tall - 1), (left + 1, y + tall - 1)], colors, -0.02 * row)
+                c.line(left + 3, y, left + wide - 4, y, colors[4])
+            x += wide
+    for x in range(-6, 102, 7):
+        high = 8 + 4 * math.sin(x / 96 * 4 * math.pi)
+        c.blob(x, 22 - high * 0.3, 9, 9, ramp(0x39403A))
+    c.fill((c.y < 18) & (c.y > 0), (24, 27, 28))
+    for _ in range(60):
+        x, y = random.integers(0, 96), random.integers(2, 26)
+        c.line(x, y, x, y - 2, (62, 72, 58))
+    c.fill(c.y > 69, (17, 15, 22))
+    save("wall", c)
+
+
 def vignette():
     c = Canvas(320, 180)
     u, v = (c.x - 160) / 160, (c.y - 90) / 90
@@ -372,4 +398,5 @@ def draw():
     runestone("dark_runestone", 0x504E5E, (200, 130, 230), 0x4C5E48)
     runestone("snow_runestone", 0x5E6A88, (150, 210, 255), 0xD4E2F0)
     small_things()
+    wall()
     vignette()

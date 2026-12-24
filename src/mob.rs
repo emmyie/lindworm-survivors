@@ -105,7 +105,23 @@ pub struct Mob {
     pub bite: Timer,
 }
 
+/// Seconds until a mob can show the next hit.
+const FLASH: Fx = fx!(0.35);
+
 impl Mob {
+    /// Whoever is hit all the time only shows it now and then, or else there would be
+    /// nothing but a white shape.
+    fn show_hit(&mut self) {
+        if !self.flash.is_running() {
+            self.flash.start(FLASH);
+        }
+    }
+
+    /// Whether it is shown in white now.
+    pub fn is_white(&self) -> bool {
+        self.flash.left() > FLASH - fx!(0.08)
+    }
+
     pub fn is_harmless(&self) -> bool {
         self.leaves == Leaves::Treasure
     }
@@ -329,7 +345,7 @@ pub fn hit(world: &mut World, id: EntityId, strike: Strike) -> bool {
         return false;
     }
     if let Some(head) = mob.part_of {
-        world.mob[id].flash.start(fx!(0.08));
+        world.mob[id].show_hit();
         // Its scales are harder than its head.
         return hit(world, head, Strike { damage: strike.damage * fx!(0.6), ..strike });
     }
@@ -343,7 +359,7 @@ pub fn hit(world: &mut World, id: EntityId, strike: Strike) -> bool {
     let mob = &mut world.mob[id];
     let done = damage.min(mob.left);
     mob.left -= damage;
-    mob.flash.start(fx!(0.08));
+    mob.show_hit();
     if mob.weight > Fx::ZERO {
         // Elites are hard to push, and nobody can be thrown out of sight.
         let weight = if mob.is_elite { mob.weight * fx!(4) } else { mob.weight };
@@ -421,7 +437,7 @@ pub fn show(world: &mut World) {
         let feet = place.position.y - sprite.size.y * place.scale.y * fx!(0.42);
         sprite.order = layers::standing(feet, view);
         let is_cold = mob.frozen.is_running() || mob.slow.is_running();
-        let is_hit = mob.flash.is_running();
+        let is_hit = mob.is_white();
         sprite.color = match (mob.frozen.is_running(), is_cold) {
             _ if is_hit => Color::WHITE,
             (true, _) => Color::hex(0x6FA8FF),

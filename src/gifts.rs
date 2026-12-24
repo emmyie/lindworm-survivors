@@ -88,9 +88,9 @@ pub fn buy(world: &mut World, gift: usize) -> bool {
 
 /// Gives everything back for the gold that it cost.
 pub fn refund(world: &mut World) {
-    for gift in 0..GIFTS.len() {
+    for (gift, sold) in GIFTS.iter().enumerate() {
         let level = level(world, gift);
-        let paid: i32 = (1..=level).map(|level| GIFTS[gift].price * level).sum();
+        let paid: i32 = (1..=level).map(|level| sold.price * level).sum();
         save::add(world, save::GOLD, paid);
         save::set_number(world, &saved_as(gift), 0);
     }

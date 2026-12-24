@@ -1,86 +1,91 @@
 lindworm-scene 1
 
-object 3f757612 The Barrows
+object bef7b684 The Barrows
   stage
     boss bosses/barrow_king
-    damage 1.05
-    growth 0.17
+    damage 1.0
     health 1.0
     music barrows.ogg
     room 0 24
+    wage 15
 
-object a267895e Ground
-  in 3f757612
+object 08ae3ba7 Ground
+  in bef7b684
   ground
     tile land/ground_barrows
 
-object a8b19a03 Pillars
-  in 3f757612
+object 6a3c2e43 Pillars
+  in bef7b684
   decor
     chance 6
     scene land/pillar
 
-object 0869a377 Graves
-  in 3f757612
+object 227383ea Graves
+  in bef7b684
   decor
     chance 9
     scene land/grave
 
-object 63890085 Barrow stones
-  in 3f757612
+object 6c773b8a Barrow stones
+  in bef7b684
   decor
     chance 3
     scene land/barrow_stone
 
-object 668cf7cb Dead trees
-  in 3f757612
+object baf86c10 Dead trees
+  in bef7b684
   decor
     chance 3
     scene land/dead_tree
 
-object 126c2d1d Runestones
-  in 3f757612
+object ec73a5c4 Runestones
+  in bef7b684
   decor
     chance 1
     scene land/dark_runestone
 
-object 79d45873 Skulls
-  in 3f757612
+object 7d6858e3 Skulls
+  in bef7b684
   decor
     chance 4
     scene land/skulls
 
-object bd2fd621 Candles
-  in 3f757612
+object 976a9e13 Candles
+  in bef7b684
   decor
     chance 4
     scene land/candles
 
-object e60ab67d Lanterns
-  in 3f757612
+object a90781e9 Lanterns
+  in bef7b684
   lanterns
     scene mobs/brazier
 
-object df818af1 Weather
-  in 3f757612
+object 44bf3278 Weather
+  in bef7b684
   weather
     count 26
     flake land/mote
     swing 0.5
     wind -0.4 0.3
 
-object a74a2487 Waves
+object 541f07af Walls
+  in bef7b684
+  wall
+    scene land/wall
 
-object 06894b51 0:00 draugr
-  in a74a2487
+object b0d3ed12 Waves
+
+object 2324b924 0:00 draugr
+  in b0d3ed12
   wave
     count 14
     every 1.0
     mob mobs/draugr
     to 70
 
-object 243bc8d1 0:55 draugr
-  in a74a2487
+object 6b6dd733 0:55 draugr
+  in b0d3ed12
   wave
     count 28
     every 0.6
@@ -88,8 +93,8 @@ object 243bc8d1 0:55 draugr
     mob mobs/draugr
     to 180
 
-object 117cc98f 1:15 myling
-  in a74a2487
+object a0cf0900 1:15 myling
+  in b0d3ed12
   wave
     count 8
     every 1.4
@@ -97,16 +102,16 @@ object 117cc98f 1:15 myling
     mob mobs/myling
     to 190
 
-object 461bdeb5 1:40 myling flock
-  in a74a2487
+object 3d0ba9b9 1:40 myling flock
+  in b0d3ed12
   wave
     count 12
     from 100
     mob mobs/myling
     shape Flock
 
-object 1b57370f 2:05 draugr elite
-  in a74a2487
+object cf80a1ff 2:05 draugr elite
+  in b0d3ed12
   wave
     count 1
     from 125
@@ -114,8 +119,8 @@ object 1b57370f 2:05 draugr elite
     mob mobs/draugr
     shape Elite
 
-object ccbaa5f2 2:20 bone archer
-  in a74a2487
+object 167f821a 2:20 bone archer
+  in b0d3ed12
   wave
     count 5
     every 2.8
@@ -123,25 +128,25 @@ object ccbaa5f2 2:20 bone archer
     mob mobs/bone_archer
     to 260
 
-object 68faa8b0 3:00 draugr
-  in a74a2487
+object e5ac55e3 3:00 draugr
+  in b0d3ed12
   wave
-    count 42
-    every 0.45
+    count 34
+    every 0.5
     from 180
     mob mobs/draugr
     to 310
 
-object f9607883 2:50 myling flock
-  in a74a2487
+object f2cf961c 2:50 myling flock
+  in b0d3ed12
   wave
     count 18
     from 170
     mob mobs/myling
     shape Flock
 
-object fbb3494a 3:25 bone archer elite
-  in a74a2487
+object e8dc7c36 3:25 bone archer elite
+  in b0d3ed12
   wave
     count 1
     from 205
@@ -149,42 +154,42 @@ object fbb3494a 3:25 bone archer elite
     mob mobs/bone_archer
     shape Elite
 
-object e252d246 3:20 gast
-  in a74a2487
+object 3f31405e 3:35 gast
+  in b0d3ed12
   wave
-    count 8
-    every 2
-    from 200
+    count 6
+    every 2.4
+    from 215
     mob mobs/gast
     to 340
 
-object 898e4f50 3:55 draugr circle
-  in a74a2487
+object 81e79a21 3:55 draugr circle
+  in b0d3ed12
   wave
     count 24
     from 235
     mob mobs/draugr
     shape Circle
 
-object 1d0373e5 4:00 myling
-  in a74a2487
+object 1ee68903 4:10 myling
+  in b0d3ed12
   wave
-    count 26
-    every 0.6
-    from 240
+    count 18
+    every 0.7
+    from 250
     mob mobs/myling
     to 370
 
-object 4d982615 4:35 gast flock
-  in a74a2487
+object 0e322f0f 4:35 gast flock
+  in b0d3ed12
   wave
     count 10
     from 275
     mob mobs/gast
     shape Flock
 
-object 452308d6 4:45 gast elite
-  in a74a2487
+object 51c1a417 4:45 gast elite
+  in b0d3ed12
   wave
     count 1
     from 285
@@ -192,8 +197,8 @@ object 452308d6 4:45 gast elite
     mob mobs/gast
     shape Elite
 
-object f65c7dee 5:10 draugr
-  in a74a2487
+object 86dc5f5c 5:10 draugr
+  in b0d3ed12
   wave
     count 60
     every 0.3
@@ -201,8 +206,8 @@ object f65c7dee 5:10 draugr
     mob mobs/draugr
     to 440
 
-object 0bfd729f 5:10 barrow wight
-  in a74a2487
+object 9bf824ba 5:10 barrow wight
+  in b0d3ed12
   wave
     count 4
     every 4
@@ -210,8 +215,8 @@ object 0bfd729f 5:10 barrow wight
     mob mobs/barrow_wight
     to 460
 
-object ea933781 5:30 bone archer
-  in a74a2487
+object 3c86ef9b 5:30 bone archer
+  in b0d3ed12
   wave
     count 10
     every 2
@@ -219,16 +224,16 @@ object ea933781 5:30 bone archer
     mob mobs/bone_archer
     to 480
 
-object 8012bbdc 5:50 myling circle
-  in a74a2487
+object c8021200 5:50 myling circle
+  in b0d3ed12
   wave
     count 34
     from 350
     mob mobs/myling
     shape Circle
 
-object 83a11c7a 6:10 barrow wight elite
-  in a74a2487
+object 5e1e2fb9 6:10 barrow wight elite
+  in b0d3ed12
   wave
     count 1
     from 370
@@ -236,24 +241,24 @@ object 83a11c7a 6:10 barrow wight elite
     mob mobs/barrow_wight
     shape Elite
 
-object f9b82776 6:20 gast
-  in a74a2487
+object 023ceb13 6:20 gast
+  in b0d3ed12
   wave
     count 18
     from 380
     mob mobs/gast
     to 540
 
-object 2569ef89 6:55 gast flock
-  in a74a2487
+object 6deaf257 6:55 gast flock
+  in b0d3ed12
   wave
     count 16
     from 415
     mob mobs/gast
     shape Flock
 
-object 701395a6 7:10 myling
-  in a74a2487
+object 6fe10c30 7:10 myling
+  in b0d3ed12
   wave
     count 40
     every 0.35
@@ -261,8 +266,8 @@ object 701395a6 7:10 myling
     mob mobs/myling
     to 560
 
-object 7d84dc2a 7:25 draugr elite
-  in a74a2487
+object c38f8bfa 7:25 draugr elite
+  in b0d3ed12
   wave
     count 1
     from 445
@@ -270,8 +275,8 @@ object 7d84dc2a 7:25 draugr elite
     mob mobs/draugr
     shape Elite
 
-object 62f4722d 7:40 barrow wight
-  in a74a2487
+object 29a0eb6f 7:40 barrow wight
+  in b0d3ed12
   wave
     count 9
     every 2.5
@@ -279,16 +284,16 @@ object 62f4722d 7:40 barrow wight
     mob mobs/barrow_wight
     to 600
 
-object c71ed51a 7:55 draugr circle
-  in a74a2487
+object d8c6bad2 7:55 draugr circle
+  in b0d3ed12
   wave
     count 46
     from 475
     mob mobs/draugr
     shape Circle
 
-object f70c63ec 8:10 draugr
-  in a74a2487
+object a564734e 8:10 draugr
+  in b0d3ed12
   wave
     count 80
     every 0.18
@@ -296,8 +301,8 @@ object f70c63ec 8:10 draugr
     mob mobs/draugr
     to 600
 
-object 7289f8ac 8:35 barrow wight elite
-  in a74a2487
+object ad06ece5 8:35 barrow wight elite
+  in b0d3ed12
   wave
     count 1
     from 515
@@ -305,16 +310,16 @@ object 7289f8ac 8:35 barrow wight elite
     mob mobs/barrow_wight
     shape Elite
 
-object c77e2259 8:50 myling flock
-  in a74a2487
+object e66b9823 8:50 myling flock
+  in b0d3ed12
   wave
     count 40
     from 530
     mob mobs/myling
     shape Flock
 
-object 5f4a3f3b 9:25 gast elite
-  in a74a2487
+object 95fe4e87 9:25 gast elite
+  in b0d3ed12
   wave
     count 1
     from 565
@@ -322,16 +327,16 @@ object 5f4a3f3b 9:25 gast elite
     mob mobs/gast
     shape Elite
 
-object edf8ae1a 9:35 barrow wight circle
-  in a74a2487
+object 716d3f2f 9:35 barrow wight circle
+  in b0d3ed12
   wave
     count 8
     from 575
     mob mobs/barrow_wight
     shape Circle
 
-object 104d6217 8:40 bone archer
-  in a74a2487
+object 8dea7db6 8:40 bone archer
+  in b0d3ed12
   wave
     count 14
     every 1.2
@@ -339,8 +344,8 @@ object 104d6217 8:40 bone archer
     mob mobs/bone_archer
     to 600
 
-object 69129531 10:12 draugr
-  in a74a2487
+object 58a0bd1c 10:12 draugr
+  in b0d3ed12
   wave
     count 10
     every 1.2

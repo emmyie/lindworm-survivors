@@ -1,6 +1,6 @@
 lindworm-scene 1
 
-object 3e5f26da Frost wolf
+object e4430087 Frost wolf
   place
   sprite
     picture frost_wolf.png
@@ -10,7 +10,7 @@ object 3e5f26da Frost wolf
   mob
     damage 11
     every 3.5
-    health 30
+    health 26
     radius 0.6
     smoke b8cce0
     speed 3.1

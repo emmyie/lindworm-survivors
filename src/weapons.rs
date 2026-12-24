@@ -7,7 +7,7 @@ use crate::arsenal;
 use crate::grid::{Grid, Near};
 use crate::items::{Item, Numbers};
 use crate::mob::{self, Strike};
-use crate::shot::{Aura, Bird, Blast, Flight, Patch, Stone};
+use crate::shot::{Aura, Bird, Blast, Patch, Stone};
 use crate::stats::Stats;
 use crate::{World, effects, hero, layers, stage, stats};
 
@@ -156,9 +156,7 @@ fn whirl(world: &mut World, fight: &Fight, weapon: EntityId, numbers: &Numbers) 
     let first = world.random.below(360) as i32;
     for number in 0..numbers.count {
         let way = Angle::degrees(first + 360 * number / numbers.count).direction();
-        let id = send(world, "shots/axe", weapon, numbers, (fight.hero, way * numbers.speed));
-        world.shot[id].flight = Flight::Spiral;
-        world.sprite[id].color = Color::hex(0xFF9A7A);
+        let id = send(world, "shots/oath", weapon, numbers, (fight.hero, way * numbers.speed));
         world.place[id].scale = Vec2::new(numbers.area, numbers.area);
     }
     sound(world, "axe.wav", fx!(0.6));
@@ -202,12 +200,8 @@ fn cut(world: &mut World, fight: &Fight, weapon: EntityId, numbers: &Numbers) {
     let mut count = 0;
     for near in fight.grid.touching(fight.hero, radius) {
         let push = (near.position - fight.hero).normalized_or(vec2!(1, 0)) * numbers.push;
-        let hit = Strike {
-            weapon: Some(weapon),
-            damage: numbers.damage,
-            push,
-            ..Strike::default()
-        };
+        let hit =
+            Strike { weapon: Some(weapon), damage: numbers.damage, push, ..Strike::default() };
         mob::hit(world, near.id, hit);
         count += i32::from(near.is_enemy);
     }
@@ -237,10 +231,9 @@ fn lay_stones(world: &mut World, weapon: EntityId, numbers: &Numbers) {
         let id = world.add_scene(scene, position);
         let life = Timer::of(numbers.lasts);
         let count = numbers.count;
-        world.stone.set(
-            id,
-            Stone { weapon: Some(weapon), number, count, life, ..Stone::default() },
-        );
+        world
+            .stone
+            .set(id, Stone { weapon: Some(weapon), number, count, life, ..Stone::default() });
     }
     sound(world, "cast.wav", fx!(0.3));
 }
@@ -264,12 +257,8 @@ fn strike(world: &mut World, fight: &Fight, weapon: EntityId, numbers: &Numbers)
     effects::ring(world, position, radius, Color::hex(0xBFD8FF));
     for near in fight.grid.touching(position, radius) {
         let push = (near.position - position).normalized_or(vec2!(0, 1)) * numbers.push;
-        let hit = Strike {
-            weapon: Some(weapon),
-            damage: numbers.damage,
-            push,
-            ..Strike::default()
-        };
+        let hit =
+            Strike { weapon: Some(weapon), damage: numbers.damage, push, ..Strike::default() };
         mob::hit(world, near.id, hit);
     }
     sound(world, "thunder.wav", fx!(0.3));
@@ -317,9 +306,7 @@ fn freeze(world: &mut World, fight: &Fight, weapon: EntityId, numbers: &Numbers)
     let Some(target) = fight.seen.first() else { return };
     // It does not reach further.
     let reach = numbers.speed * numbers.lasts + fx!(1);
-    if !target.position.is_within(reach, fight.hero)
-        || !use_it(world, weapon, numbers.cooldown)
-    {
+    if !target.position.is_within(reach, fight.hero) || !use_it(world, weapon, numbers.cooldown) {
         return;
     }
     let way = (target.position - fight.hero).normalized_or(vec2!(1, 0));
@@ -397,12 +384,8 @@ fn sting(world: &mut World, fight: &Fight, weapon: EntityId, numbers: &Numbers) 
     let mut fallen = 0;
     for near in fight.grid.touching(fight.hero, numbers.area) {
         let push = (near.position - fight.hero).normalized_or(vec2!(1, 0)) * numbers.push;
-        let hit = Strike {
-            weapon: Some(weapon),
-            damage: numbers.damage,
-            push,
-            ..Strike::default()
-        };
+        let hit =
+            Strike { weapon: Some(weapon), damage: numbers.damage, push, ..Strike::default() };
         fallen += i32::from(mob::hit(world, near.id, hit) && near.is_enemy);
     }
     if is_evolved {

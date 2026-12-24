@@ -1,6 +1,6 @@
 lindworm-scene 1
 
-object 7128bffb Wormling
+object dfeeb609 Wormling
   place
   sprite
     picture wormling.png
@@ -9,7 +9,7 @@ object 7128bffb Wormling
     frames walk
   mob
     damage 10
-    health 26
+    health 18
     radius 0.55
     smoke 5e9a86
     speed 2.5

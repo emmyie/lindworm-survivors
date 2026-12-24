@@ -17,6 +17,16 @@ pub struct Ground {
     pub size: i32,
 }
 
+/// The upper and the lower end of a level that has one. Its pieces are placed side by side.
+#[derive(Component)]
+pub struct Wall {
+    pub scene: SceneFile,
+    /// The width of a piece, in units.
+    #[default(6)]
+    #[range(1..=64)]
+    pub size: i32,
+}
+
 /// Something that stands around in a level, such as a tree. A level has several.
 #[derive(Component)]
 pub struct Decor {
@@ -36,6 +46,15 @@ pub struct Placed {
     pub row: i32,
     #[hidden]
     pub is_tile: bool,
+}
+
+/// One piece of a wall.
+#[derive(Component)]
+pub struct Piece {
+    #[hidden]
+    pub column: i32,
+    #[hidden]
+    pub is_upper: bool,
 }
 
 /// Nobody can walk through it, except for those that fly.
@@ -86,6 +105,38 @@ pub fn lay(world: &mut World) {
     for (column, row) in around(view, PLACE, vec2!(29, 17)) {
         if !there.contains(&(column, row)) {
             plant(world, &decor, column, row);
+        }
+    }
+}
+
+/// Adds the pieces of the walls that can be seen, and removes the others.
+pub fn wall(world: &mut World) {
+    let view = stage::view(world);
+    let room = stage::room(world).y;
+    for wall in world.wall.ids() {
+        let Wall { scene, size } = world.wall[wall].clone();
+        let mut there = Vec::new();
+        for (id, piece) in world.piece.iter() {
+            if (world.place[id].position.x - view.x).abs() > fx!(34) {
+                world.objects.remove(id);
+            } else {
+                there.push((piece.column, piece.is_upper));
+            }
+        }
+        let first = (view.x - fx!(26)).floor().div_euclid(size);
+        let last = (view.x + fx!(26)).floor().div_euclid(size);
+        for (column, is_upper) in (first..=last).flat_map(|it| [(it, true), (it, false)]) {
+            if there.contains(&(column, is_upper)) {
+                continue;
+            }
+            let id = world.add_scene(scene.clone(), Vec2::ZERO);
+            let half = world.sprite[id].size.y * fx!(0.5);
+            // The feet of whoever stands at the lower one can still be seen.
+            let y = if is_upper { room + half - fx!(0.6) } else { -room - half - fx!(0.7) };
+            let x = Fx::int(column * size) + Fx::ratio(size, 2);
+            world.place[id].position = Vec2::new(x, y);
+            world.sprite[id].order = if is_upper { layers::FLOOR + 50 } else { 450 };
+            world.piece.set(id, Piece { column, is_upper });
         }
     }
 }
@@ -183,7 +234,8 @@ pub fn show(world: &mut World) {
 
 /// The middle and the size of everything solid.
 pub fn solids(world: &World) -> Vec<(Vec2, Fx)> {
-    let place = |(id, solid): (EntityId, &Solid)| (world.place[id].position + solid.at, solid.radius);
+    let place =
+        |(id, solid): (EntityId, &Solid)| (world.place[id].position + solid.at, solid.radius);
     world.solid.iter().map(place).collect()
 }
 

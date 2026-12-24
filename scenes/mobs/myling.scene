@@ -1,6 +1,6 @@
 lindworm-scene 1
 
-object a01dd23e Myling
+object ba4fe011 Myling
   place
   sprite
     picture myling.png
@@ -11,6 +11,6 @@ object a01dd23e Myling
     health 8
     radius 0.42
     smoke 8fb4c8
-    speed 3.7
+    speed 3.35
     ways Weave
     weight 0.8

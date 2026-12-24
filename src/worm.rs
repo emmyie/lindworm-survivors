@@ -138,7 +138,7 @@ fn steer(world: &mut World, id: EntityId, goal: Vec2, is_angry: bool) {
     }
     world.place[id].position = next;
     world.place[id].angle = world.worm[id].heading;
-    if !world.mob[id].flash.is_running() {
+    if !world.mob[id].is_white() {
         let is_open = matches!(world.worm[id].act, CHARGES | SPITS);
         world.animation[id].play(if is_open { "aim" } else { "walk" });
     }

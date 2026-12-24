@@ -33,8 +33,8 @@ mod stats;
 #[cfg(test)]
 mod tests;
 mod ui;
-mod weather;
 mod weapons;
+mod weather;
 mod worm;
 
 lindworm::project! {
@@ -45,6 +45,8 @@ lindworm::project! {
         stage: stage::Stage,
         wave: stage::Wave,
         ground: prop::Ground,
+        wall: prop::Wall,
+        piece: prop::Piece,
         decor: prop::Decor,
         lanterns: prop::Lanterns,
         placed: prop::Placed,
@@ -90,6 +92,7 @@ lindworm::project! {
         game::show_title,
         stage::begin,
         prop::lay,
+        prop::wall,
         prop::light,
         hero::walk,
         stage::update,

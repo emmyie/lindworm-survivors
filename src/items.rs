@@ -217,9 +217,9 @@ static LEVELS: [Weapon; 10] = [
     // Ember Flask
     weapon(
         Numbers {
-            damage: fx!(5),
-            cooldown: fx!(3.2),
-            area: fx!(1.35),
+            damage: fx!(6),
+            cooldown: fx!(2.7),
+            area: fx!(1.55),
             lasts: fx!(3),
             push: fx!(0),
             ..BASE
@@ -299,7 +299,7 @@ static LEVELS: [Weapon; 10] = [
     ),
     // Nettle Wreath
     weapon(
-        Numbers { damage: fx!(4), cooldown: fx!(0.45), area: fx!(2), push: fx!(1.5), ..BASE },
+        Numbers { damage: fx!(5), cooldown: fx!(0.45), area: fx!(2.4), push: fx!(2), ..BASE },
         "ring",
         [
             &[Area(25)],
@@ -307,7 +307,7 @@ static LEVELS: [Weapon; 10] = [
             &[Area(25)],
             &[Damage(2), Sooner(88)],
             &[Area(30)],
-            &[Damage(4)],
+            &[Damage(5)],
         ],
     ),
 ];
@@ -348,14 +348,7 @@ static EVOLVED: [Numbers; 10] = [
         push: fx!(6),
     },
     // Mjolnir
-    Numbers {
-        damage: fx!(120),
-        cooldown: fx!(1.1),
-        count: 8,
-        area: fx!(2),
-        push: fx!(2),
-        ..BASE
-    },
+    Numbers { damage: fx!(120), cooldown: fx!(1.1), count: 8, area: fx!(2), push: fx!(2), ..BASE },
     // Muspel Fire
     Numbers {
         damage: fx!(22),
@@ -545,7 +538,8 @@ impl Item {
             Area(_) => "Larger.".to_owned(),
             Sooner(left) => format!("Ready {} percent sooner.", 100 - left),
             Longer(_) => "Lasts longer.".to_owned(),
-            Pierce(_) => "Goes through one more mob.".to_owned(),
+            Pierce(1) => "Goes through one more mob.".to_owned(),
+            Pierce(more) => format!("Goes through {more} more mobs."),
         });
         words.collect::<Vec<_>>().join(" ")
     }

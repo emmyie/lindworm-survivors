@@ -165,11 +165,13 @@ def flying():
     c.poly([(16, 1), (23.6, 5.5), (16, 10)], ramp(0xFFF2B8), 0.3)
     save("light_arrow", c.glow((255, 200, 90), 2, 130))
 
-    c = Canvas(24, 24)
-    c.limb(6, 21, 14, 4, 1.4, 1.4, WOOD)
-    c.poly([(11, 3), (20, 2), (22, 13), (15, 11), (10, 10)], STEEL, 0.05)
-    c.poly([(9, 4), (3, 6), (4, 12), (8, 11)], STEEL, -0.05)
-    save("axe", c.outline())
+    for name, steel in [("axe", STEEL), ("oath", ramp(0xF0685A))]:
+        c = Canvas(28, 28)
+        c.limb(8, 23, 16, 6, 1.4, 1.4, WOOD)
+        c.poly([(13, 5), (22, 4), (24, 15), (17, 13), (12, 12)], steel, 0.05)
+        c.poly([(11, 6), (5, 8), (6, 14), (10, 13)], steel, -0.05)
+        c.outline()
+        save(name, c if name == "axe" else c.glow((255, 110, 80), 2, 130))
 
     c = Canvas(18, 11)
     c.poly([(1, 5.5), (6, 1.4), (17, 5.5), (6, 9.6)], ICE, 0.12)

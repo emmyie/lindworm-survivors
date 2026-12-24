@@ -39,7 +39,8 @@ pub fn of(world: &World, hero: EntityId) -> Stats {
     let one = Fx::ONE;
     let health = Fx::int(hero.max_health + 10 * gift(gifts::HEALTH));
     Stats {
-        might: hero.might * (one + percent(5, gift(gifts::MIGHT)) + percent(10, charm(Item::Whetstone))),
+        might: hero.might
+            * (one + percent(5, gift(gifts::MIGHT)) + percent(10, charm(Item::Whetstone))),
         cooldown: hero.cooldown
             * (one - percent(3, gift(gifts::HASTE)) - percent(7, charm(Item::MoonDial))),
         area: hero.area * (one + percent(5, gift(gifts::AREA)) + percent(10, charm(Item::Amber))),

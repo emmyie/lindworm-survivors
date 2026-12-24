@@ -115,7 +115,8 @@ fn show_boss(world: &mut World, hud: &Hud) {
     let Some(boss) = boss else { return };
     let mob = &world.mob[boss];
     // Whole numbers reach further than an `Fx`.
-    let part = Fx::ratio((i64::from(mob.left.max(0)) * 1000 / i64::from(mob.health.max(1))) as i32, 1000);
+    let part =
+        Fx::ratio((i64::from(mob.left.max(0)) * 1000 / i64::from(mob.health.max(1))) as i32, 1000);
     let name = world.objects.name(boss).to_owned();
     write(world, hud.boss_name, name);
     fill(world, hud.boss_bar, hud.boss_fill, part);

@@ -1,0 +1,12 @@
+lindworm-scene 1
+
+object 395c8400 Oath axe
+  place
+  sprite
+    order 500
+    picture oath.png
+    size 1.75 1.75
+  shot
+    flight Spiral
+    radius 0.7
+    spin 900

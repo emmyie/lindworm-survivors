@@ -120,7 +120,7 @@ pub fn update(world: &mut World) {
             sprite.color = sprite.color.with_opacity(opacity);
         }
         let animation = if world.boss[id].act == AIMS { "aim" } else { "walk" };
-        if !world.mob[id].flash.is_running() {
+        if !world.mob[id].is_white() {
             world.animation[id].play(animation);
         }
     }
@@ -182,7 +182,9 @@ fn finish(world: &mut World, id: EntityId, way: Vec2, is_angry: bool) {
             world.place[id].position = new;
             blades(world, new, -way, &throws, if is_angry { 9 } else { 5 });
         }
-        (Kind::King, AIMS, 2) => blades(world, position, way, &throws, if is_angry { 11 } else { 7 }),
+        (Kind::King, AIMS, 2) => {
+            blades(world, position, way, &throws, if is_angry { 11 } else { 7 })
+        }
         (Kind::King, AIMS, _) => {
             helpers(world, id, if is_angry { 16 } else { 10 });
             circle(world, position, &throws, if is_angry { 16 } else { 10 });

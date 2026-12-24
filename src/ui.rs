@@ -44,6 +44,7 @@ pub fn open(world: &mut World, scene: &str) -> EntityId {
                 text.order += base;
             }
         }
+        menu::refresh(world, id);
     }
     id
 }

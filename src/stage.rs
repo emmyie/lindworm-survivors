@@ -51,6 +51,10 @@ pub struct Stage {
     #[default(1)]
     #[range(0.1..=20)]
     pub health: Fx,
+    /// Gold for every full minute, so that no run is for nothing.
+    #[default(10)]
+    #[range(0..=1000)]
+    pub wage: i32,
     /// How much of their health mobs get on top with every minute.
     #[default(0.15)]
     #[range(0..=2)]
@@ -175,7 +179,9 @@ pub fn begin(world: &mut World) {
     let room = world.stage[id].room;
     for (_, camera) in world.camera.iter_mut() {
         camera.follow = Some(hero);
-        camera.area = Vec2::new(room.x * fx!(2), room.y * fx!(2));
+        // A bit of what is outside can be seen, so that the hero is never below the display.
+        let around = |half: Fx| if half > Fx::ZERO { half * fx!(2) + fx!(7) } else { half };
+        camera.area = Vec2::new(around(room.x), around(room.y));
     }
     hud::begin(world, hero);
     let music = Sound { volume: fx!(0.5), ..Sound::of(world.stage[id].music.clone()) };
@@ -194,7 +200,12 @@ pub fn update(world: &mut World) {
         return;
     }
     stage.ticks += 1;
-    let (ticks, length) = (stage.ticks, stage.length);
+    let (ticks, length, wage) = (stage.ticks, stage.length, stage.wage);
+    if ticks % 3600 == 0
+        && let Some(hero) = hero::find(world)
+    {
+        world.hero[hero].gold += Fx::int(wage);
+    }
     if ticks == length * 60 {
         call_boss(world, id);
     }
@@ -344,6 +355,11 @@ pub fn keep_inside(world: &World, position: Vec2, radius: Fx) -> Vec2 {
         if half <= Fx::ZERO { value } else { value.clamp(radius - half, half - radius) }
     };
     Vec2::new(keep(position.x, stage.room.x), keep(position.y, stage.room.y))
+}
+
+/// Half of the width and height of the level. With 0, there is no end.
+pub fn room(world: &World) -> Vec2 {
+    get(world).map_or(Vec2::ZERO, |stage| stage.room)
 }
 
 /// Throws back and hurts everyone close to a place.

@@ -1,6 +1,6 @@
 lindworm-scene 1
 
-object 7f29bd8f Ice lantern
+object 03b485a2 Ice lantern
   place
   sprite
     picture ice_lantern.png

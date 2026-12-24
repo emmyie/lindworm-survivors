@@ -1,0 +1,7 @@
+lindworm-scene 1
+
+object abd9d51b Barrow wall
+  place
+  sprite
+    picture wall.png
+    size 6.0 4.5
