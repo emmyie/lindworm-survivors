@@ -15,12 +15,19 @@ themselves, and with every level you choose what to become. After ten minutes th
 
 ## Play
 
+Download it for [Linux](https://github.com/emmyie/lindworm-survivors/releases/latest/download/lindworm-survivors-linux.tar.gz),
+[Windows](https://github.com/emmyie/lindworm-survivors/releases/latest/download/lindworm-survivors-windows.zip)
+or the [web](https://github.com/emmyie/lindworm-survivors/releases/latest/download/lindworm-survivors-web.zip),
+and unpack it. The web version is a single page that opens in a browser.
+
+To open the game in the editor:
+
 1. Install [Rust](https://rustup.rs) and the editor of
    [Lindworm 0.1.5](https://github.com/emmyie/Lindworm/releases/tag/v0.1.5).
 2. Clone this repository, open its folder in the editor, and press F5. The editor also
    corrects the path to the engine in `Cargo.toml`, which `cargo test` needs.
 
-To play without the editor, press Ctrl E in it to export the game. Then start one of these:
+To export it yourself, press Ctrl E in the editor. Then start one of these:
 
 - `exports/linux/lindworm-survivors`
 - `exports/windows/lindworm-survivors.exe`
@@ -72,3 +79,7 @@ python3 tools/look.py target/look/levels-trollwood-*.txt
 ```
 
 The design, and why it is like this, is in `docs/DESIGN.md`.
+
+## License
+
+Lindworm Survivors uses the [MIT license](LICENSE).
