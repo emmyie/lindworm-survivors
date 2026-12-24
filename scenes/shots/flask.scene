@@ -1,0 +1,11 @@
+lindworm-scene 1
+
+object eb15816b Flask
+  place
+  sprite
+    order 500
+    picture flask.png
+    size 1.25 1.25
+  shot
+    flight Lobbed
+    spin 700

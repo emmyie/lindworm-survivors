@@ -1,0 +1,11 @@
+lindworm-scene 1
+
+object e78581bd Tame raven
+  place
+  sprite
+    color c8d4ff
+    order 500
+    picture night_raven.png
+    size 1.5 1.5
+  animation
+    frames walk

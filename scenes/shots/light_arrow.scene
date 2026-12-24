@@ -1,0 +1,10 @@
+lindworm-scene 1
+
+object bf6b2f4a Light arrow
+  place
+  sprite
+    order 500
+    picture light_arrow.png
+    size 1.5 0.6875
+  shot
+    radius 0.42

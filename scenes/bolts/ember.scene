@@ -1,0 +1,15 @@
+lindworm-scene 1
+
+object 7f60b823 Ember
+  place
+  sprite
+    order 520
+    picture ember.png
+    size 1.25 1.25
+  lifetime
+    seconds 5
+  bolt
+    damage 7
+    radius 0.34
+    speed 5
+    spin 120

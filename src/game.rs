@@ -2,7 +2,7 @@
 
 use lindworm::prelude::*;
 
-use crate::{World, gifts, hero, layers, save, stage, ui};
+use crate::{World, hero, layers, save, stage, ui};
 
 /// It is in the main scene, which stays for the whole game.
 #[derive(Component)]
@@ -35,6 +35,11 @@ const CURTAIN: Fx = fx!(0.5);
 
 /// Opens the title, unless a level is open already, as with "Play this scene".
 pub fn begin(world: &mut World) {
+    let is_title = world.game.iter().any(|(_, game)| world.level() == Some(game.title.0.as_str()));
+    if is_title && world.menu.ids().is_empty() {
+        ui::open(world, "menus/title");
+        world.sounds.play_music(Sound { volume: fx!(0.55), ..Sound::of("title.ogg") });
+    }
     for id in world.game.ids() {
         let game = &mut world.game[id];
         if game.has_begun {
@@ -158,9 +163,4 @@ fn remember(world: &mut World, hero: EntityId, gold: i32) {
         done: weapons.iter().map(|id| world.weapon[*id].done).collect(),
     };
     world.result.set(stage, result);
-}
-
-/// Whether everything in the shop was bought.
-pub fn has_all_gifts(world: &World) -> bool {
-    (0..gifts::GIFTS.len()).all(|gift| gifts::price(world, gift).is_none())
 }

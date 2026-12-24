@@ -1,0 +1,11 @@
+lindworm-scene 1
+
+object e7a70404 Ylva
+  place
+  sprite
+    picture ylva.png
+    size 2.0 2.0
+  animation
+    frames stand
+  hero
+    flight 1.2

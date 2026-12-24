@@ -1,0 +1,178 @@
+lindworm-scene 1
+
+object 24b63d8a Settings
+  place
+  menu
+    can_close true
+    layer 1
+
+object 94b636ab Dark
+  in 24b63d8a
+  place
+  shape
+    border_color 3e3b52
+    color 0c0c16ff
+    size 80 40
+
+object a2300279 Heading
+  in 24b63d8a
+  place
+    position 0 9.6
+  text
+    color f2c860
+    order 6
+    size 1.25
+    text Settings
+
+object 39d5154f Picture group
+  in 24b63d8a
+  place
+    position -17.2 7.6
+  text
+    align Left
+    color f2c860
+    order 6
+    size 0.625
+    text Picture
+
+object b7998a8b Window mode
+  from parts/setting
+  in 24b63d8a
+  place
+    position 3.6 7.6
+  row
+    does FullScreen
+    label Window mode
+
+object b4599408 Resolution
+  from parts/setting
+  in 24b63d8a
+  place
+    position 3.6 6.4
+  row
+    does Resolution
+    label Resolution
+
+object 55eaab71 VSync
+  from parts/setting
+  in 24b63d8a
+  place
+    position 3.6 5.2
+  row
+    does Vsync
+    label VSync
+
+object 810f6646 Camera shake
+  from parts/slider
+  in 24b63d8a
+  place
+    position 3.6 4
+  row
+    does Shake
+    label Camera shake
+
+object bc637a62 Damage numbers
+  from parts/setting
+  in 24b63d8a
+  place
+    position 3.6 2.8
+  row
+    does DamageNumbers
+    label Damage numbers
+
+object b77f077c Sound group
+  in 24b63d8a
+  place
+    position -17.2 1.2
+  text
+    align Left
+    color f2c860
+    order 6
+    size 0.625
+    text Sound
+
+object 148ce034 Volume
+  from parts/slider
+  in 24b63d8a
+  place
+    position 3.6 1.2
+  row
+    does Volume
+    label Volume
+
+object 3e29d5e8 Music
+  from parts/slider
+  in 24b63d8a
+  place
+    position 3.6 0
+  row
+    does Music
+    label Music
+
+object 2807d0c9 Effects
+  from parts/slider
+  in 24b63d8a
+  place
+    position 3.6 -1.2
+  row
+    does Effects
+    label Effects
+
+object f9d517f9 Keys group
+  in 24b63d8a
+  place
+    position -17.2 -2.8
+  text
+    align Left
+    color f2c860
+    order 6
+    size 0.625
+    text Keys
+
+object e0a47005 Walk
+  from parts/setting
+  in 24b63d8a
+  place
+    position 3.6 -2.8
+  row
+    does KeysToWalk
+    label Walk
+
+object 731decab Pause
+  from parts/setting
+  in 24b63d8a
+  place
+    position 3.6 -4
+  row
+    does KeyToPause
+    label Pause
+
+object 1e701893 Use the first keys again
+  from parts/setting
+  in 24b63d8a
+  place
+    position 3.6 -5.2
+  row
+    does FirstKeys
+    label Use the first keys again
+
+object fb8cb294 Hint
+  in 24b63d8a
+  place
+    position 0 -7
+  text
+    color 9a97a6
+    order 6
+    size 0.46875
+    text Left and right change a setting. For keys, press {start}, and then the new ones.
+
+object 76e0ea17 Back
+  from parts/button
+  in 24b63d8a
+  place
+    position 0 -9.2
+  shape
+    size 8 1.5
+  row
+    does Back
+    label Back

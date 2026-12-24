@@ -1,0 +1,118 @@
+lindworm-scene 1
+
+object e7ea3097 Upgrades
+  place
+  menu
+    can_close true
+    layer 1
+  screen
+    shows Shop
+
+object 34edec8a Dark
+  in e7ea3097
+  place
+  shape
+    border_color 3e3b52
+    color 0c0c16ff
+    size 80 40
+
+object 713fb49d Heading
+  in e7ea3097
+  place
+    position 0 9.3
+  text
+    color f2c860
+    order 6
+    size 1.25
+    text Upgrades
+
+object 31354bc9 Gold icon
+  in e7ea3097
+  place
+    position 14.6 9.3
+  sprite
+    order 5
+    picture coin.png
+    size 1.09375 1.09375
+
+object 4c099c1e Gold
+  in e7ea3097
+  place
+    position 15.6 9.3
+  text
+    align Left
+    color f2c860
+    order 6
+    size 0.9375
+    text 0
+  teller
+
+object d01892ef Name
+  in e7ea3097
+  place
+    position 0 -4.6
+  text
+    color e4e0d2
+    order 6
+    size 0.9375
+    text 
+  teller
+    tells Name
+
+object e539185c Line 1
+  in e7ea3097
+  place
+    position 0 -5.999999999999999
+  text
+    color 9a97a6
+    order 6
+    size 0.625
+    text 
+  teller
+    tells Line1
+
+object 81bdc4e3 Line 2
+  in e7ea3097
+  place
+    position 0 -7.049999999999999
+  text
+    color 9a97a6
+    order 6
+    size 0.625
+    text 
+  teller
+    tells Line2
+
+object 7fa127b7 Line 3
+  in e7ea3097
+  place
+    position 0 -8.1
+  text
+    color f2c860
+    order 6
+    size 0.625
+    text 
+  teller
+    tells Line3
+
+object 264886ad Refund
+  from parts/button
+  in e7ea3097
+  place
+    position -5 -9.7
+  shape
+    size 8 1.5
+  row
+    does Refund
+    label Refund
+
+object 2d9b8c9f Back
+  from parts/button
+  in e7ea3097
+  place
+    position 5 -9.7
+  shape
+    size 8 1.5
+  row
+    does Back
+    label Back

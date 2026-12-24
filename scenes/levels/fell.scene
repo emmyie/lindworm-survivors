@@ -1,0 +1,335 @@
+lindworm-scene 1
+
+object 452796e1 Worm's Fell
+  stage
+    boss bosses/worm_head
+    damage 1.3
+    growth 0.22
+    health 1.6
+    music fell.ogg
+
+object a8e71fcf Ground
+  in 452796e1
+  ground
+    tile land/ground_fell
+
+object 9cacd958 Snow pines
+  in 452796e1
+  decor
+    chance 8
+    scene land/snow_pine
+
+object 750e9245 Frozen trees
+  in 452796e1
+  decor
+    chance 3
+    scene land/frozen_tree
+
+object 9984bf73 Rocks
+  in 452796e1
+  decor
+    chance 4
+    scene land/snow_rock
+
+object 4e10bbdc Ice
+  in 452796e1
+  decor
+    chance 4
+    scene land/ice
+
+object 3e88019f Runestones
+  in 452796e1
+  decor
+    chance 1
+    scene land/snow_runestone
+
+object 5ba66c11 Ribs
+  in 452796e1
+  decor
+    chance 3
+    scene land/ribs
+
+object 8dddce56 Lanterns
+  in 452796e1
+  lanterns
+    scene mobs/ice_lantern
+
+object 22d8daae Weather
+  in 452796e1
+  weather
+    count 48
+    flake land/flake
+    swing 0.8
+    wind -1.8 -2.6
+
+object a1c213ba Waves
+
+object 4604a9c6 0:00 wormling
+  in a1c213ba
+  wave
+    count 14
+    every 1.0
+    mob mobs/wormling
+    to 70
+
+object ebc472a2 0:55 wormling
+  in a1c213ba
+  wave
+    count 28
+    every 0.6
+    from 55
+    mob mobs/wormling
+    to 180
+
+object bb86bf4a 1:00 frost wolf
+  in a1c213ba
+  wave
+    count 10
+    every 1.4
+    from 60
+    mob mobs/frost_wolf
+    to 200
+
+object f7bbbafb 1:35 valravn flock
+  in a1c213ba
+  wave
+    count 14
+    from 95
+    mob mobs/valravn
+    shape Flock
+
+object 94a4bc9e 1:50 frost wolf elite
+  in a1c213ba
+  wave
+    count 1
+    from 110
+    health 14
+    mob mobs/frost_wolf
+    shape Elite
+
+object 020a3b9c 2:00 valravn
+  in a1c213ba
+  wave
+    count 12
+    every 1.2
+    from 120
+    mob mobs/valravn
+    to 260
+
+object 6c3c0c10 3:00 wormling
+  in a1c213ba
+  wave
+    count 42
+    every 0.45
+    from 180
+    mob mobs/wormling
+    to 310
+
+object 5a584eb8 2:50 frost wolf circle
+  in a1c213ba
+  wave
+    count 18
+    from 170
+    mob mobs/frost_wolf
+    shape Circle
+
+object a49f51cb 3:15 wormling elite
+  in a1c213ba
+  wave
+    count 1
+    from 195
+    health 26
+    mob mobs/wormling
+    shape Elite
+
+object c1327588 3:10 rime wisp
+  in a1c213ba
+  wave
+    count 8
+    every 2.5
+    from 190
+    mob mobs/rime_wisp
+    to 350
+
+object 08bd04e9 4:00 valravn flock
+  in a1c213ba
+  wave
+    count 24
+    from 240
+    mob mobs/valravn
+    shape Flock
+
+object 2dfef5a8 4:10 frost wolf
+  in a1c213ba
+  wave
+    count 26
+    every 0.7
+    from 250
+    mob mobs/frost_wolf
+    to 390
+
+object 2091dcf0 4:40 rime wisp elite
+  in a1c213ba
+  wave
+    count 1
+    from 280
+    health 16
+    mob mobs/rime_wisp
+    shape Elite
+
+object 1e0845f7 5:00 rime troll
+  in a1c213ba
+  wave
+    count 4
+    every 4
+    from 300
+    mob mobs/rime_troll
+    to 460
+
+object 0966c3a6 5:10 wormling
+  in a1c213ba
+  wave
+    count 60
+    every 0.3
+    from 310
+    mob mobs/wormling
+    to 440
+
+object 63152326 5:30 valravn
+  in a1c213ba
+  wave
+    count 26
+    every 0.6
+    from 330
+    mob mobs/valravn
+    to 480
+
+object a53273f6 5:50 wormling circle
+  in a1c213ba
+  wave
+    count 38
+    from 350
+    mob mobs/wormling
+    shape Circle
+
+object 5d40bc99 6:05 rime troll elite
+  in a1c213ba
+  wave
+    count 1
+    from 365
+    health 5
+    mob mobs/rime_troll
+    shape Elite
+
+object 64d20fb2 6:20 rime wisp
+  in a1c213ba
+  wave
+    count 12
+    every 1.8
+    from 380
+    mob mobs/rime_wisp
+    to 540
+
+object 871104aa 6:55 frost wolf flock
+  in a1c213ba
+  wave
+    count 24
+    from 415
+    mob mobs/frost_wolf
+    shape Flock
+
+object ad676098 7:10 frost wolf
+  in a1c213ba
+  wave
+    count 44
+    every 0.35
+    from 430
+    mob mobs/frost_wolf
+    to 560
+
+object d35cdd7d 7:20 valravn elite
+  in a1c213ba
+  wave
+    count 1
+    from 440
+    health 70
+    mob mobs/valravn
+    shape Elite
+
+object 6fdaab1f 7:40 rime troll
+  in a1c213ba
+  wave
+    count 9
+    every 2.5
+    from 460
+    mob mobs/rime_troll
+    to 600
+
+object c0349c36 7:55 frost wolf circle
+  in a1c213ba
+  wave
+    count 34
+    from 475
+    mob mobs/frost_wolf
+    shape Circle
+
+object 0d3d9007 8:10 wormling
+  in a1c213ba
+  wave
+    count 80
+    every 0.18
+    from 490
+    mob mobs/wormling
+    to 600
+
+object d4053ca6 8:35 rime troll elite
+  in a1c213ba
+  wave
+    count 1
+    from 515
+    health 7
+    mob mobs/rime_troll
+    shape Elite
+
+object e0e7d59b 8:50 valravn flock
+  in a1c213ba
+  wave
+    count 40
+    from 530
+    mob mobs/valravn
+    shape Flock
+
+object 189ff3ee 9:20 rime wisp elite
+  in a1c213ba
+  wave
+    count 1
+    from 560
+    health 45
+    mob mobs/rime_wisp
+    shape Elite
+
+object 2f9f896c 9:35 rime troll circle
+  in a1c213ba
+  wave
+    count 8
+    from 575
+    mob mobs/rime_troll
+    shape Circle
+
+object e0939962 8:40 valravn
+  in a1c213ba
+  wave
+    count 40
+    every 0.35
+    from 520
+    mob mobs/valravn
+    to 600
+
+object 75bcfc06 10:12 wormling
+  in a1c213ba
+  wave
+    count 10
+    every 1.2
+    from 612
+    mob mobs/wormling
+    to 3000

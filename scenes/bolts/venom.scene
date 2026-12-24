@@ -1,0 +1,14 @@
+lindworm-scene 1
+
+object db90e149 Venom
+  place
+  sprite
+    order 520
+    picture venom.png
+    size 1.25 1.0
+  lifetime
+    seconds 5
+  bolt
+    damage 13
+    radius 0.36
+    speed 6.5

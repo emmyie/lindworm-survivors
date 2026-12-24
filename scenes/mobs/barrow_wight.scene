@@ -1,0 +1,17 @@
+lindworm-scene 1
+
+object 4fd3e0c7 Barrow wight
+  place
+  sprite
+    picture barrow_wight.png
+    size 3.0 3.25
+  animation
+    frames walk
+  mob
+    damage 18
+    health 230
+    radius 1.0
+    smoke 59606e
+    speed 1.8
+    weight 6
+    xp 14

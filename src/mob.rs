@@ -421,13 +421,20 @@ pub fn show(world: &mut World) {
         let feet = place.position.y - sprite.size.y * place.scale.y * fx!(0.42);
         sprite.order = layers::standing(feet, view);
         let is_cold = mob.frozen.is_running() || mob.slow.is_running();
-        sprite.color = match (mob.flash.is_running(), mob.frozen.is_running(), is_cold) {
-            (true, _, _) => Color::hex(0xFF6A5A),
-            (_, true, _) => Color::hex(0x6FA8FF),
-            (_, _, true) => Color::hex(0xA8CCFF),
+        let is_hit = mob.flash.is_running();
+        sprite.color = match (mob.frozen.is_running(), is_cold) {
+            _ if is_hit => Color::WHITE,
+            (true, _) => Color::hex(0x6FA8FF),
+            (_, true) => Color::hex(0xA8CCFF),
             _ if mob.is_elite => Color::hex(0xFFD27A),
             _ => Color::WHITE,
         };
+        // Bosses choose their own animations.
+        if let Some(animation) = world.animation.get_mut(id)
+            && (is_hit || !world.boss.has(id))
+        {
+            animation.play(if is_hit { "hit" } else { "walk" });
+        }
     }
     worm::show(world);
 }

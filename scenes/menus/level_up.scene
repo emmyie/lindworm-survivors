@@ -1,0 +1,58 @@
+lindworm-scene 1
+
+object 1790cb22 Level up
+  place
+  menu
+    wakes 0.35
+  offer
+    title c3d1041e
+
+object cc712593 Dark
+  in 1790cb22
+  place
+  shape
+    border_color 3e3b52
+    color 06060eb0
+    size 80 40
+
+object 080508ce Frame
+  in 1790cb22
+  place
+  shape
+    border 0.125
+    border_color 5a5070
+    color 12111cf4
+    order 1
+    size 27.5 20.4
+
+object c3d1041e Heading
+  in 1790cb22
+  place
+    position 0 8.7
+  text
+    color f2c860
+    order 6
+    size 1.25
+    text Level
+
+object 1767fffb Reroll
+  from parts/button
+  in 1790cb22
+  place
+    position -5.4 -8.6
+  shape
+    size 10 1.5
+  row
+    does Reroll
+    label Reroll
+
+object 7b6b9704 Skip
+  from parts/button
+  in 1790cb22
+  place
+    position 5.4 -8.6
+  shape
+    size 10 1.5
+  row
+    does Skip
+    label Skip

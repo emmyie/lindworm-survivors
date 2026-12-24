@@ -1,0 +1,8 @@
+lindworm-scene 1
+
+object 4261dd44 Fell ground
+  place
+  sprite
+    order -1000
+    picture ground_fell.png
+    size 32.0 32.0

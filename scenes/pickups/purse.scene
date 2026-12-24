@@ -1,0 +1,11 @@
+lindworm-scene 1
+
+object db910678 Purse
+  place
+  sprite
+    order -600
+    picture purse.png
+    size 1.25 1.25
+  pickup
+    kind Gold
+    worth 15

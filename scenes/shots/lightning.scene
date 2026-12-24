@@ -1,0 +1,12 @@
+lindworm-scene 1
+
+object 753e1e4e Lightning
+  place
+  sprite
+    order 600
+    picture lightning.png
+    size 3.0 10.0
+  animation
+    frames strike
+  lifetime
+    seconds 0

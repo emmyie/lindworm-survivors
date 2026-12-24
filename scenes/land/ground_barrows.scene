@@ -1,0 +1,8 @@
+lindworm-scene 1
+
+object 0c1cbc29 Barrow ground
+  place
+  sprite
+    order -1000
+    picture ground_barrows.png
+    size 32.0 32.0

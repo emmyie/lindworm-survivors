@@ -1,0 +1,23 @@
+lindworm-scene 1
+
+object 15a91189 The Troll King
+  place
+  sprite
+    picture troll_king.png
+    size 6.5 6.5
+  animation
+    frames walk
+  mob
+    damage 20
+    flies true
+    health 2600
+    leaves Nothing
+    radius 1.9
+    smoke 7a8a62
+    speed 2.6
+    ways Other
+    weight 0
+    xp 0
+  boss
+    helper mobs/vatte
+    throws bolts/rock

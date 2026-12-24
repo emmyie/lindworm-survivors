@@ -1,0 +1,10 @@
+lindworm-scene 1
+
+object 0dac6aab Magnet rune
+  place
+  sprite
+    order -600
+    picture magnet.png
+    size 1.5 1.5
+  pickup
+    kind Magnet

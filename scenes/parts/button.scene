@@ -1,0 +1,22 @@
+lindworm-scene 1
+
+object 4f7782ec Button
+  place
+  shape
+    border 0.0625
+    border_color 3e3b52
+    color 1b1b28
+    order 20
+    size 11 1.5
+  row
+    label Button
+    label_text 04bed9b7
+
+object 04bed9b7 Label
+  in 4f7782ec
+  place
+  text
+    color e4e0d2
+    order 21
+    size 0.625
+    text Button

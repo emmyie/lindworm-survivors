@@ -1,0 +1,10 @@
+lindworm-scene 1
+
+object af7c12f9 Snow rock
+  place
+  sprite
+    picture snow_rock.png
+    size 3.25 2.375
+  solid
+    at 0 -0.3375
+    radius 1.15

@@ -1,0 +1,10 @@
+lindworm-scene 1
+
+object b2362dc1 Grave
+  place
+  sprite
+    picture grave.png
+    size 2.0 2.5
+  solid
+    at 0 -0.63
+    radius 0.6

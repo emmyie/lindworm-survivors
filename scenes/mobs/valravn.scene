@@ -1,0 +1,18 @@
+lindworm-scene 1
+
+object ece362aa Valravn
+  place
+  sprite
+    picture valravn.png
+    size 2.125 2.125
+  animation
+    frames walk
+  mob
+    damage 9
+    flies true
+    health 20
+    radius 0.55
+    smoke 4e5c80
+    speed 4.0
+    ways Weave
+    xp 2

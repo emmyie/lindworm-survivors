@@ -4,7 +4,7 @@
 
 use lindworm::prelude::*;
 
-use crate::{World, layers, mob, stage};
+use crate::{World, hero, layers, mob, stage};
 
 /// The ground of a level. It is placed again and again, side by side.
 #[derive(Component)]
@@ -161,13 +161,22 @@ fn plant(world: &mut World, decor: &[Decor], column: i32, row: i32) {
     world.placed.set(id, Placed { column, row, is_tile: false });
 }
 
+/// Whoever is lower in the view is in front. What hides the hero can be seen through.
 pub fn show(world: &mut World) {
     let view = stage::view(world).y;
+    let hero = hero::position(world);
     for (id, placed) in world.placed.iter() {
         let Some(sprite) = world.sprite.get_mut(id) else { continue };
         if !placed.is_tile && sprite.order > layers::FLOOR {
             let feet = world.place[id].position.y - sprite.size.y * fx!(0.42);
             sprite.order = layers::standing(feet, view);
+            let hides = hero.is_some_and(|hero| {
+                let way = hero - world.place[id].position;
+                let half = sprite.size * fx!(0.5);
+                way.x.abs() < half.x && way.y < half.y && hero.y > feet + fx!(0.4)
+            });
+            let wanted = if hides && sprite.size.y > fx!(3) { fx!(0.45) } else { Fx::ONE };
+            sprite.color = Color::WHITE.with_opacity(wanted);
         }
     }
 }

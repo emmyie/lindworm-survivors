@@ -1,0 +1,10 @@
+lindworm-scene 1
+
+object 2e3c7b33 Snow pine
+  place
+  sprite
+    picture snow_pine.png
+    size 4.0 6.0
+  solid
+    at 0 -2.38
+    radius 0.45

@@ -1,0 +1,10 @@
+lindworm-scene 1
+
+object ca89d02e Fire
+  place
+  sprite
+    order -800
+    picture fire.png
+    size 2.0 2.0
+  animation
+    frames burn

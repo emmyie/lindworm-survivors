@@ -1,0 +1,8 @@
+lindworm-scene 1
+
+object f61babaf Fern
+  place
+  sprite
+    order -700
+    picture fern.png
+    size 2.25 1.5

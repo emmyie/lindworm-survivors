@@ -1,0 +1,10 @@
+lindworm-scene 1
+
+object ce070789 Barrow stone
+  place
+  sprite
+    picture barrow_stone.png
+    size 2.75 2.125
+  solid
+    at 0 -0.2125
+    radius 0.95

@@ -1,0 +1,8 @@
+lindworm-scene 1
+
+object b7cc7cd3 Rune stone
+  place
+  sprite
+    order 500
+    picture stone.png
+    size 1.375 1.375

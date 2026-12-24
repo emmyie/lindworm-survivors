@@ -1,0 +1,15 @@
+lindworm-scene 1
+
+object 74c578ee Rock
+  place
+  sprite
+    order 520
+    picture rock.png
+    size 1.0 1.0
+  lifetime
+    seconds 5
+  bolt
+    damage 16
+    radius 0.38
+    speed 7
+    spin 300

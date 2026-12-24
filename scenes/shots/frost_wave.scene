@@ -1,0 +1,8 @@
+lindworm-scene 1
+
+object 2e76e1e0 Frost wave
+  place
+  sprite
+    order 600
+    picture frost_wave.png
+    size 8.0 8.0

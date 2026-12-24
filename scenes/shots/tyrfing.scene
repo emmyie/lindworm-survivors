@@ -1,0 +1,12 @@
+lindworm-scene 1
+
+object a83d2648 Tyrfing
+  place
+  sprite
+    order 600
+    picture tyrfing.png
+    size 6.0 6.0
+  animation
+    frames swing
+  lifetime
+    seconds 0

@@ -80,9 +80,9 @@ fn heroes(world: &mut World, menu: EntityId, order: i32) {
         if !is_open {
             world.sprite[picture].color = Color::hex(0x303040);
         }
-        let pen = Pen { size: fx!(0.5), color: ui::TEXT, side: 0, order: order + 2 };
+        let pen = Pen { size: fx!(0.46875), color: ui::TEXT, side: 0, order: order + 2 };
         ui::text(world, id, vec2!(0, -2.1), pen, person.name);
-        let icon = (vec2!(0, -3.1), vec2!(1, 1));
+        let icon = (vec2!(0, -3.1), vec2!(1.25, 1.25));
         ui::icon(world, id, icon, ("items.png", person.weapon.frame()), order + 2);
         if number as usize == last {
             world.menu[menu].chosen = Some(id);
@@ -104,7 +104,7 @@ fn levels(world: &mut World, menu: EntityId, order: i32) {
         let pen = Pen { size: fx!(0.625), color: ui::TEXT, side: 0, order: order + 3 };
         ui::text(world, id, vec2!(0, -3.1), pen, level.name);
         if save::number(world, &save::wins(number)) > 0 {
-            let pen = Pen { color: ui::GOOD, size: fx!(0.4375), ..pen };
+            let pen = Pen { color: ui::GOOD, size: fx!(0.46875), ..pen };
             ui::text(world, id, vec2!(0, -3.95), pen, "Won");
         }
         // The last one that is open is what most players want.
@@ -122,7 +122,7 @@ fn shop(world: &mut World, menu: EntityId, order: i32) {
         let id = card(world, menu, place, Row::new(Does::BuyGift, number), order);
         ui::icon(world, id, (vec2!(0, 0.55), vec2!(2.5, 2.5)), ("gifts.png", number), order + 2);
         // The text at the end says how many levels were bought.
-        let pen = Pen { size: fx!(0.5), color: ui::FAINT, side: 0, order: order + 2 };
+        let pen = Pen { size: fx!(0.46875), color: ui::FAINT, side: 0, order: order + 2 };
         let level = ui::text(world, id, vec2!(0, -1.6), pen, "");
         world.pips.set(level, Pips { gift: number });
     }
@@ -154,7 +154,7 @@ fn entry(world: &mut World, menu: EntityId, item: Item, (column, row): (i32, i32
     let y = fx!(5.2) - fx!(3.3) * Fx::int(row);
     let place = (Vec2::new(x, y), vec2!(2.8, 2.8));
     let id = card(world, menu, place, Row::new(Does::Nothing, item.frame()), order);
-    let icon = (Vec2::ZERO, vec2!(2, 2));
+    let icon = (Vec2::ZERO, vec2!(2.5, 2.5));
     ui::icon(world, id, icon, ("items.png", item.frame()), order + 2);
 }
 

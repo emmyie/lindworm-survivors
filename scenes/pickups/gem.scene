@@ -1,0 +1,9 @@
+lindworm-scene 1
+
+object bf52c704 Gem
+  place
+  sprite
+    order -600
+    picture gem.png
+    size 1.0 1.0
+  pickup

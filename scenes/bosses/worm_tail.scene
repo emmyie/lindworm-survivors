@@ -1,0 +1,20 @@
+lindworm-scene 1
+
+object 4e63a0ac Worm tail
+  place
+  sprite
+    picture worm_tail.png
+    size 4.0 2.5
+  animation
+    frames walk
+  mob
+    damage 14
+    flies true
+    health 1
+    leaves Nothing
+    radius 0.9
+    smoke 9fd8c0
+    speed 0
+    ways Other
+    weight 0
+    xp 0

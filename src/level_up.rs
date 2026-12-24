@@ -100,8 +100,8 @@ fn choose(world: &mut World) -> Vec<Item> {
 fn show(world: &mut World, menu: EntityId, at: Vec2, card: i32, item: Option<Item>) -> EntityId {
     let row = ui::panel(world, menu, (at, vec2!(25, 3.1)), ui::PANEL, FRAME);
     world.row.set(row, menu::Row::new(Does::TakeCard, card));
-    let pen = Pen { size: fx!(0.7), color: ui::TEXT, side: -1, order: FRAME + 2 };
-    let small = Pen { size: fx!(0.5), ..pen };
+    let pen = Pen { size: fx!(0.625), color: ui::TEXT, side: -1, order: FRAME + 2 };
+    let small = Pen { size: fx!(0.46875), ..pen };
     let left = fx!(-9);
     let at = |y: Fx| Vec2::new(left, y);
     let Some(item) = item else {
@@ -115,7 +115,7 @@ fn show(world: &mut World, menu: EntityId, at: Vec2, card: i32, item: Option<Ite
         return row;
     };
     let icon = ("items.png", item.frame());
-    ui::icon(world, row, (vec2!(-10.9, 0), vec2!(2.25, 2.25)), icon, FRAME + 2);
+    ui::icon(world, row, (vec2!(-10.9, 0), vec2!(2.5, 2.5)), icon, FRAME + 2);
     ui::text(world, row, at(fx!(0.85)), pen, item.name());
     let level = arsenal::level(world, item) + 1;
     let (words, color) = match level {
@@ -127,7 +127,7 @@ fn show(world: &mut World, menu: EntityId, at: Vec2, card: i32, item: Option<Ite
     ui::text(world, row, vec2!(12, 0.85), tag, &words);
     ui::text(world, row, at(fx!(-0.15)), small, &item.gain(level));
     if let Some(hint) = hint(world, item) {
-        let faint = Pen { color: ui::FAINT, size: fx!(0.4375), ..pen };
+        let faint = Pen { color: ui::FAINT, size: fx!(0.46875), ..pen };
         ui::text(world, row, at(fx!(-0.95)), faint, &hint);
     }
     row

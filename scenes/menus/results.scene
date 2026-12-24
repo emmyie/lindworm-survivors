@@ -1,0 +1,69 @@
+lindworm-scene 1
+
+object 34d71025 Results menu
+  place
+  menu
+    wakes 0.6
+  results
+    about 1dbf7ef1
+    title 9fa84050
+
+object 97e12cf2 Dark
+  in 34d71025
+  place
+  shape
+    border_color 3e3b52
+    color 06060ed0
+    size 80 40
+
+object e9bed693 Frame
+  in 34d71025
+  place
+  shape
+    border 0.125
+    border_color 5a5070
+    color 12111cf4
+    order 1
+    size 28 18.4
+
+object 9fa84050 Heading
+  in 34d71025
+  place
+    position 0 7.4
+  text
+    color f2c860
+    order 6
+    size 1.5625
+    text Results
+
+object 1dbf7ef1 About
+  in 34d71025
+  place
+    position 0 5.6
+  text
+    color 9a97a6
+    order 6
+    size 0.46875
+    text 
+
+object 78844943 Again
+  from parts/button
+  in 34d71025
+  place
+    position -5.6 -7.3
+  shape
+    size 10 1.5
+  row
+    does Again
+    label Again
+
+object d008876f Title
+  from parts/button
+  in 34d71025
+  place
+    position 5.6 -7.3
+  shape
+    size 10 1.5
+  row
+    does Title
+    label Title

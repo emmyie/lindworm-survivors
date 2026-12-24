@@ -1,0 +1,14 @@
+lindworm-scene 1
+
+object fc34d756 Vatte
+  place
+  sprite
+    picture vatte.png
+    size 1.5 1.5
+  animation
+    frames walk
+  mob
+    health 8
+    radius 0.45
+    smoke 8c5a62
+    speed 2.3

@@ -1,0 +1,90 @@
+lindworm-scene 1
+
+object 11763590 Title menu
+  place
+  menu
+
+object e74b5dc9 Logo
+  in 11763590
+  place
+    position -7.5 7.2
+  sprite
+    order 5
+    picture logo.png
+    size 21.25 6.5
+
+object 0879bccf Play
+  from parts/button
+  in 11763590
+  place
+    position 13 -0.6
+  row
+    does Play
+    label Play
+
+object 75d48463 Upgrades
+  from parts/button
+  in 11763590
+  place
+    position 13 -2.4
+  row
+    does Shop
+    label Upgrades
+
+object c0859aeb Book of items
+  from parts/button
+  in 11763590
+  place
+    position 13 -4.2
+  row
+    does Book
+    label Book of items
+
+object da15e28c Settings
+  from parts/button
+  in 11763590
+  place
+    position 13 -6
+  row
+    does Settings
+    label Settings
+
+object abba590e Quit
+  from parts/button
+  in 11763590
+  place
+    position 13 -7.8
+  row
+    does Quit
+    label Quit
+
+object 272af3d9 Gold icon
+  in 11763590
+  place
+    position 10.2 1.5
+  sprite
+    order 5
+    picture coin.png
+    size 1.09375 1.09375
+
+object 60e4441a Gold
+  in 11763590
+  place
+    position 11.2 1.5
+  text
+    align Left
+    color f2c860
+    order 6
+    size 0.9375
+    text 0
+  teller
+
+object 7b406d31 Keys
+  in 11763590
+  place
+    position 0 -10.4
+  text
+    color 9a97a6
+    order 6
+    size 0.3125
+    text {move} to choose, {start} to press. The mouse works too.

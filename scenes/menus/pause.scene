@@ -1,0 +1,80 @@
+lindworm-scene 1
+
+object f2403d25 Pause
+  place
+  menu
+    can_close true
+
+object 45d00db6 Dark
+  in f2403d25
+  place
+  shape
+    border_color 3e3b52
+    color 06060ebc
+    size 80 40
+
+object 2a3bb53e Frame
+  in f2403d25
+  place
+  shape
+    border 0.125
+    border_color 5a5070
+    color 12111cf4
+    order 1
+    size 16 14.4
+
+object 6b4169c3 Heading
+  in f2403d25
+  place
+    position 0 4.9
+  text
+    color f2c860
+    order 6
+    size 1.25
+    text Paused
+
+object a1b0b83a Go on
+  from parts/button
+  in f2403d25
+  place
+    position 0 2.2
+  row
+    does Back
+    label Go on
+
+object 58691790 Book of items
+  from parts/button
+  in f2403d25
+  place
+    position 0 0.3
+  row
+    does Book
+    label Book of items
+
+object ae02a4fc Settings
+  from parts/button
+  in f2403d25
+  place
+    position 0 -1.6
+  row
+    does Settings
+    label Settings
+
+object ed3d5180 Give up
+  from parts/button
+  in f2403d25
+  place
+    position 0 -3.5
+  row
+    does GiveUp
+    label Give up
+
+object 52e6220b Hint
+  in f2403d25
+  place
+    position 0 -5.6
+  text
+    color 9a97a6
+    order 6
+    size 0.46875
+    text Gold is kept when you give up.

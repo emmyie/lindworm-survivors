@@ -1,0 +1,8 @@
+lindworm-scene 1
+
+object 12e1177a Wreath of Hel
+  place
+  sprite
+    order -800
+    picture hel.png
+    size 8.0 8.0

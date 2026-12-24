@@ -61,7 +61,7 @@ pub fn open(world: &mut World) {
         ("Defeated", result.kills.to_string()),
         ("Gold", format!("+{}", result.gold)),
     ];
-    let pen = Pen { size: fx!(0.6), color: ui::FAINT, side: -1, order: FRAME + 2 };
+    let pen = Pen { size: fx!(0.625), color: ui::FAINT, side: -1, order: FRAME + 2 };
     for ((name, value), number) in rows.into_iter().zip(0..) {
         let y = fx!(3.6) - fx!(1.15) * Fx::int(number);
         ui::text(world, menu, Vec2::new(fx!(-11.5), y), pen, name);
@@ -77,13 +77,13 @@ fn show_weapons(world: &mut World, menu: EntityId, result: &Outcome) {
     for ((frame, done), number) in result.weapons.iter().zip(&result.done).zip(0..) {
         let y = fx!(3.6) - fx!(1.35) * Fx::int(number);
         let place = Vec2::new(fx!(1.6), y);
-        ui::icon(world, menu, (place, vec2!(1.2, 1.2)), ("items.png", *frame), FRAME + 2);
+        ui::icon(world, menu, (place, vec2!(1.25, 1.25)), ("items.png", *frame), FRAME + 2);
         let part = Fx::ratio((i64::from(*done) * 1000 / i64::from(most)) as i32, 1000);
         let width = (fx!(5) * part).max(fx!(0.1));
         let place = Vec2::new(fx!(2.6) + width / fx!(2), y);
         let bar = ui::panel(world, menu, (place, Vec2::new(width, fx!(0.4))), ui::GOLD, FRAME + 2);
         world.shape[bar].border = Fx::ZERO;
-        let pen = Pen { size: fx!(0.5), color: ui::TEXT, side: 1, order: FRAME + 2 };
+        let pen = Pen { size: fx!(0.46875), color: ui::TEXT, side: 1, order: FRAME + 2 };
         ui::text(world, menu, Vec2::new(fx!(11.5), y), pen, &done.to_string());
     }
 }

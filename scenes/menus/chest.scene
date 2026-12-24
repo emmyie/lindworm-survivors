@@ -1,0 +1,44 @@
+lindworm-scene 1
+
+object 01ba8f47 Chest menu
+  place
+  menu
+    wakes 0.5
+
+object 7d858d73 Dark
+  in 01ba8f47
+  place
+  shape
+    border_color 3e3b52
+    color 06060eb0
+    size 80 40
+
+object 8a0910aa Frame
+  in 01ba8f47
+  place
+  shape
+    border 0.125
+    border_color 5a5070
+    color 12111cf4
+    order 1
+    size 18.5 17
+
+object 0a1f77dd Picture
+  in 01ba8f47
+  place
+    position 0 7.2
+  sprite
+    order 5
+    picture chest.png
+    size 3.0 2.625
+
+object db5dceeb Take it all
+  from parts/button
+  in 01ba8f47
+  place
+    position 0 -6.8
+  shape
+    size 10 1.5
+  row
+    does CloseChest
+    label Take it all

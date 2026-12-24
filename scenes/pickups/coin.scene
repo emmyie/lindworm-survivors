@@ -1,0 +1,12 @@
+lindworm-scene 1
+
+object 643760b5 Coin
+  place
+  sprite
+    order -600
+    picture coin.png
+    size 0.875 0.875
+  animation
+    frames spin
+  pickup
+    kind Gold

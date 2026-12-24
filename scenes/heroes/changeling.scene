@@ -1,0 +1,12 @@
+lindworm-scene 1
+
+object d51f6abe The Changeling
+  place
+  sprite
+    picture changeling.png
+    size 2.0 2.0
+  animation
+    frames stand
+  hero
+    max_health 115
+    regen 0.4

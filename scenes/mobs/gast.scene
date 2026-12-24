@@ -1,0 +1,19 @@
+lindworm-scene 1
+
+object 92fa0ce1 Gast
+  place
+  sprite
+    picture gast.png
+    size 2.25 2.75
+  animation
+    frames walk
+  mob
+    damage 11
+    flies true
+    health 45
+    radius 0.7
+    smoke 7a70a8
+    speed 2.5
+    ways Weave
+    weight 2
+    xp 4

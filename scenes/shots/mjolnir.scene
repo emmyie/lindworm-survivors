@@ -1,0 +1,12 @@
+lindworm-scene 1
+
+object ae9ce196 Mjolnir
+  place
+  sprite
+    order 600
+    picture mjolnir.png
+    size 3.0 10.0
+  animation
+    frames strike
+  lifetime
+    seconds 0

@@ -1,0 +1,11 @@
+lindworm-scene 1
+
+object c8eb53d3 Egil
+  place
+  sprite
+    picture egil.png
+    size 2.0 2.0
+  animation
+    frames stand
+  hero
+    growth 1.2

@@ -1,0 +1,11 @@
+lindworm-scene 1
+
+object c6aee77d Shard
+  place
+  sprite
+    order 500
+    picture shard.png
+    size 1.125 0.6875
+  shot
+    radius 0.38
+    slow 2

@@ -1,0 +1,8 @@
+lindworm-scene 1
+
+object 50e009fd Nettle wreath
+  place
+  sprite
+    order -800
+    picture nettle.png
+    size 8.0 8.0

@@ -1,0 +1,21 @@
+lindworm-actions 1
+
+direction move
+  W A S D
+  Up Left Down Right
+  LeftStick
+  PadUp PadLeft PadDown PadRight
+
+button start
+  Enter
+  Space
+  PadA
+
+button pause
+  Escape
+  P
+  PadStart
+
+button back
+  Backspace
+  PadB

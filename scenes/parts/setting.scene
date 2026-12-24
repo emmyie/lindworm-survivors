@@ -1,0 +1,36 @@
+lindworm-scene 1
+
+object a9675b17 Setting
+  place
+  shape
+    border 0.0625
+    border_color 3e3b52
+    color 1b1b28
+    order 20
+    size 25 1.12
+  row
+    label Setting
+    label_text a411ec02
+    value_text 158febc0
+
+object a411ec02 Label
+  in a9675b17
+  place
+    position -12 0
+  text
+    align Left
+    color e4e0d2
+    order 21
+    size 0.625
+    text Setting
+
+object 158febc0 Value
+  in a9675b17
+  place
+    position 12 0
+  text
+    align Right
+    color e4e0d2
+    order 21
+    size 0.625
+    text Value

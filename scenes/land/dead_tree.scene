@@ -1,0 +1,10 @@
+lindworm-scene 1
+
+object 235e0c03 Dead tree
+  place
+  sprite
+    picture dead_tree.png
+    size 4.5 5.0
+  solid
+    at 0 -1.88
+    radius 0.45

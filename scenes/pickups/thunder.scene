@@ -1,0 +1,10 @@
+lindworm-scene 1
+
+object 0cef8f38 Thunder rune
+  place
+  sprite
+    order -600
+    picture thunder.png
+    size 1.5 1.5
+  pickup
+    kind Thunder

@@ -1,0 +1,19 @@
+lindworm-scene 1
+
+object c3dd3a84 Wolf
+  place
+  sprite
+    picture wolf.png
+    size 2.25 1.625
+  animation
+    frames walk
+  mob
+    damage 8
+    every 4
+    health 20
+    radius 0.6
+    smoke 77727e
+    speed 2.9
+    ways Leap
+    weight 1.3
+    xp 2

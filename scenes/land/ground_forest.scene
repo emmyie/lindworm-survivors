@@ -1,0 +1,8 @@
+lindworm-scene 1
+
+object 792a8011 Forest ground
+  place
+  sprite
+    order -1000
+    picture ground_forest.png
+    size 32.0 32.0

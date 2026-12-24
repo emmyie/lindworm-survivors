@@ -1,0 +1,349 @@
+lindworm-scene 1
+
+object 0be90f45 The Barrows
+  stage
+    boss bosses/barrow_king
+    damage 1.15
+    growth 0.18
+    health 1.35
+    music barrows.ogg
+    room 0 24
+
+object adaa1004 Ground
+  in 0be90f45
+  ground
+    tile land/ground_barrows
+
+object d19252a2 Pillars
+  in 0be90f45
+  decor
+    chance 6
+    scene land/pillar
+
+object bae2a49c Graves
+  in 0be90f45
+  decor
+    chance 9
+    scene land/grave
+
+object 505f5e5b Barrow stones
+  in 0be90f45
+  decor
+    chance 3
+    scene land/barrow_stone
+
+object a0e8dfc6 Dead trees
+  in 0be90f45
+  decor
+    chance 3
+    scene land/dead_tree
+
+object 7f0f9978 Runestones
+  in 0be90f45
+  decor
+    chance 1
+    scene land/dark_runestone
+
+object d11be79c Skulls
+  in 0be90f45
+  decor
+    chance 4
+    scene land/skulls
+
+object 7982ca50 Candles
+  in 0be90f45
+  decor
+    chance 4
+    scene land/candles
+
+object baf7e063 Lanterns
+  in 0be90f45
+  lanterns
+    scene mobs/brazier
+
+object 85ead786 Weather
+  in 0be90f45
+  weather
+    count 26
+    flake land/mote
+    swing 0.5
+    wind -0.4 0.3
+
+object 1dbbe1ce Waves
+
+object fa8ef3f2 0:00 draugr
+  in 1dbbe1ce
+  wave
+    count 14
+    every 1.0
+    mob mobs/draugr
+    to 70
+
+object 8c3452df 0:55 draugr
+  in 1dbbe1ce
+  wave
+    count 28
+    every 0.6
+    from 55
+    mob mobs/draugr
+    to 180
+
+object 97412360 1:00 myling
+  in 1dbbe1ce
+  wave
+    count 10
+    every 1.2
+    from 60
+    mob mobs/myling
+    to 190
+
+object fd621272 1:40 myling circle
+  in 1dbbe1ce
+  wave
+    count 18
+    from 100
+    mob mobs/myling
+    shape Circle
+
+object dbd6ac75 1:50 draugr elite
+  in 1dbbe1ce
+  wave
+    count 1
+    from 110
+    health 16
+    mob mobs/draugr
+    shape Elite
+
+object ac99c4cd 2:00 bone archer
+  in 1dbbe1ce
+  wave
+    count 6
+    every 2.5
+    from 120
+    mob mobs/bone_archer
+    to 260
+
+object 792bafd3 3:00 draugr
+  in 1dbbe1ce
+  wave
+    count 42
+    every 0.45
+    from 180
+    mob mobs/draugr
+    to 310
+
+object 81f4948c 2:50 myling flock
+  in 1dbbe1ce
+  wave
+    count 22
+    from 170
+    mob mobs/myling
+    shape Flock
+
+object 5735bff4 3:20 bone archer elite
+  in 1dbbe1ce
+  wave
+    count 1
+    from 200
+    health 16
+    mob mobs/bone_archer
+    shape Elite
+
+object b6a33c04 3:20 gast
+  in 1dbbe1ce
+  wave
+    count 8
+    every 2
+    from 200
+    mob mobs/gast
+    to 340
+
+object 8e12d36e 3:55 draugr circle
+  in 1dbbe1ce
+  wave
+    count 30
+    from 235
+    mob mobs/draugr
+    shape Circle
+
+object 047e02d3 4:00 myling
+  in 1dbbe1ce
+  wave
+    count 26
+    every 0.6
+    from 240
+    mob mobs/myling
+    to 370
+
+object 344cca82 4:35 gast flock
+  in 1dbbe1ce
+  wave
+    count 10
+    from 275
+    mob mobs/gast
+    shape Flock
+
+object 97ab1ad5 4:45 gast elite
+  in 1dbbe1ce
+  wave
+    count 1
+    from 285
+    health 12
+    mob mobs/gast
+    shape Elite
+
+object 81e49817 5:10 draugr
+  in 1dbbe1ce
+  wave
+    count 60
+    every 0.3
+    from 310
+    mob mobs/draugr
+    to 440
+
+object 93430efe 5:10 barrow wight
+  in 1dbbe1ce
+  wave
+    count 4
+    every 4
+    from 310
+    mob mobs/barrow_wight
+    to 460
+
+object 93668626 5:30 bone archer
+  in 1dbbe1ce
+  wave
+    count 10
+    every 2
+    from 330
+    mob mobs/bone_archer
+    to 480
+
+object 54683821 5:50 myling circle
+  in 1dbbe1ce
+  wave
+    count 34
+    from 350
+    mob mobs/myling
+    shape Circle
+
+object e2154029 6:10 barrow wight elite
+  in 1dbbe1ce
+  wave
+    count 1
+    from 370
+    health 6
+    mob mobs/barrow_wight
+    shape Elite
+
+object 401b257b 6:20 gast
+  in 1dbbe1ce
+  wave
+    count 18
+    from 380
+    mob mobs/gast
+    to 540
+
+object 1a11046b 6:55 gast flock
+  in 1dbbe1ce
+  wave
+    count 16
+    from 415
+    mob mobs/gast
+    shape Flock
+
+object ab86f474 7:10 myling
+  in 1dbbe1ce
+  wave
+    count 40
+    every 0.35
+    from 430
+    mob mobs/myling
+    to 560
+
+object 9bc689b7 7:25 draugr elite
+  in 1dbbe1ce
+  wave
+    count 1
+    from 445
+    health 55
+    mob mobs/draugr
+    shape Elite
+
+object 818cfbe6 7:40 barrow wight
+  in 1dbbe1ce
+  wave
+    count 9
+    every 2.5
+    from 460
+    mob mobs/barrow_wight
+    to 600
+
+object 5702bf2f 7:55 draugr circle
+  in 1dbbe1ce
+  wave
+    count 46
+    from 475
+    mob mobs/draugr
+    shape Circle
+
+object 388f2d99 8:10 draugr
+  in 1dbbe1ce
+  wave
+    count 80
+    every 0.18
+    from 490
+    mob mobs/draugr
+    to 600
+
+object 21431f49 8:35 barrow wight elite
+  in 1dbbe1ce
+  wave
+    count 1
+    from 515
+    health 8
+    mob mobs/barrow_wight
+    shape Elite
+
+object 9dca6429 8:50 myling flock
+  in 1dbbe1ce
+  wave
+    count 40
+    from 530
+    mob mobs/myling
+    shape Flock
+
+object ee788da3 9:25 gast elite
+  in 1dbbe1ce
+  wave
+    count 1
+    from 565
+    health 30
+    mob mobs/gast
+    shape Elite
+
+object 9fa35ca5 9:35 barrow wight circle
+  in 1dbbe1ce
+  wave
+    count 8
+    from 575
+    mob mobs/barrow_wight
+    shape Circle
+
+object 87490609 8:40 bone archer
+  in 1dbbe1ce
+  wave
+    count 14
+    every 1.2
+    from 520
+    mob mobs/bone_archer
+    to 600
+
+object 78d06261 10:12 draugr
+  in 1dbbe1ce
+  wave
+    count 10
+    every 1.2
+    from 612
+    mob mobs/draugr
+    to 3000

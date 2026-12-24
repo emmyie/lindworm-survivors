@@ -1,0 +1,8 @@
+lindworm-scene 1
+
+object 4a33ed23 Skulls
+  place
+  sprite
+    order -700
+    picture skulls.png
+    size 2.25 1.625

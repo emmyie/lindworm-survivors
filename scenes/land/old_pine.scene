@@ -1,0 +1,9 @@
+lindworm-scene 1
+
+object 104f781a Old pine
+  place
+  sprite
+    picture old_pine.png
+    size 4.0 7.0
+  solid
+    at 0 -2.88

@@ -1,0 +1,8 @@
+lindworm-scene 1
+
+object 5c9e6e34 Candles
+  place
+  sprite
+    order -700
+    picture candles.png
+    size 1.75 1.875

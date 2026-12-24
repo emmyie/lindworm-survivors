@@ -1,0 +1,11 @@
+lindworm-scene 1
+
+object 27887079 Food
+  place
+  sprite
+    order -600
+    picture food.png
+    size 1.25 1.25
+  pickup
+    kind Food
+    worth 35

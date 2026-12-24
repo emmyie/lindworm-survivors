@@ -1,0 +1,8 @@
+lindworm-scene 1
+
+object 6484703f Mushrooms
+  place
+  sprite
+    order -700
+    picture mushrooms.png
+    size 1.75 1.375

@@ -1,0 +1,17 @@
+lindworm-scene 1
+
+object 416f5c1e Myling
+  place
+  sprite
+    picture myling.png
+    size 1.5 1.625
+  animation
+    frames walk
+  mob
+    damage 6
+    health 9
+    radius 0.42
+    smoke 8fb4c8
+    speed 3.9
+    ways Weave
+    weight 0.8

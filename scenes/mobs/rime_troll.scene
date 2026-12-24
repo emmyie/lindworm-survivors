@@ -1,0 +1,17 @@
+lindworm-scene 1
+
+object 2134c7c2 Rime troll
+  place
+  sprite
+    picture rime_troll.png
+    size 3.25 3.25
+  animation
+    frames walk
+  mob
+    damage 22
+    health 380
+    radius 1.05
+    smoke a8bccf
+    speed 1.9
+    weight 7
+    xp 20

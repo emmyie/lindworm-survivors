@@ -69,7 +69,7 @@ pub fn number(world: &mut World, position: Vec2, damage: i32, is_lucky: bool) {
     let id = world.objects.add("Number");
     world.place.set(id, Place::at(place));
     let color = if is_lucky { Color::hex(0xFFD766) } else { Color::hex(0xF0F0F0) };
-    let size = if is_lucky { fx!(0.625) } else { fx!(0.4375) };
+    let size = if is_lucky { fx!(0.625) } else { fx!(0.46875) };
     let text = damage.to_string();
     world.text.set(id, Text { text, size, color, order: layers::NUMBER, ..Text::default() });
     let seconds = fx!(0.5);

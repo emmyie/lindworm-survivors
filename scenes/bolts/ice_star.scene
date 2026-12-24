@@ -1,0 +1,15 @@
+lindworm-scene 1
+
+object 5edb8615 Ice star
+  place
+  sprite
+    order 520
+    picture ice_star.png
+    size 1.25 1.25
+  lifetime
+    seconds 5
+  bolt
+    damage 11
+    radius 0.36
+    speed 5.5
+    spin 180

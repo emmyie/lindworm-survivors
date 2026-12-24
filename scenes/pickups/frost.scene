@@ -1,0 +1,10 @@
+lindworm-scene 1
+
+object 5c0f1351 Frost rune
+  place
+  sprite
+    order -600
+    picture frost.png
+    size 1.5 1.5
+  pickup
+    kind Frost

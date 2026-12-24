@@ -1,0 +1,58 @@
+lindworm-scene 1
+
+object 3a42f739 Slider
+  place
+  shape
+    border 0.0625
+    border_color 3e3b52
+    color 1b1b28
+    order 20
+    size 25 1.12
+  row
+    bar 21081ce1
+    fill 2aba7dbb
+    label Slider
+    label_text 58d6dfb7
+    value_text 791e5694
+
+object 58d6dfb7 Label
+  in 3a42f739
+  place
+    position -12 0
+  text
+    align Left
+    color e4e0d2
+    order 21
+    size 0.625
+    text Slider
+
+object 791e5694 Value
+  in 3a42f739
+  place
+    position 12 0
+  text
+    align Right
+    color e4e0d2
+    order 21
+    size 0.625
+    text 5
+
+object 21081ce1 Bar
+  in 3a42f739
+  place
+    position 5 0
+  shape
+    border_color 3e3b52
+    color 0d0c14
+    order 21
+    size 10 0.375
+
+object 2aba7dbb Fill
+  in 21081ce1
+  place
+    position -2.5 0
+  shape
+    border_color 3e3b52
+    color e4e0d2
+    order 22
+    size 5 0.375

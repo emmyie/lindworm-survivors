@@ -1,0 +1,8 @@
+lindworm-scene 1
+
+object 6ab3fba7 Elder stone
+  place
+  sprite
+    order 500
+    picture elder_stone.png
+    size 1.375 1.375

@@ -120,7 +120,9 @@ pub fn update(world: &mut World) {
             sprite.color = sprite.color.with_opacity(opacity);
         }
         let animation = if world.boss[id].act == AIMS { "aim" } else { "walk" };
-        world.animation[id].play(animation);
+        if !world.mob[id].flash.is_running() {
+            world.animation[id].play(animation);
+        }
     }
 }
 

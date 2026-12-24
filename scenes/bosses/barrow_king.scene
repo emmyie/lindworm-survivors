@@ -1,0 +1,24 @@
+lindworm-scene 1
+
+object 116556b8 The Barrow King
+  place
+  sprite
+    picture barrow_king.png
+    size 5.0 6.0
+  animation
+    frames walk
+  mob
+    damage 22
+    flies true
+    health 4200
+    leaves Nothing
+    radius 1.4
+    smoke 7fc9a0
+    speed 2.7
+    ways Other
+    weight 0
+    xp 0
+  boss
+    helper mobs/draugr
+    kind King
+    throws bolts/soul_blade

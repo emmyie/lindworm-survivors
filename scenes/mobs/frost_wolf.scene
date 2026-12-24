@@ -1,0 +1,19 @@
+lindworm-scene 1
+
+object 9faa85f2 Frost wolf
+  place
+  sprite
+    picture frost_wolf.png
+    size 2.25 1.625
+  animation
+    frames walk
+  mob
+    damage 11
+    every 3.5
+    health 30
+    radius 0.6
+    smoke b8cce0
+    speed 3.1
+    ways Leap
+    weight 1.4
+    xp 2

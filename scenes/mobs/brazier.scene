@@ -1,0 +1,19 @@
+lindworm-scene 1
+
+object 52c6407d Brazier
+  place
+  sprite
+    picture brazier.png
+    size 1.5 2.25
+  animation
+    frames walk
+  mob
+    damage 0
+    health 1
+    leaves Treasure
+    radius 0.6
+    smoke ffd27a
+    speed 0
+    ways Still
+    weight 0
+    xp 0

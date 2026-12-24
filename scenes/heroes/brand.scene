@@ -1,0 +1,12 @@
+lindworm-scene 1
+
+object 13b4533d Brand
+  place
+  sprite
+    picture brand.png
+    size 2.0 2.0
+  animation
+    frames stand
+  hero
+    max_health 85
+    might 1.2

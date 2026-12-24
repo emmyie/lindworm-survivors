@@ -138,6 +138,10 @@ fn steer(world: &mut World, id: EntityId, goal: Vec2, is_angry: bool) {
     }
     world.place[id].position = next;
     world.place[id].angle = world.worm[id].heading;
+    if !world.mob[id].flash.is_running() {
+        let is_open = matches!(world.worm[id].act, CHARGES | SPITS);
+        world.animation[id].play(if is_open { "aim" } else { "walk" });
+    }
 }
 
 /// Puts each part on the way of the head, at its own distance behind it.

@@ -1,0 +1,86 @@
+lindworm-scene 1
+
+object 77a45057 Book
+  place
+  menu
+    can_close true
+    layer 1
+  screen
+    shows Book
+
+object b8ade1fe Dark
+  in 77a45057
+  place
+  shape
+    border_color 3e3b52
+    color 0c0c16ff
+    size 80 40
+
+object e6c75a7a Heading
+  in 77a45057
+  place
+    position 0 9.3
+  text
+    color f2c860
+    order 6
+    size 1.25
+    text Book of items
+
+object fa1a1a08 Name
+  in 77a45057
+  place
+    position 0 -4.6
+  text
+    color e4e0d2
+    order 6
+    size 0.9375
+    text 
+  teller
+    tells Name
+
+object 8d842c56 Line 1
+  in 77a45057
+  place
+    position 0 -5.999999999999999
+  text
+    color 9a97a6
+    order 6
+    size 0.625
+    text 
+  teller
+    tells Line1
+
+object 3ae81bc1 Line 2
+  in 77a45057
+  place
+    position 0 -7.049999999999999
+  text
+    color 9a97a6
+    order 6
+    size 0.625
+    text 
+  teller
+    tells Line2
+
+object 72ecb4c0 Line 3
+  in 77a45057
+  place
+    position 0 -8.1
+  text
+    color f2c860
+    order 6
+    size 0.625
+    text 
+  teller
+    tells Line3
+
+object 4e87ffdf Back
+  from parts/button
+  in 77a45057
+  place
+    position 0 -9.7
+  shape
+    size 8 1.5
+  row
+    does Back
+    label Back

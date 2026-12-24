@@ -1,0 +1,8 @@
+lindworm-scene 1
+
+object da0a3db6 Wave
+  place
+  sprite
+    order 600
+    picture wave.png
+    size 8.0 8.0

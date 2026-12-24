@@ -1,0 +1,20 @@
+lindworm-scene 1
+
+object 2f78703f Wisp
+  place
+  sprite
+    picture wisp.png
+    size 1.5 1.75
+  animation
+    frames walk
+  mob
+    damage 6
+    every 4.5
+    flies true
+    health 24
+    shoots bolts/ember
+    smoke 6fd0d8
+    speed 2.4
+    ways Shoot
+    weight 1.2
+    xp 3

@@ -1,0 +1,9 @@
+lindworm-scene 1
+
+object a2dbb7cb Snowflake
+  place
+  sprite
+    color eef4ffd0
+    order 880
+    picture flake.png
+    size 0.5 0.5

@@ -1,0 +1,8 @@
+lindworm-scene 1
+
+object d6a2dd7c Ribs
+  place
+  sprite
+    order -700
+    picture ribs.png
+    size 4.0 2.75

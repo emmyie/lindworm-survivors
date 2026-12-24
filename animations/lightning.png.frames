@@ -1,0 +1,8 @@
+lindworm-frames 1
+
+columns 4
+
+animation strike
+  frames 0 3
+  speed 16
+  repeat false

@@ -1,0 +1,12 @@
+lindworm-scene 1
+
+object 6a2be5c2 Sweep
+  place
+  sprite
+    order 600
+    picture sweep.png
+    size 5.0 2.75
+  animation
+    frames swing
+  lifetime
+    seconds 0

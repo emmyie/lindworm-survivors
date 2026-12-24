@@ -1,0 +1,13 @@
+lindworm-scene 1
+
+object 79d45687 Torvald
+  place
+  sprite
+    picture torvald.png
+    size 2.0 2.0
+  animation
+    frames stand
+  hero
+    armor 1
+    max_health 130
+    speed 4.6

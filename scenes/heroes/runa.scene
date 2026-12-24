@@ -1,0 +1,12 @@
+lindworm-scene 1
+
+object cd0aa247 Runa
+  place
+  sprite
+    picture runa.png
+    size 2.0 2.0
+  animation
+    frames stand
+  hero
+    cooldown 0.88
+    max_health 80

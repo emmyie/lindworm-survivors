@@ -144,7 +144,7 @@ fn show_items(world: &mut World, id: EntityId) {
         let is_full = level >= item.most();
         let color = if item.is_evolved() || is_full { ui::GOLD } else { ui::TEXT };
         let words = if item.is_evolved() { "+".to_owned() } else { level.to_string() };
-        let pen = Pen { size: fx!(0.375), color, side: 1, order: layers::HUD + 6 };
+        let pen = Pen { size: fx!(0.3125), color, side: 1, order: layers::HUD + 6 };
         new.push(ui::text(world, id, place + vec2!(0.62, -0.45), pen, &words));
     }
     let hud = &mut world.hud[id];

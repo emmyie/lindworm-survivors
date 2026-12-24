@@ -1,0 +1,14 @@
+lindworm-scene 1
+
+object 8101f91f Bone arrow
+  place
+  sprite
+    order 520
+    picture bone_arrow.png
+    size 1.5 0.6875
+  lifetime
+    seconds 5
+  bolt
+    damage 10
+    radius 0.28
+    speed 8

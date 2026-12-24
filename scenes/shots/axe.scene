@@ -1,0 +1,12 @@
+lindworm-scene 1
+
+object f6b0723c Axe
+  place
+  sprite
+    order 500
+    picture axe.png
+    size 1.5 1.5
+  shot
+    flight Returning
+    radius 0.7
+    spin 900

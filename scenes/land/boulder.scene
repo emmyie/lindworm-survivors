@@ -1,0 +1,10 @@
+lindworm-scene 1
+
+object a98b1883 Boulder
+  place
+  sprite
+    picture boulder.png
+    size 3.0 2.25
+  solid
+    at 0 -0.275
+    radius 1.05

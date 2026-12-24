@@ -1,0 +1,17 @@
+lindworm-scene 1
+
+object 27fa7444 Troll
+  place
+  sprite
+    picture troll.png
+    size 3.25 3.25
+  animation
+    frames walk
+  mob
+    damage 14
+    health 130
+    radius 1.05
+    smoke 7a8a62
+    speed 1.7
+    weight 5
+    xp 10

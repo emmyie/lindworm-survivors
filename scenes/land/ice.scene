@@ -1,0 +1,10 @@
+lindworm-scene 1
+
+object 7db3f3b4 Ice
+  place
+  sprite
+    picture ice.png
+    size 2.75 2.5
+  solid
+    at 0 -0.4
+    radius 0.95

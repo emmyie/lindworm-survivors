@@ -1,0 +1,10 @@
+lindworm-scene 1
+
+object b65fa6bc Arrow
+  place
+  sprite
+    order 500
+    picture arrow.png
+    size 1.25 0.5625
+  shot
+    radius 0.32

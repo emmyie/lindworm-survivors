@@ -1,0 +1,10 @@
+lindworm-scene 1
+
+object 2fd3be63 Pillar
+  place
+  sprite
+    picture pillar.png
+    size 2.5 4.5
+  solid
+    at 0 -1.63
+    radius 0.95

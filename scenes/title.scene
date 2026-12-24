@@ -1,0 +1,15 @@
+lindworm-scene 1
+
+object 193ad41a Backdrop
+  place
+  sprite
+    order -1000
+    picture title.png
+    size 40.0 22.5
+
+object 7a7de0cb Fireflies
+  weather
+    count 26
+    flake land/firefly
+    swing 0.8
+    wind 0.3 0.25

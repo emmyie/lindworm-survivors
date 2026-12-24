@@ -1,0 +1,9 @@
+lindworm-scene 1
+
+object 4811627e Firefly
+  place
+  sprite
+    color ffe07ab0
+    order 880
+    picture firefly.png
+    size 0.5 0.5

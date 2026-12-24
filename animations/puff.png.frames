@@ -1,0 +1,8 @@
+lindworm-frames 1
+
+columns 6
+
+animation vanish
+  frames 0 5
+  speed 16
+  repeat false

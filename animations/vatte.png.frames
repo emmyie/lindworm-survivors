@@ -1,0 +1,10 @@
+lindworm-frames 1
+
+columns 5
+
+animation hit
+  frames 4 4
+  speed 1
+
+animation walk
+  frames 0 3

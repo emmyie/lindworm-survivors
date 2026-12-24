@@ -1,0 +1,335 @@
+lindworm-scene 1
+
+object 1858a0b6 Trollwood
+  stage
+    boss bosses/troll_king
+    music trollwood.ogg
+
+object 7d7445c3 Ground
+  in 1858a0b6
+  ground
+    tile land/ground_forest
+
+object ed6f2edf Pines
+  in 1858a0b6
+  decor
+    chance 9
+    scene land/pine
+
+object 3391cc33 Old pines
+  in 1858a0b6
+  decor
+    chance 5
+    scene land/old_pine
+
+object 3ec432c1 Boulders
+  in 1858a0b6
+  decor
+    chance 3
+    scene land/boulder
+
+object 2ae76e57 Runestones
+  in 1858a0b6
+  decor
+    chance 1
+    scene land/runestone
+
+object 7b217686 Stumps
+  in 1858a0b6
+  decor
+    chance 3
+    scene land/stump
+
+object 50b395ee Mushrooms
+  in 1858a0b6
+  decor
+    chance 4
+    scene land/mushrooms
+
+object 9a8acec4 Ferns
+  in 1858a0b6
+  decor
+    scene land/fern
+
+object daadbc52 Lanterns
+  in 1858a0b6
+  lanterns
+    scene mobs/lantern
+
+object 575e4f61 Weather
+  in 1858a0b6
+  weather
+    count 22
+    flake land/firefly
+    swing 0.9
+    wind 0.3 0.2
+
+object 1f7d547d Waves
+
+object cb2ced09 0:00 vatte
+  in 1f7d547d
+  wave
+    count 14
+    every 1.0
+    mob mobs/vatte
+    to 70
+
+object 5c7df9ea 0:50 vatte
+  in 1f7d547d
+  wave
+    count 28
+    every 0.6
+    from 50
+    mob mobs/vatte
+    to 170
+
+object a58bbc42 1:10 night raven
+  in 1f7d547d
+  wave
+    count 10
+    every 1.2
+    from 70
+    mob mobs/night_raven
+    to 190
+
+object 33dee683 1:35 night raven flock
+  in 1f7d547d
+  wave
+    count 14
+    from 95
+    mob mobs/night_raven
+    shape Flock
+
+object 3464f8dd 2:00 wolf elite
+  in 1f7d547d
+  wave
+    count 1
+    from 120
+    health 14
+    mob mobs/wolf
+    shape Elite
+
+object edd38c81 1:50 wolf
+  in 1f7d547d
+  wave
+    count 10
+    every 1.6
+    from 110
+    mob mobs/wolf
+    to 250
+
+object 546ca5f2 2:50 vatte
+  in 1f7d547d
+  wave
+    count 40
+    every 0.45
+    from 170
+    mob mobs/vatte
+    to 300
+
+object c289cbe3 3:15 vatte circle
+  in 1f7d547d
+  wave
+    count 28
+    from 195
+    mob mobs/vatte
+    shape Circle
+
+object cd608af4 3:10 wisp
+  in 1f7d547d
+  wave
+    count 7
+    every 3
+    from 190
+    mob mobs/wisp
+    to 340
+
+object 0bbd1a08 3:25 wolf elite
+  in 1f7d547d
+  wave
+    count 1
+    from 205
+    health 16
+    mob mobs/wolf
+    shape Elite
+
+object 6ce586e5 4:10 wolf
+  in 1f7d547d
+  wave
+    every 0.9
+    from 250
+    mob mobs/wolf
+    to 380
+
+object db6424aa 4:25 night raven flock
+  in 1f7d547d
+  wave
+    count 24
+    from 265
+    mob mobs/night_raven
+    shape Flock
+
+object 8997b5dd 4:45 troll elite
+  in 1f7d547d
+  wave
+    count 1
+    from 285
+    health 6
+    mob mobs/troll
+    shape Elite
+
+object 1bd89287 5:00 vatte
+  in 1f7d547d
+  wave
+    count 60
+    every 0.3
+    from 300
+    mob mobs/vatte
+    to 440
+
+object b7f8c908 5:10 troll
+  in 1f7d547d
+  wave
+    count 4
+    every 4
+    from 310
+    mob mobs/troll
+    to 460
+
+object c46847ba 5:30 night raven
+  in 1f7d547d
+  wave
+    count 24
+    every 0.6
+    from 330
+    mob mobs/night_raven
+    to 470
+
+object 6aba7fae 5:55 wolf circle
+  in 1f7d547d
+  wave
+    count 18
+    from 355
+    mob mobs/wolf
+    shape Circle
+
+object ce41d039 6:05 wisp elite
+  in 1f7d547d
+  wave
+    count 1
+    from 365
+    health 22
+    mob mobs/wisp
+    shape Elite
+
+object c129c239 6:20 wisp
+  in 1f7d547d
+  wave
+    count 10
+    every 2.2
+    from 380
+    mob mobs/wisp
+    to 540
+
+object 75398842 7:20 troll elite
+  in 1f7d547d
+  wave
+    count 1
+    from 440
+    health 7
+    mob mobs/troll
+    shape Elite
+
+object cefc52ff 7:00 night raven flock
+  in 1f7d547d
+  wave
+    count 34
+    from 420
+    mob mobs/night_raven
+    shape Flock
+
+object 877639a2 6:40 wolf
+  in 1f7d547d
+  wave
+    count 36
+    every 0.5
+    from 400
+    mob mobs/wolf
+    to 540
+
+object b32a5390 7:40 troll
+  in 1f7d547d
+  wave
+    count 9
+    every 2.5
+    from 460
+    mob mobs/troll
+    to 600
+
+object 56e6a572 8:00 vatte circle
+  in 1f7d547d
+  wave
+    count 44
+    from 480
+    mob mobs/vatte
+    shape Circle
+
+object d1431c63 8:10 vatte
+  in 1f7d547d
+  wave
+    count 80
+    every 0.18
+    from 490
+    mob mobs/vatte
+    to 600
+
+object 69fdf60d 8:25 wolf elite
+  in 1f7d547d
+  wave
+    count 1
+    from 505
+    health 40
+    mob mobs/wolf
+    shape Elite
+
+object 39a09033 8:50 wolf flock
+  in 1f7d547d
+  wave
+    from 530
+    mob mobs/wolf
+    shape Flock
+
+object 3113b927 9:20 troll elite
+  in 1f7d547d
+  wave
+    count 1
+    from 560
+    health 8
+    mob mobs/troll
+    shape Elite
+
+object b20ef4d7 9:35 troll circle
+  in 1f7d547d
+  wave
+    count 9
+    from 575
+    mob mobs/troll
+    shape Circle
+
+object 12736959 9:00 night raven
+  in 1f7d547d
+  wave
+    count 40
+    every 0.35
+    from 540
+    mob mobs/night_raven
+    to 600
+
+object 668086b6 10:12 vatte
+  in 1f7d547d
+  wave
+    count 10
+    every 1.2
+    from 612
+    mob mobs/vatte
+    to 3000

@@ -1,0 +1,20 @@
+lindworm-scene 1
+
+object 3764dc77 Worm body
+  place
+  sprite
+    picture worm_body.png
+    size 3.25 3.25
+  animation
+    frames walk
+  mob
+    damage 14
+    flies true
+    health 1
+    leaves Nothing
+    radius 1.15
+    smoke 9fd8c0
+    speed 0
+    ways Other
+    weight 0
+    xp 0

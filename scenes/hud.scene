@@ -1,0 +1,250 @@
+lindworm-scene 1
+
+object 18e8958e Display
+  place
+  hud
+    boss 2b932b25
+    boss_bar 30038d8e
+    boss_fill 779577e9
+    boss_name 6b2d632b
+    gold d7f85e8b
+    kills 9b0b67c9
+    level 55ad51cf
+    news 175ce2ad
+    time 3910d10d
+    xp_bar 24dfe190
+    xp_fill 404813c2
+
+object 24dfe190 Experience
+  in 18e8958e
+  place
+    position 0 10.95
+  shape
+    border 0.0625
+    border_color 3e3b52
+    color 0c0c16d0
+    order 1000
+    size 39.8 0.5
+
+object 404813c2 Experience fill
+  in 24dfe190
+  place
+  shape
+    border_color 3e3b52
+    color 4fa0e8
+    order 1001
+    size 39.8 0.375
+
+object 55ad51cf Level
+  in 18e8958e
+  place
+    position 19.6 10.95
+  text
+    align Right
+    order 1002
+    size 0.46875
+    text Level 1
+
+object 3910d10d Time
+  in 18e8958e
+  place
+    position 0 9.75
+  text
+    color e4e0d2
+    order 1002
+    size 1.25
+    text 0:00
+
+object 83ce0842 Gold icon
+  in 18e8958e
+  place
+    position 19.3 9.9
+  sprite
+    order 1001
+    picture coin.png
+    size 0.875 0.875
+
+object d7f85e8b Gold
+  in 18e8958e
+  place
+    position 18.7 9.9
+  text
+    align Right
+    color f2c860
+    order 1002
+    size 0.625
+    text 0
+
+object 25dafc2b Kills icon
+  in 18e8958e
+  place
+    position 19.3 8.9
+  sprite
+    order 1001
+    picture skulls.png
+    size 1.125 0.8125
+
+object 9b0b67c9 Kills
+  in 18e8958e
+  place
+    position 18.7 8.9
+  text
+    align Right
+    color e4e0d2
+    order 1002
+    size 0.625
+    text 0
+
+object 175ce2ad News
+  in 18e8958e
+  place
+    position 0 5.6
+  text
+    color f2c860
+    order 1003
+    size 1.25
+    text 
+
+object 2b932b25 Boss
+  in 18e8958e
+  place
+    position 0 -30
+
+object 6b2d632b Boss name
+  in 2b932b25
+  place
+    position 0 0.85
+  text
+    color e4e0d2
+    order 1002
+    size 0.625
+    text 
+
+object 30038d8e Boss bar
+  in 2b932b25
+  place
+  shape
+    border 0.0625
+    border_color 5a5070
+    color 0c0c16d0
+    order 1000
+    size 24 0.5
+
+object 779577e9 Boss fill
+  in 30038d8e
+  place
+  shape
+    border_color 3e3b52
+    color c8504a
+    order 1001
+    size 24 0.375
+
+object 70191c4d Weapon slot 1
+  in 18e8958e
+  place
+    position -19.1 9.75
+  shape
+    border 0.0625
+    border_color 3e3b5280
+    color 0c0c16a0
+    order 1000
+    size 1.3 1.3
+
+object a1610e59 Weapon slot 2
+  in 18e8958e
+  place
+    position -17.75 9.75
+  shape
+    border 0.0625
+    border_color 3e3b5280
+    color 0c0c16a0
+    order 1000
+    size 1.3 1.3
+
+object ff1357c1 Weapon slot 3
+  in 18e8958e
+  place
+    position -16.400000000000002 9.75
+  shape
+    border 0.0625
+    border_color 3e3b5280
+    color 0c0c16a0
+    order 1000
+    size 1.3 1.3
+
+object 015f78fd Weapon slot 4
+  in 18e8958e
+  place
+    position -15.05 9.75
+  shape
+    border 0.0625
+    border_color 3e3b5280
+    color 0c0c16a0
+    order 1000
+    size 1.3 1.3
+
+object ef6d965f Weapon slot 5
+  in 18e8958e
+  place
+    position -13.7 9.75
+  shape
+    border 0.0625
+    border_color 3e3b5280
+    color 0c0c16a0
+    order 1000
+    size 1.3 1.3
+
+object 48ddff3e Charm slot 1
+  in 18e8958e
+  place
+    position -19.1 8.2
+  shape
+    border 0.0625
+    border_color 3e3b5280
+    color 0c0c16a0
+    order 1000
+    size 1.3 1.3
+
+object a5f4e657 Charm slot 2
+  in 18e8958e
+  place
+    position -17.75 8.2
+  shape
+    border 0.0625
+    border_color 3e3b5280
+    color 0c0c16a0
+    order 1000
+    size 1.3 1.3
+
+object 9fb3fbc8 Charm slot 3
+  in 18e8958e
+  place
+    position -16.400000000000002 8.2
+  shape
+    border 0.0625
+    border_color 3e3b5280
+    color 0c0c16a0
+    order 1000
+    size 1.3 1.3
+
+object f7facc8e Charm slot 4
+  in 18e8958e
+  place
+    position -15.05 8.2
+  shape
+    border 0.0625
+    border_color 3e3b5280
+    color 0c0c16a0
+    order 1000
+    size 1.3 1.3
+
+object fbf1f6c1 Charm slot 5
+  in 18e8958e
+  place
+    position -13.7 8.2
+  shape
+    border 0.0625
+    border_color 3e3b5280
+    color 0c0c16a0
+    order 1000
+    size 1.3 1.3

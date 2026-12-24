@@ -1,0 +1,10 @@
+lindworm-scene 1
+
+object e261b34b Chest
+  place
+  sprite
+    order -600
+    picture chest.png
+    size 2.0 1.75
+  pickup
+    kind Chest

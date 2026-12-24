@@ -1,0 +1,14 @@
+lindworm-scene 1
+
+object 035e9dfb Soul blade
+  place
+  sprite
+    order 520
+    picture soul_blade.png
+    size 2.125 0.875
+  lifetime
+    seconds 5
+  bolt
+    damage 16
+    radius 0.4
+    speed 7.5

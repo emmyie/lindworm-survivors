@@ -1,0 +1,10 @@
+lindworm-scene 1
+
+object ec1d1d8d Stump
+  place
+  sprite
+    picture stump.png
+    size 2.5 1.875
+  solid
+    at 0 -0.3175
+    radius 0.75

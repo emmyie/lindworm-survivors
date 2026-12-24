@@ -33,6 +33,7 @@ mod stats;
 #[cfg(test)]
 mod tests;
 mod ui;
+mod weather;
 mod weapons;
 mod worm;
 
@@ -46,6 +47,8 @@ lindworm::project! {
         decor: prop::Decor,
         lanterns: prop::Lanterns,
         placed: prop::Placed,
+        weather: weather::Weather,
+        flake: weather::Flake,
         solid: prop::Solid,
         hero: hero::Hero,
         weapon: arsenal::Weapon,
@@ -106,6 +109,7 @@ lindworm::project! {
         mob::show,
         boss::update,
         effects::fade,
+        weather::drift,
         hud::update,
     }
     bots {

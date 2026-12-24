@@ -1,1 +1,20 @@
 lindworm-scene 1
+
+object e4011434 Camera
+  place
+  camera
+    background 06060e
+    delay 0
+    height 22.5
+
+object 3d74e301 Vignette
+  in e4011434
+  place
+  sprite
+    order 900
+    picture vignette.png
+    size 40.2 22.7
+
+object 5dbaee90 Game
+  game
+    title title

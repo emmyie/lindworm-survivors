@@ -88,10 +88,6 @@ impl Grid {
         found
     }
 
-    pub fn all(&self) -> &[Near] {
-        &self.all
-    }
-
     /// The enemies that the player can see, from the closest to the furthest.
     pub fn in_view(&self, center: Vec2) -> Vec<Near> {
         let is_seen = |near: &&Near| {

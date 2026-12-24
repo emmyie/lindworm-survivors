@@ -1,0 +1,10 @@
+lindworm-scene 1
+
+object 99e7dbf7 Snow runestone
+  place
+  sprite
+    picture snow_runestone.png
+    size 2.5 3.75
+  solid
+    at 0 -1.255
+    radius 0.85

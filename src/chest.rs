@@ -53,7 +53,7 @@ pub fn open(world: &mut World) {
     let menu = ui::open(world, "menus/chest");
     let next = Timer::of(fx!(0.45));
     world.prizes.set(menu, Prizes { items, next, ..Prizes::default() });
-    let pen = Pen { size: fx!(0.5), color: ui::GOLD, side: 0, order: FRAME + 2 };
+    let pen = Pen { size: fx!(0.46875), color: ui::GOLD, side: 0, order: FRAME + 2 };
     ui::text(world, menu, vec2!(0, -4.5), pen, &format!("and {gold} gold"));
     world.pause();
 }
@@ -72,16 +72,16 @@ pub fn update(world: &mut World) {
         let y = fx!(3.6) - fx!(1.6) * Fx::int(number);
         let place = Vec2::new(fx!(-6.6), y);
         let icon = ("items.png", item.frame());
-        ui::icon(world, id, (place, vec2!(1.4, 1.4)), icon, FRAME + 2);
+        ui::icon(world, id, (place, vec2!(1.25, 1.25)), icon, FRAME + 2);
         let color = if item.is_evolved() { ui::GOLD } else { ui::TEXT };
-        let pen = Pen { size: fx!(0.6), color, side: -1, order: FRAME + 2 };
+        let pen = Pen { size: fx!(0.625), color, side: -1, order: FRAME + 2 };
         ui::text(world, id, Vec2::new(fx!(-5.4), y), pen, item.name());
         let words = match arsenal::level(world, item) {
             _ if item.is_evolved() => "Evolution!".to_owned(),
             level if level >= item.most() => "Full".to_owned(),
             level => format!("Level {level}"),
         };
-        let pen = Pen { size: fx!(0.5), color: ui::GOOD, side: 1, ..pen };
+        let pen = Pen { size: fx!(0.46875), color: ui::GOOD, side: 1, ..pen };
         ui::text(world, id, Vec2::new(fx!(7.4), y), pen, &words);
         world.sounds.play(Sound { volume: fx!(0.5), ..Sound::of("gem.wav") });
     }

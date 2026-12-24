@@ -1,0 +1,17 @@
+lindworm-scene 1
+
+object a0226f53 Night raven
+  place
+  sprite
+    picture night_raven.png
+    size 1.5 1.5
+  animation
+    frames walk
+  mob
+    flies true
+    health 6
+    radius 0.4
+    smoke 4a5478
+    speed 3.5
+    ways Weave
+    weight 0.7

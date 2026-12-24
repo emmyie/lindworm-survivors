@@ -1,0 +1,28 @@
+lindworm-scene 1
+
+object 51f1f8ee The Lindworm
+  place
+  sprite
+    picture worm_head.png
+    size 5.5 4.5
+  animation
+    frames walk
+  mob
+    damage 26
+    flies true
+    health 7000
+    leaves Nothing
+    radius 1.5
+    smoke 9fd8c0
+    speed 7
+    ways Other
+    weight 0
+    xp 0
+  boss
+    helper mobs/wormling
+    kind Worm
+    throws bolts/venom
+  worm
+    body bosses/worm_body
+    gap 1.75
+    tail bosses/worm_tail

@@ -6,7 +6,7 @@
 
 use lindworm::prelude::*;
 
-use crate::World;
+use crate::{World, menu};
 
 pub const TEXT: Color = Color::hex(0xE4E0D2);
 pub const FAINT: Color = Color::hex(0x9A97A6);
@@ -21,12 +21,29 @@ pub fn camera(world: &World) -> Option<EntityId> {
     world.camera.iter().next().map(|(id, _)| id)
 }
 
-/// Adds a scene that stays where it is on the screen.
+/// Adds a scene that stays where it is on the screen. What is drawn in a menu has numbers
+/// from 0 to 49 in its scene, and goes above the menus below it here.
 pub fn open(world: &mut World, scene: &str) -> EntityId {
     let camera = camera(world);
     let id = world.add_scene(scene, Vec2::ZERO);
     if let Some(object) = world.objects.get_mut(id) {
         object.parent = camera;
+    }
+    if world.menu.has(id) {
+        let base = menu::order(world, id);
+        let is_inside = |it: &EntityId| *it == id || world.objects.parents(*it).any(|up| up == id);
+        let inside: Vec<EntityId> = world.place.ids().into_iter().filter(is_inside).collect();
+        for it in inside {
+            if let Some(sprite) = world.sprite.get_mut(it) {
+                sprite.order += base;
+            }
+            if let Some(shape) = world.shape.get_mut(it) {
+                shape.order += base;
+            }
+            if let Some(text) = world.text.get_mut(it) {
+                text.order += base;
+            }
+        }
     }
     id
 }
@@ -101,24 +118,6 @@ pub fn panel(
         Shape { size, color, border: fx!(0.0625), border_color: LINE, order, ..Shape::default() };
     world.shape.set(id, shape);
     id
-}
-
-/// Breaks a text into lines of at most this many letters.
-pub fn wrap(words: &str, letters: usize) -> Vec<String> {
-    let mut lines = vec![String::new()];
-    for word in words.split_whitespace() {
-        let last = lines.len() - 1;
-        let length = lines[last].chars().count();
-        if length == 0 {
-            lines[last].push_str(word);
-        } else if length + 1 + word.chars().count() <= letters {
-            lines[last].push(' ');
-            lines[last].push_str(word);
-        } else {
-            lines.push(word.to_owned());
-        }
-    }
-    lines
 }
 
 /// Seconds as minutes and seconds, such as 4:05.
