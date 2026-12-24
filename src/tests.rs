@@ -295,6 +295,28 @@ fn every_level_begins_with_weak_mobs() {
     }
 }
 
+/// The number keys take a card, and the run goes on.
+#[test]
+fn a_card_can_be_taken_by_its_number() {
+    let mut run = Run::new(4, &scenes_at("levels/trollwood"));
+    run.wait(SECOND);
+    let id = hero::find(&run.world).unwrap();
+    run.world.hero[id].xp = fx!(6);
+    run.play_until(5, |world| menu::top(world).is_some());
+    assert!(run.world.is_paused());
+    run.wait(SECOND);
+    let menu = menu::top(&run.world).unwrap();
+    let cards = menu::rows_of(&run.world, menu).into_iter();
+    let cards = cards.filter(|row| run.world.row[*row].does == Does::TakeCard);
+    let wanted = run.world.row[cards.collect::<Vec<_>>()[1]].number;
+    let item = WEAPONS.iter().chain(&CHARMS).find(|item| item.frame() == wanted).unwrap();
+    let before = arsenal::level(&run.world, *item);
+    run.step(run.world.press(&[Button::Digit2], Vec2::ZERO));
+    run.wait(SECOND);
+    assert_eq!(arsenal::level(&run.world, *item), before + 1);
+    assert!(!run.world.is_paused());
+}
+
 /// Even a run that is lost early pays something.
 #[test]
 fn every_minute_pays() {
