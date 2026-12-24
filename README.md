@@ -1,6 +1,9 @@
 # Lindworm Survivors
 
-A survivors-like made with the Lindworm engine. You only walk. Your weapons fight by
+A survivors-like, made in one prompt in the
+[Lindworm engine](https://github.com/emmyie/Lindworm), version 0.1.5.
+
+You only walk. Your weapons fight by
 themselves, and with every level you choose what to become. After ten minutes the boss comes.
 
 - **3 levels**, each with 5 kinds of mobs, a look, music and a boss of its own. Winning one
@@ -12,7 +15,12 @@ themselves, and with every level you choose what to become. After ten minutes th
 
 ## Play
 
-In the editor, open this folder and press F5. Without the editor, start one of these:
+1. Install [Rust](https://rustup.rs) and the editor of
+   [Lindworm 0.1.5](https://github.com/emmyie/Lindworm/releases/tag/v0.1.5).
+2. Clone this repository, open its folder in the editor, and press F5. The editor also
+   corrects the path to the engine in `Cargo.toml`, which `cargo test` needs.
+
+To play without the editor, press Ctrl E in it to export the game. Then start one of these:
 
 - `exports/linux/lindworm-survivors`
 - `exports/windows/lindworm-survivors.exe`
