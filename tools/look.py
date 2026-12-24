@@ -90,10 +90,8 @@ def draw(path):
             shape((0, 0, wide - 1, tall - 1), fill=tint, outline=line_color if edge else None, width=edge)
             paste(view, part, px - wide / 2, py - tall / 2)
         elif kind == "text":
-            side = int(words[7])
-            text = line.split(" ", 7)[-1] if False else line[line.index(words[6]) + len(words[6]):].strip()
-            text = text[len(words[7]):].strip()
-            letters(view, px, py, h * 2 * SCALE / 5, tint, side, text)
+            side, text = re.search(r"\]\) (-?\d) (.*)$", line).groups()
+            letters(view, px, py, h * 2 * SCALE / 5, tint, int(side), text)
     out = Path(path).with_suffix(".png")
     view.convert("RGB").save(out)
     print(out)

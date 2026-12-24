@@ -66,7 +66,7 @@ pub fn leave_gem(world: &mut World, position: Vec2, xp: i32) {
     }
     let id = leave(world, "pickups/gem", position, xp);
     world.sprite[id].frame = gem_frame(xp);
-    if world.random.below(100) < 4 {
+    if world.random.below(100) < 5 {
         let near = position + vec2!(0.5, 0.2);
         leave(world, "pickups/coin", near, 1);
     }
@@ -89,8 +89,8 @@ pub fn leave_chest(world: &mut World, position: Vec2, xp: i32) {
 /// What a lantern holds.
 pub fn leave_treasure(world: &mut World, position: Vec2) {
     let (scene, worth) = match world.random.below(100) {
-        0..38 => ("pickups/coin", 3),
-        38..56 => ("pickups/purse", 15),
+        0..38 => ("pickups/coin", 5),
+        38..56 => ("pickups/purse", 25),
         56..78 => ("pickups/food", 35),
         78..87 => ("pickups/magnet", 1),
         87..94 => ("pickups/frost", 1),

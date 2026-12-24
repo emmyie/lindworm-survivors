@@ -6,6 +6,7 @@ object 193ad41a Backdrop
     order -1000
     picture title.png
     size 40.0 22.5
+  title
 
 object 7a7de0cb Fireflies
   weather

@@ -1,6 +1,6 @@
 lindworm-scene 1
 
-object 51f1f8ee The Lindworm
+object 5e3a69da The Lindworm
   place
   sprite
     picture worm_head.png
@@ -10,7 +10,7 @@ object 51f1f8ee The Lindworm
   mob
     damage 26
     flies true
-    health 7000
+    health 18000
     leaves Nothing
     radius 1.5
     smoke 9fd8c0

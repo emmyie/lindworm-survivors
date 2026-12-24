@@ -341,6 +341,9 @@ fn show(world: &mut World, id: EntityId, is_chosen: bool) {
     let (bar, fill, label) = (row.bar, row.fill, row.label.clone());
     let color = if is_chosen { ui::GOLD } else { ui::TEXT };
     let value = settings::words(world, does);
+    // A button has no room for a value at its end.
+    let is_joined = value_text.is_none() && !value.is_empty();
+    let label = if is_joined { format!("{label}: {value}") } else { label };
     for (text, words) in [(label_text, label), (value_text, value)] {
         if let Some(text) = text.and_then(|text| world.text.get_mut(text)) {
             text.text = words;

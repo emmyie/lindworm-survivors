@@ -1,6 +1,6 @@
 lindworm-scene 1
 
-object 416f5c1e Myling
+object a01dd23e Myling
   place
   sprite
     picture myling.png
@@ -8,10 +8,9 @@ object 416f5c1e Myling
   animation
     frames walk
   mob
-    damage 6
-    health 9
+    health 8
     radius 0.42
     smoke 8fb4c8
-    speed 3.9
+    speed 3.7
     ways Weave
     weight 0.8

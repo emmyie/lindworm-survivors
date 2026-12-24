@@ -35,11 +35,6 @@ const CURTAIN: Fx = fx!(0.5);
 
 /// Opens the title, unless a level is open already, as with "Play this scene".
 pub fn begin(world: &mut World) {
-    let is_title = world.game.iter().any(|(_, game)| world.level() == Some(game.title.0.as_str()));
-    if is_title && world.menu.ids().is_empty() {
-        ui::open(world, "menus/title");
-        world.sounds.play_music(Sound { volume: fx!(0.55), ..Sound::of("title.ogg") });
-    }
     for id in world.game.ids() {
         let game = &mut world.game[id];
         if game.has_begun {
@@ -52,6 +47,23 @@ pub fn begin(world: &mut World) {
         }
         if world.level().is_none() {
             open_title(world);
+        }
+    }
+}
+
+/// Belongs to the level with the title, and opens its menu.
+#[derive(Component)]
+pub struct Title {
+    #[hidden]
+    pub has_begun: bool,
+}
+
+pub fn show_title(world: &mut World) {
+    for id in world.title.ids() {
+        if !world.title[id].has_begun {
+            world.title[id].has_begun = true;
+            ui::open(world, "menus/title");
+            world.sounds.play_music(Sound { volume: fx!(0.55), ..Sound::of("title.ogg") });
         }
     }
 }

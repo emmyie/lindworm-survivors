@@ -1,6 +1,6 @@
 lindworm-scene 1
 
-object f297e3e6 Draugr
+object 96261fc1 Draugr
   place
   sprite
     picture draugr.png
@@ -8,8 +8,8 @@ object f297e3e6 Draugr
   animation
     frames walk
   mob
-    damage 8
-    health 16
+    damage 7
+    health 13
     smoke 6e8e88
-    speed 2.2
+    speed 2.15
     weight 1.3

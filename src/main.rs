@@ -40,6 +40,7 @@ mod worm;
 lindworm::project! {
     components {
         game: game::Game,
+        title: game::Title,
         curtain: game::Curtain,
         stage: stage::Stage,
         wave: stage::Wave,
@@ -86,6 +87,7 @@ lindworm::project! {
     // `mob.rs` keeps mobs apart in a simpler way, which is enough for hundreds of them.
     systems {
         game::begin,
+        game::show_title,
         stage::begin,
         prop::lay,
         prop::light,

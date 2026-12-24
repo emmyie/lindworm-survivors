@@ -1,12 +1,13 @@
 //! Bots play the game, and every run must give the same result on every computer.
 
-use std::fmt::Write;
-
 use lindworm::prelude::*;
-use lindworm::{Align, Look, Scene, Sim};
+use lindworm::{Game, Scene, Sim, Tick};
 
+use crate::World;
 use crate::bots::steer;
-use crate::{World, hero, stage};
+use crate::menu::{self, Does};
+
+mod tools;
 
 const SECOND: u32 = 60;
 
@@ -14,8 +15,85 @@ fn scenes() -> Scene {
     lindworm::start_scene!("../scenes/main.scene").unwrap()
 }
 
+/// The game without its title, as with "Play this scene" in the editor.
 fn scenes_at(level: &str) -> Scene {
     Scene { level: Some(level.to_owned()), ..scenes() }
+}
+
+/// A run whose world can be changed in between, unlike that of a [`Sim`].
+struct Run {
+    world: World,
+    tick: u32,
+}
+
+impl Run {
+    fn new(seed: u64, scenes: &Scene) -> Run {
+        Run { world: <World as Game>::new(seed, scenes), tick: 0 }
+    }
+
+    fn step(&mut self, pad: Pad) {
+        let tick = Tick { number: self.tick, inputs: &[pad] };
+        for system in World::SYSTEMS {
+            (system.run)(&mut self.world, &tick);
+        }
+        self.tick += 1;
+    }
+
+    /// Does nothing for a while.
+    fn wait(&mut self, ticks: u32) {
+        for _ in 0..ticks {
+            self.step(Pad::default());
+        }
+    }
+
+    /// Lets the bot play until something is true.
+    fn play_until(&mut self, most_seconds: u32, is_there: fn(&World) -> bool) {
+        for _ in 0..most_seconds * SECOND {
+            if is_there(&self.world) {
+                return;
+            }
+            self.step(steer(&self.world));
+        }
+        let level = self.world.level();
+        panic!("nothing after {most_seconds} seconds in {level:?}, {:?}", self.chosen());
+    }
+
+    /// Presses an action once, and waits until menus are ready.
+    fn press(&mut self, action: &str) {
+        let pad = self.world.act(&[action], &[], Vec2::ZERO);
+        self.step(pad);
+        self.wait(45);
+    }
+
+    /// Pushes a direction once.
+    fn go(&mut self, way: Vec2) {
+        let pad = self.world.act(&[], &[("move", way)], Vec2::ZERO);
+        self.step(pad);
+        self.wait(1);
+    }
+
+    /// Clicks the row of the open menu that does this, with this number.
+    fn click(&mut self, does: Does, number: i32) {
+        let world = &self.world;
+        let menu = menu::top(world).expect("a menu is open");
+        let is_it = |id: &EntityId| {
+            let row = &world.row[*id];
+            (row.does, row.number) == (does, number)
+        };
+        let row = menu::rows_of(world, menu).into_iter().find(is_it);
+        let row = row.unwrap_or_else(|| panic!("no row does {does:?} {number}"));
+        let place = world.objects.place(&world.place, row).position;
+        let pad = world.press(&[Button::MouseLeft], place);
+        self.step(pad);
+        self.wait(45);
+    }
+
+    /// What the chosen row of the open menu does, and its number.
+    fn chosen(&self) -> Option<(Does, i32)> {
+        let menu = menu::top(&self.world)?;
+        let row = &self.world.row[self.world.menu[menu].chosen?];
+        Some((row.does, row.number))
+    }
 }
 
 #[test]
@@ -23,114 +101,9 @@ fn the_scenes_fit_the_game() {
     assert_eq!(lindworm::check::<World>(&scenes()), []);
 }
 
-/// Writes what can be seen at some moments of a run, so that `tools/look.py` can draw it
-/// without a window. Set `LOOK` to a level, a seed, and the seconds, such as
-/// `levels/fell 1 30 90`.
 #[test]
-#[ignore = "only writes files to look at"]
-fn look() {
-    let wanted = std::env::var("LOOK").expect("set LOOK, such as `levels/fell 1 30 90`");
-    let mut words = wanted.split_whitespace();
-    let level = words.next().unwrap();
-    let seed = words.next().unwrap().parse().unwrap();
-    let mut sim = Sim::<World>::new(seed, &scenes_at(level));
-    for second in words.map(|word| word.parse::<u32>().unwrap()) {
-        while sim.tick() < second * SECOND {
-            let pad = steer(sim.game());
-            sim.step(&[pad]);
-        }
-        store(sim.game(), &format!("{}-{second}", level.replace('/', "-")));
-    }
-}
-
-/// One line for each item: its look, place, half size, angle, color, and what it shows.
-fn store(world: &World, name: &str) {
-    let picture = world.picture();
-    let mut lines = format!("view {} {}\n", place(picture.center), picture.height);
-    for item in picture.items {
-        let base = format!("{} {} {}", place(item.center), place(item.half), item.angle.raw());
-        let color = item.color;
-        let what = match item.look {
-            Look::Shape { form, corner, border, border_color } => {
-                format!("shape {base} {color:?} {form:?} {corner} {border} {border_color:?}")
-            }
-            Look::Sprite(it) => format!(
-                "sprite {base} {color:?} {} {} {} {} {}",
-                it.picture, it.columns, it.rows, it.number, it.flip
-            ),
-            Look::Text(words, align) => {
-                let side = match align {
-                    Align::Left => -1,
-                    Align::Center => 0,
-                    Align::Right => 1,
-                };
-                format!("text {base} {color:?} {side} {words}")
-            }
-        };
-        writeln!(lines, "{}", what.replace('\n', " ")).unwrap();
-    }
-    let folder = concat!(env!("CARGO_MANIFEST_DIR"), "/target/look");
-    std::fs::create_dir_all(folder).unwrap();
-    std::fs::write(format!("{folder}/{name}.txt"), lines).unwrap();
-}
-
-fn place(place: Vec2) -> String {
-    format!("{} {}", place.x, place.y)
-}
-
-/// How whole runs of the bot go. Set `BALANCE` to a level, the number of runs, and
-/// whether everything in the shop was bought, such as `levels/barrows 8 0.5`.
-#[test]
-#[ignore = "takes minutes, and only prints"]
-fn balance() {
-    let wanted = std::env::var("BALANCE").expect("set BALANCE, such as `levels/barrows 8`");
-    let mut words = wanted.split_whitespace();
-    let level = words.next().unwrap().to_owned();
-    let runs: u64 = words.next().unwrap().parse().unwrap();
-    let threads: Vec<_> = (1..=runs)
-        .map(|seed| {
-            let level = level.clone();
-            std::thread::spawn(move || whole_run(&level, seed))
-        })
-        .collect();
-    for thread in threads {
-        println!("{}", thread.join().unwrap());
-    }
-}
-
-fn whole_run(level: &str, seed: u64) -> String {
-    let mut sim = Sim::<World>::new(seed, &scenes_at(level));
-    let mut levels = Vec::new();
-    let mut last = String::new();
-    let mut slowest = 0;
-    while sim.game().results.iter().next().is_none() && sim.tick() < 25 * 60 * SECOND {
-        let before = std::time::Instant::now();
-        for _ in 0..SECOND {
-            let pad = steer(sim.game());
-            sim.step(&[pad]);
-        }
-        slowest = slowest.max(before.elapsed().as_micros() / u128::from(SECOND));
-        let world = sim.game();
-        let Some(id) = hero::find(world) else { continue };
-        let it = &world.hero[id];
-        let seconds = stage::seconds(world);
-        if seconds / 60 >= levels.len() as i32 {
-            let mobs = world.mob.iter().count();
-            levels.push(format!("{}/{}hp/{mobs}m", it.level, it.health.floor()));
-        }
-        let mut items: Vec<String> = Vec::new();
-        for id in crate::arsenal::weapons(world) {
-            let weapon = &world.weapon[id];
-            items.push(format!("{:?}{}:{}", weapon.item, weapon.level, weapon.done));
-        }
-        for id in crate::arsenal::charms(world) {
-            items.push(format!("{:?}{}", world.charm[id].item, world.charm[id].level));
-        }
-        let gold = it.gold.floor();
-        last = format!("{} kills {} gold  {}", it.kills, gold, items.join(" "));
-    }
-    let world = sim.game();
-    let end = if stage::is_won(world) { "WON" } else { "lost" };
-    let time = crate::ui::time(stage::seconds(world));
-    format!("{seed}: {end} at {time}, slowest {slowest} us/tick\n   {}\n   {last}", levels.join(" "))
+fn a_level_begins() {
+    let mut sim = Sim::<World>::new(1, &scenes_at("levels/trollwood"));
+    sim.step(&[Pad::default()]);
+    assert_eq!(sim.game().hero.ids().len(), 1);
 }

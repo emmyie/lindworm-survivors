@@ -49,7 +49,7 @@ pub static HEROES: [Person; 6] = [
         price: 1200,
     },
     Person {
-        name: "The Changeling",
+        name: "Changeling",
         scene: "heroes/changeling",
         picture: "changeling.png",
         weapon: Item::Nettle,

@@ -1,6 +1,6 @@
 lindworm-scene 1
 
-object 15a91189 The Troll King
+object a0f9969c The Troll King
   place
   sprite
     picture troll_king.png
@@ -10,7 +10,7 @@ object 15a91189 The Troll King
   mob
     damage 20
     flies true
-    health 2600
+    health 6500
     leaves Nothing
     radius 1.9
     smoke 7a8a62

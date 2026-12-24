@@ -19,7 +19,7 @@ pub struct Prizes {
 }
 
 /// Gold that is in every chest.
-const GOLD: i32 = 30;
+const GOLD: i32 = 40;
 const FRAME: i32 = layers::MENU + 10;
 
 pub fn open(world: &mut World) {

@@ -1,6 +1,6 @@
 lindworm-scene 1
 
-object 116556b8 The Barrow King
+object 49abd869 The Barrow King
   place
   sprite
     picture barrow_king.png
@@ -8,9 +8,9 @@ object 116556b8 The Barrow King
   animation
     frames walk
   mob
-    damage 22
+    damage 20
     flies true
-    health 4200
+    health 7500
     leaves Nothing
     radius 1.4
     smoke 7fc9a0

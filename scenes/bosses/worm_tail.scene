@@ -1,6 +1,6 @@
 lindworm-scene 1
 
-object 4e63a0ac Worm tail
+object c110db06 Worm tail
   place
   sprite
     picture worm_tail.png

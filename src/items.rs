@@ -143,7 +143,7 @@ static LEVELS: [Weapon; 10] = [
             &[More(1)],
             &[Pierce(1), Damage(3)],
             &[More(1), Sooner(88)],
-            &[Damage(8), Pierce(1)],
+            &[Damage(10), Pierce(2)],
         ],
     ),
     // Throwing Axe
@@ -203,15 +203,15 @@ static LEVELS: [Weapon; 10] = [
     ),
     // Thunder Amulet
     weapon(
-        Numbers { damage: fx!(18), cooldown: fx!(2.2), count: 2, push: fx!(1), ..BASE },
+        Numbers { damage: fx!(22), cooldown: fx!(2), count: 2, push: fx!(1), ..BASE },
         "flash",
         [
             &[More(1)],
-            &[Damage(8)],
-            &[More(1), Area(15)],
-            &[Damage(10)],
+            &[Damage(12)],
+            &[More(1), Area(20)],
+            &[Damage(14)],
             &[More(1), Sooner(85)],
-            &[Damage(16), More(1)],
+            &[Damage(22), More(1)],
         ],
     ),
     // Ember Flask
@@ -237,23 +237,23 @@ static LEVELS: [Weapon; 10] = [
     // Rime Staff
     weapon(
         Numbers {
-            damage: fx!(8),
-            cooldown: fx!(1.5),
+            damage: fx!(9),
+            cooldown: fx!(1.4),
             count: 3,
             speed: fx!(12),
-            lasts: fx!(0.55),
-            pierce: 2,
+            lasts: fx!(0.6),
+            pierce: 3,
             push: fx!(2),
             ..BASE
         },
         "shard",
         [
-            &[Damage(3)],
+            &[Damage(4)],
             &[More(2)],
-            &[Pierce(1), Longer(1)],
-            &[Damage(5), Sooner(85)],
+            &[Pierce(2), Longer(1)],
+            &[Damage(6), Sooner(85)],
             &[More(2)],
-            &[Damage(8), Pierce(1)],
+            &[Damage(10), Pierce(2)],
         ],
     ),
     // War Horn
@@ -349,10 +349,10 @@ static EVOLVED: [Numbers; 10] = [
     },
     // Mjolnir
     Numbers {
-        damage: fx!(80),
-        cooldown: fx!(1.2),
-        count: 7,
-        area: fx!(1.7),
+        damage: fx!(120),
+        cooldown: fx!(1.1),
+        count: 8,
+        area: fx!(2),
         push: fx!(2),
         ..BASE
     },
@@ -368,8 +368,8 @@ static EVOLVED: [Numbers; 10] = [
     },
     // Fimbulwinter
     Numbers {
-        damage: fx!(48),
-        cooldown: fx!(2.2),
+        damage: fx!(58),
+        cooldown: fx!(2),
         area: fx!(8),
         speed: fx!(12),
         pierce: 99,
@@ -378,13 +378,13 @@ static EVOLVED: [Numbers; 10] = [
     },
     // Gjallarhorn
     Numbers {
-        damage: fx!(42),
-        cooldown: fx!(2),
+        damage: fx!(66),
+        cooldown: fx!(1.8),
         count: 3,
         area: fx!(8.5),
         speed: fx!(15),
         pierce: 99,
-        push: fx!(14),
+        push: fx!(8),
         ..BASE
     },
     // Hugin and Munin

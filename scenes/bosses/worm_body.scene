@@ -1,6 +1,6 @@
 lindworm-scene 1
 
-object 3764dc77 Worm body
+object acf7f0e6 Worm body
   place
   sprite
     picture worm_body.png

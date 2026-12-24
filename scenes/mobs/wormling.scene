@@ -1,6 +1,6 @@
 lindworm-scene 1
 
-object fb6677a1 Wormling
+object 7128bffb Wormling
   place
   sprite
     picture wormling.png
