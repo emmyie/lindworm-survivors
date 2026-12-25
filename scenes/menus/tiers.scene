@@ -1,0 +1,86 @@
+lindworm-scene 1
+
+object fde0398f Tiers
+  place
+  menu
+    can_close true
+    layer 3
+  screen
+    shows Tiers
+
+object 3be0977b Dark
+  in fde0398f
+  place
+  shape
+    border_color 3e3b52
+    color 0c0c16ff
+    size 80 40
+
+object 85da742b Heading
+  in fde0398f
+  place
+    position 0 9.3
+  text
+    color f2c860
+    order 6
+    size 1.25
+    text How hard?
+
+object 8aa2b4ef Name
+  in fde0398f
+  place
+    position 0 -4.6
+  text
+    color e4e0d2
+    order 6
+    size 0.9375
+    text 
+  teller
+    tells Name
+
+object df82c489 Line 1
+  in fde0398f
+  place
+    position 0 -5.999999999999999
+  text
+    color 9a97a6
+    order 6
+    size 0.625
+    text 
+  teller
+    tells Line1
+
+object 79b9d299 Line 2
+  in fde0398f
+  place
+    position 0 -7.049999999999999
+  text
+    color 9a97a6
+    order 6
+    size 0.625
+    text 
+  teller
+    tells Line2
+
+object ad6b8984 Line 3
+  in fde0398f
+  place
+    position 0 -8.1
+  text
+    color f2c860
+    order 6
+    size 0.625
+    text 
+  teller
+    tells Line3
+
+object c3cad0de Back
+  from parts/button
+  in fde0398f
+  place
+    position 0 -9.7
+  shape
+    size 8 1.5
+  row
+    does Back
+    label Back

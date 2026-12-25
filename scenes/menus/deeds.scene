@@ -1,0 +1,86 @@
+lindworm-scene 1
+
+object 41379917 Deeds
+  place
+  menu
+    can_close true
+    layer 1
+  screen
+    shows Deeds
+
+object ae4948a9 Dark
+  in 41379917
+  place
+  shape
+    border_color 3e3b52
+    color 0c0c16ff
+    size 80 40
+
+object 98091cd6 Heading
+  in 41379917
+  place
+    position 0 9.3
+  text
+    color f2c860
+    order 6
+    size 1.25
+    text Deeds
+
+object a81986b8 Name
+  in 41379917
+  place
+    position 0 -4.6
+  text
+    color e4e0d2
+    order 6
+    size 0.9375
+    text 
+  teller
+    tells Name
+
+object f6048f37 Line 1
+  in 41379917
+  place
+    position 0 -5.999999999999999
+  text
+    color 9a97a6
+    order 6
+    size 0.625
+    text 
+  teller
+    tells Line1
+
+object 39ae605f Line 2
+  in 41379917
+  place
+    position 0 -7.049999999999999
+  text
+    color 9a97a6
+    order 6
+    size 0.625
+    text 
+  teller
+    tells Line2
+
+object 5a9af181 Line 3
+  in 41379917
+  place
+    position 0 -8.1
+  text
+    color f2c860
+    order 6
+    size 0.625
+    text 
+  teller
+    tells Line3
+
+object 75786ed9 Back
+  from parts/button
+  in 41379917
+  place
+    position 0 -9.7
+  shape
+    size 8 1.5
+  row
+    does Back
+    label Back

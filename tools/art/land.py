@@ -4,7 +4,7 @@ import math
 
 import numpy as np
 
-from .kit import Canvas, noise, ramp, save
+from .kit import Canvas, grow, noise, ramp, save
 
 SIZE = 512
 DARK = (13, 11, 20)
@@ -382,7 +382,188 @@ def vignette():
     save("vignette", c)
 
 
+# Helheim: wet black stone and ash, which stays darker than all who walk on it.
+
+def hel_ground():
+    ground = Ground([(17, 16, 24), (20, 18, 28), (23, 21, 32), (26, 23, 36), (29, 26, 40)], 71)
+    wet = noise(SIZE, 5, 72, 3)
+    ground.pixels[wet < 0.28] = layered([(13, 14, 23), (16, 17, 28)], noise(SIZE, 11, 73, 2))[wet < 0.28]
+    ground.pixels[(wet >= 0.28) & (wet < 0.288)] = (25, 24, 38)
+
+    def ash(x, y, random):
+        color = [(40, 37, 50), (34, 31, 46), (46, 43, 56)][random.integers(0, 3)]
+        ground.spot(x, y, color)
+        if random.random() < 0.4:
+            ground.spot(x + 1, y, color)
+
+    ground.scatter(1100, ash)
+    ground.scatter(150, pebble(ground, ramp(0x34303F), 3))
+
+    def crack(x, y, random):
+        angle = random.uniform(0, 6.3)
+        for step in range(random.integers(14, 44)):
+            angle += random.uniform(-0.6, 0.6)
+            x, y = x + math.cos(angle) * 1.2, y + math.sin(angle) * 1.2
+            ground.spot(x, y, (9, 9, 15))
+            ground.spot(x, y + 1, (34, 31, 46))
+            if 6 < step < 16:
+                ground.spot(x, y, (34, 76, 62))
+
+    ground.scatter(26, crack)
+    ground.save("ground_helheim")
+
+
+def thorn_tree():
+    random = np.random.default_rng(8)
+    c = Canvas(72, 80)
+    colors = ramp(0x201C2A, 6)
+
+    def branch(x, y, angle, length, thick):
+        nx, ny = x + math.cos(angle) * length, y - math.sin(angle) * length
+        c.limb(x, y, nx, ny, thick, thick * 0.66, colors)
+        for part in (0.35, 0.75):
+            side = 1 if random.random() < 0.5 else -1
+            px, py = x + (nx - x) * part, y + (ny - y) * part
+            tx = px + math.cos(angle + side * 1.3) * (thick + 3)
+            ty = py - math.sin(angle + side * 1.3) * (thick + 3)
+            c.poly([(px - 1.4, py), (tx, ty), (px + 1.4, py)], colors, 0.12)
+        if thick > 1.1:
+            for side in (-1, 1):
+                branch(nx, ny, angle + side * random.uniform(0.4, 0.85), length * random.uniform(0.62, 0.8), thick * 0.6)
+
+    branch(36, 74, math.pi / 2 - 0.1, 22, 5.4)
+    c.limb(36, 72, 26, 75, 3, 1.2, colors)
+    c.limb(36, 72, 46, 75, 3, 1.2, colors)
+    c.path([(35, 70), (37, 62), (35, 56)], colors[0])
+    c.outline()
+    for x, y in [(14, 22), (58, 30), (44, 10), (22, 44), (55, 52)]:
+        c.dot(x, y, (190, 255, 205))
+        c.dots([(x - 1, y), (x + 1, y), (x, y - 1), (x, y + 1)], (70, 180, 120), 150)
+    c.shadow(36, 75, 14, 3.4, alpha=110)
+    save("thorn_tree", c)
+
+
+def bone(c, x0, y0, x1, y1, colors):
+    c.limb(x0, y0, x1, y1, 1.0, 1.0, colors)
+    for x, y in [(x0, y0), (x1, y1)]:
+        c.blob(x, y, 1.6, 1.5, colors)
+
+
+def hel_rock():
+    c = Canvas(52, 38)
+    colors = ramp(0x3C3850, 6)
+    c.poly([(4, 30), (6, 16), (15, 8), (24, 4), (35, 9), (46, 17), (48, 30), (38, 35), (14, 35)], colors)
+    c.poly([(15, 8), (24, 4), (35, 9), (27, 15), (17, 15)], colors, 0.24)
+    c.path([(30, 14), (34, 22), (31, 30)], colors[0])
+    old = ramp(0x8E9A8C)
+    # A skull that looks out of the rock, and ribs
+    c.blob(18, 22, 5, 4.6, old)
+    c.blob(19, 26, 3.2, 2.2, old, light=-0.05)
+    c.dots([(16, 21), (17, 21), (16, 22), (17, 22), (20, 21), (21, 21), (20, 22), (21, 22), (19, 24)], (20, 16, 30))
+    c.limb(31, 20, 42, 23, 0.9, 0.9, old)
+    for x in (32, 36, 40):
+        c.path([(x, 20), (x + 2, 23), (x + 2, 26), (x, 29)], old[3])
+    bone(c, 7, 33, 15, 31, old)
+    finish(c, (26, 33, 23, 4), "hel_rock")
+
+
+def soul_stone():
+    c = Canvas(40, 60)
+    colors = ramp(0x3A364E, 6)
+    c.poly([(7, 54), (9, 30), (7, 16), (15, 8), (19, 2), (25, 9), (33, 13), (31, 30), (34, 54)], colors)
+    c.poly([(15, 8), (19, 2), (25, 9), (20, 13)], colors, 0.25)
+    c.path([(29, 17), (25, 22), (28, 27)], colors[0])
+    light = (110, 240, 160)
+    # Runes, one below the other
+    for y, strokes in [(18, [(-3, 3), (3, -1), (-3, 1)]), (29, [(3, -3), (-3, 0), (3, 3)]), (40, [(-3, -3), (3, 3), (3, -3), (-3, 3)])]:
+        c.line(20, y - 4, 20, y + 4, light)
+        c.path([(20 + dx, y + dy) for dx, dy in strokes], light)
+    for x, y, r in [(9, 53, 5), (30, 53, 5.4)]:
+        c.blob(x, y, r, 2.6, ramp(0x4A3E68))
+    c.outline()
+    there = c.pixels[..., :3]
+    lit = (there == light).all(axis=2)
+    around = grow(lit) & ~lit & (c.pixels[..., 3] == 255)
+    there[around] = (there[around].astype(int) + (40, 130, 90)) // 2
+    c.shadow(20, 55, 17, 3.6, alpha=110)
+    save("soul_stone", c)
+
+
+def broken_gate():
+    """One side of an arch that fell long ago."""
+    c = Canvas(56, 72)
+    stone = ramp(0x4A465C, 6)
+    for y, wide in [(60, 15), (54, 12.6)]:
+        c.poly([(20 - wide, y), (20 + wide, y), (20 + wide, y + 7), (20 - wide, y + 7)], stone)
+    c.poly([(10, 54), (10, 24), (30, 24), (30, 54)], stone)
+    for y in (33, 43):
+        c.line(10, y, 29, y, stone[0])
+        c.line(10, y + 1, 29, y + 1, stone[4])
+    c.line(21, 25, 21, 32, stone[1])
+    c.line(17, 44, 17, 53, stone[1])
+    # Stones of the arch, each one turned a little more
+    for number, angle in enumerate(range(180, 280, 22)):
+        first, second = math.radians(angle), math.radians(angle + 20)
+        points = [(36 + math.cos(a) * r, 26 + math.sin(a) * r * 1.0) for a, r in
+                  [(first, 26), (second, 26), (second, 8), (first, 8)]]
+        c.poly(points, stone, 0.12 - number * 0.05)
+    c.poly([(36, 0.6), (45, 2), (42, 6), (48, 10), (40, 13), (42, 18), (36, 18)], stone, -0.08)
+    c.path([(14, 26), (17, 31), (15, 37), (18, 42)], stone[0])
+    light = (100, 220, 150)
+    c.line(20, 36, 20, 41, light)
+    c.path([(17, 37), (20, 39), (23, 37)], light)
+    for x, y, r in [(12, 54, 4), (46, 64, 5), (38, 66, 3)]:
+        c.poly([(x - r, y + 2), (x - r * 0.6, y - r * 0.8), (x + r * 0.7, y - r * 0.6), (x + r, y + 2)], stone, 0.05)
+    finish(c, (22, 66, 20, 3.6), "broken_gate")
+
+
+def bone_heap():
+    c = Canvas(36, 26)
+    old = ramp(0x8C948A)
+    bone(c, 5, 19, 17, 13, old)
+    bone(c, 30, 20, 19, 12, old)
+    bone(c, 10, 11, 24, 18, old)
+    for x, y in [(14, 17), (26, 19)]:
+        c.blob(x, y, 4.6, 4.2, old)
+        c.blob(x + 1, y + 3, 2.8, 1.8, old, light=-0.05)
+        c.dots([(x - 1, y), (x - 1, y + 1), (x, y), (x + 2, y), (x + 3, y), (x + 2, y + 1)], (26, 20, 34))
+    bone(c, 6, 22, 30, 23, old)
+    finish(c, (18, 22, 15, 2.6), "bone_heap")
+
+
+def ghost_lilies():
+    c = Canvas(28, 22)
+    stem = (58, 92, 100)
+    for x, y, lean in [(8, 9, 1), (18, 5, -1), (21, 13, -2)]:
+        c.path([(x + lean, 19), (x + lean * 0.6, (y + 19) / 2), (x, y + 2)], stem)
+    for x in (6, 16, 24):
+        c.poly([(x - 1, 20), (x - 4, 14), (x + 2, 18)], ramp(0x2E5A60), 0.05)
+    c.outline()
+    petal = ramp(0xA8ECC8, 6)
+    for x, y in [(8, 9), (18, 5), (21, 13)]:
+        flower = Canvas(28, 22)
+        for dx, dy, tilt in [(-2.8, 0, 0.5), (2.8, 0, -0.5), (-1.6, -2.4, 1.1), (1.6, -2.4, -1.1)]:
+            flower.blob(x + dx, y + dy, 2.3, 1.3, petal, tilt=tilt, light=0.1)
+        flower.outline((30, 70, 70))
+        flower.dots([(x, y), (x, y - 1)], (255, 240, 150))
+        c.over(flower)
+    c.glow((100, 240, 170), 3, 75)
+    c.shadow(14, 19, 10, 2)
+    save("ghost_lilies", c)
+
+
+def dead_realm():
+    hel_ground()
+    thorn_tree()
+    soul_stone()
+    hel_rock()
+    broken_gate()
+    bone_heap()
+    ghost_lilies()
+
+
 def draw():
+    dead_realm()
     forest_ground()
     barrow_ground()
     fell_ground()

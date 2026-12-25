@@ -4,7 +4,7 @@
 use lindworm::prelude::*;
 
 use crate::items::{Item, SLOTS};
-use crate::{World, hero};
+use crate::{World, deeds, hero};
 
 /// A weapon that the hero carries. Rules add it.
 #[derive(Component)]
@@ -136,6 +136,9 @@ pub fn can_take(world: &World, item: Item) -> bool {
     let level = level(world, item);
     if level > 0 {
         return level < item.most();
+    }
+    if deeds::key_to(world, item).is_some() {
+        return false;
     }
     if item.is_weapon() {
         let is_evolved = item.evolution().is_some_and(|evolved| self::level(world, evolved) > 0);

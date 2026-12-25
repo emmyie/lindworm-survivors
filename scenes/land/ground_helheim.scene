@@ -1,0 +1,8 @@
+lindworm-scene 1
+
+object 3591f011 Helheim ground
+  place
+  sprite
+    order -1000
+    picture ground_helheim.png
+    size 32.0 32.0

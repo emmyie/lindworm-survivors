@@ -4,7 +4,7 @@ use lindworm::prelude::*;
 
 use crate::menu::{self, Does};
 use crate::pickup::Kind;
-use crate::{World, arsenal, hero, stage};
+use crate::{World, arsenal, hero, level_up, relics, stage};
 
 /// Walks away from mobs and toward gems, and takes what helps an evolution.
 /// Stops when the results are there.
@@ -42,7 +42,10 @@ fn worth(world: &World, row: EntityId) -> i32 {
                 .iter()
                 .chain(&crate::items::CHARMS)
                 .find(|item| item.frame() == number);
-            let Some(item) = item.copied() else { return 1 };
+            // With a full build, more damage is worth the most.
+            let Some(item) = item.copied() else {
+                return if number == level_up::TAKES_STRENGTH { 2 } else { 1 };
+            };
             let level = arsenal::level(world, item);
             let weapons = world.weapon.iter().count() as i32;
             if item.is_weapon() {
@@ -54,6 +57,21 @@ fn worth(world: &World, row: EntityId) -> i32 {
                 .any(|weapon| weapon.pair() == Some(item) && arsenal::level(world, *weapon) > 0);
             if helps && level == 0 { 75 } else { 40 - level }
         }
+        // Those that help without a plan come first.
+        Does::TakeRelic => {
+            let best = [
+                relics::RAVEN_BANNER,
+                relics::GIANTS_BELT,
+                relics::FENRIRS_CHAIN,
+                relics::ODINS_EYE,
+                relics::FROST_HEART,
+                relics::GLASS_EYE,
+                relics::SLEIPNIRS_SHOE,
+            ];
+            let place = best.iter().position(|relic| *relic as i32 == number);
+            50 - place.unwrap_or(20) as i32
+        }
+        Does::PickTier => 10,
         Does::Play | Does::PickHero | Does::PickStage | Does::CloseChest => 10,
         _ => 0,
     }
@@ -76,6 +94,9 @@ fn way(world: &World, hero: Vec2) -> Vec2 {
     }
     for (id, _) in world.bolt.iter() {
         wanted += away(world.place[id].position, fx!(2.4)) * fx!(2);
+    }
+    for (id, geyser) in world.geyser.iter() {
+        wanted += away(world.place[id].position, geyser.radius + fx!(1.2)) * fx!(3);
     }
     // The closest thing that is worth something.
     let value = |kind: Kind| match kind {

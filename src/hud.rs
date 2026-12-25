@@ -3,7 +3,7 @@
 use lindworm::prelude::*;
 
 use crate::ui::{self, Pen};
-use crate::{World, arsenal, hero, layers, stage};
+use crate::{World, arsenal, hero, layers, rage, stage};
 
 /// The top of the scene `hud`, with the objects that rules change.
 #[derive(Component)]
@@ -34,9 +34,15 @@ pub struct Hud {
     pub health_back: Option<EntityId>,
     #[hidden]
     pub health_fill: Option<EntityId>,
+    /// The thin bar of rage below that of health.
+    #[hidden]
+    pub rage_back: Option<EntityId>,
+    #[hidden]
+    pub rage_fill: Option<EntityId>,
 }
 
 const HEALTH: Vec2 = vec2!(1.7, 0.2);
+const RAGE: Vec2 = vec2!(1.7, 0.12);
 
 pub fn begin(world: &mut World, hero: EntityId) {
     let id = ui::open(world, "hud");
@@ -45,12 +51,18 @@ pub fn begin(world: &mut World, hero: EntityId) {
     let order = layers::NUMBER - 10;
     let back = ui::panel(world, hero, (place, HEALTH + vec2!(0.12, 0.12)), Color::BLACK, order);
     let fill = ui::panel(world, hero, (place, HEALTH), ui::BAD, order + 1);
-    for bar in [back, fill] {
+    let below = vec2!(0, -1.4);
+    let rage_back = ui::panel(world, hero, (below, RAGE + vec2!(0.12, 0.12)), Color::BLACK, order);
+    let rage_fill = ui::panel(world, hero, (below, RAGE), ANGRY, order + 1);
+    for bar in [back, fill, rage_back, rage_fill] {
         world.shape[bar].border = Fx::ZERO;
     }
     let hud = &mut world.hud[id];
     (hud.health_back, hud.health_fill) = (Some(back), Some(fill));
+    (hud.rage_back, hud.rage_fill) = (Some(rage_back), Some(rage_fill));
 }
+
+const ANGRY: Color = Color::hex(0xD8703A);
 
 /// Shows a line for a few seconds.
 pub fn announce(world: &mut World, words: &str) {
@@ -104,6 +116,10 @@ pub fn update(world: &mut World) {
     if let Some(place) = hud.health_fill.and_then(|fill| world.place.get_mut(fill)) {
         place.position.x = HEALTH.x * (part.min(Fx::ONE) - Fx::ONE) / fx!(2);
     }
+    fill(world, hud.rage_back, hud.rage_fill, rage::part(&it) * RAGE.x / (RAGE.x + fx!(0.12)));
+    if let Some(shape) = hud.rage_fill.and_then(|fill| world.shape.get_mut(fill)) {
+        shape.color = if it.raging.is_running() { ui::GOLD } else { ANGRY };
+    }
     show_items(world, id);
 }
 
@@ -122,14 +138,17 @@ fn show_boss(world: &mut World, hud: &Hud) {
     fill(world, hud.boss_bar, hud.boss_fill, part);
 }
 
-/// Draws the row of weapons and the row of charms again when something changed.
+/// Draws the rows of weapons, charms and relics again when something changed.
 fn show_items(world: &mut World, id: EntityId) {
     let weapons = arsenal::weapons(world).into_iter().map(|id| &world.weapon[id]);
     let weapons = weapons.map(|weapon| (weapon.item, weapon.level, 0, weapon.slot));
     let charms = arsenal::charms(world).into_iter().map(|id| &world.charm[id]);
     let charms = charms.map(|charm| (charm.item, charm.level, 1, charm.slot));
     let items: Vec<_> = weapons.chain(charms).collect();
-    let shown = items.iter().flat_map(|(item, level, ..)| [item.frame(), *level]).collect();
+    let relics = world.hero.iter().next().map(|(_, hero)| hero.relics.clone());
+    let relics = relics.unwrap_or_default();
+    let shown = items.iter().flat_map(|(item, level, ..)| [item.frame(), *level]);
+    let shown: Vec<i32> = shown.chain(relics.iter().copied()).collect();
     if world.hud[id].shown == shown {
         return;
     }
@@ -147,6 +166,11 @@ fn show_items(world: &mut World, id: EntityId) {
         let words = if item.is_evolved() { "+".to_owned() } else { level.to_string() };
         let pen = Pen { size: fx!(0.3125), color, side: 1, order: layers::HUD + 6 };
         new.push(ui::text(world, id, place + vec2!(0.62, -0.45), pen, &words));
+    }
+    for (relic, slot) in relics.into_iter().zip(0..) {
+        let place = Vec2::new(fx!(-19.2) + fx!(1.1) * Fx::int(slot), fx!(6.8));
+        let size = vec2!(1.25, 1.25);
+        new.push(ui::icon(world, id, (place, size), ("relics.png", relic), layers::HUD + 5));
     }
     let hud = &mut world.hud[id];
     (hud.items, hud.shown) = (new, shown);

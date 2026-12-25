@@ -3,7 +3,9 @@
 
 use lindworm::prelude::*;
 
-use crate::{World, chest, game, gifts, hero, layers, level_up, screens, settings, stage, ui};
+use crate::{
+    World, chest, game, gifts, hero, layers, level_up, relics, screens, settings, stage, ui,
+};
 
 /// Has rows inside, one of which is chosen.
 #[derive(Component)]
@@ -59,12 +61,15 @@ pub enum Does {
     Shop,
     BuyGift,
     Refund,
+    Deeds,
+    PickTier,
     Book,
     Settings,
     Back,
     Quit,
     GiveUp,
     TakeCard,
+    TakeRelic,
     Reroll,
     Skip,
     CloseChest,
@@ -166,7 +171,21 @@ fn press(world: &mut World, menu: EntityId) {
             has_worked = game::has_stage(world, number);
             if has_worked {
                 for (_, game) in world.game.iter_mut() {
-                    game.stage = number;
+                    (game.stage, game.tier) = (number, 0);
+                }
+                // There is nothing to choose before the level is won.
+                if game::open_tiers(world, number) > 0 {
+                    open(world, "menus/tiers");
+                } else {
+                    game::start(world);
+                }
+            }
+        }
+        Does::PickTier => {
+            has_worked = number <= game::open_tiers(world, game::chosen_stage(world));
+            if has_worked {
+                for (_, game) in world.game.iter_mut() {
+                    game.tier = number;
                 }
                 game::start(world);
             }
@@ -179,6 +198,7 @@ fn press(world: &mut World, menu: EntityId) {
             }
         }
         Does::Refund => gifts::refund(world),
+        Does::Deeds => open(world, "menus/deeds"),
         Does::Book => open(world, "menus/book"),
         Does::Settings => open(world, "menus/settings"),
         Does::Back => close(world, menu),
@@ -189,6 +209,10 @@ fn press(world: &mut World, menu: EntityId) {
         }
         Does::TakeCard => {
             level_up::take(world, number);
+            close(world, menu);
+        }
+        Does::TakeRelic => {
+            relics::take(world, number);
             close(world, menu);
         }
         Does::Reroll => has_worked = level_up::reroll(world, menu),
@@ -322,7 +346,8 @@ fn use_numbers(world: &mut World, menu: EntityId, rows: &[EntityId]) -> bool {
     let Some(number) = keys.into_iter().position(|key| world.keys.pressed(key)) else {
         return false;
     };
-    let mut cards = rows.iter().filter(|row| world.row[**row].does == Does::TakeCard);
+    let mut cards =
+        rows.iter().filter(|row| matches!(world.row[**row].does, Does::TakeCard | Does::TakeRelic));
     let card = cards.nth(number).copied();
     if card.is_some() {
         world.menu[menu].chosen = card;

@@ -1,0 +1,9 @@
+lindworm-scene 1
+
+object 3da33b5c Spirit
+  place
+  sprite
+    color 8ff0c0a0
+    order 880
+    picture mote.png
+    size 0.5 0.5

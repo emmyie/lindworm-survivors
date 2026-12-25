@@ -40,6 +40,10 @@ pub enum Item {
     TwinKnot,
     SkaldsTale,
     Clover,
+    WolfsTooth,
+    LokisSpark,
+    IdunsApple,
+    WarDrum,
 }
 
 /// Those that can be found, without evolutions.
@@ -55,7 +59,8 @@ pub const WEAPONS: [Item; 10] = [
     Item::Raven,
     Item::Nettle,
 ];
-pub const CHARMS: [Item; 12] = [
+/// Some of them have to be opened by a deed first.
+pub const CHARMS: [Item; 16] = [
     Item::Whetstone,
     Item::Feather,
     Item::MoonDial,
@@ -68,6 +73,10 @@ pub const CHARMS: [Item; 12] = [
     Item::TwinKnot,
     Item::SkaldsTale,
     Item::Clover,
+    Item::WolfsTooth,
+    Item::LokisSpark,
+    Item::IdunsApple,
+    Item::WarDrum,
 ];
 /// The highest level of a weapon. After that, only a chest makes it better.
 pub const MOST_WEAPON: i32 = 7;
@@ -395,7 +404,7 @@ static EVOLVED: [Numbers; 10] = [
 ];
 
 /// The name, and what it does. At most 100 letters, so that it fits on a card.
-static TEXTS: [(&str, &str); 32] = [
+static TEXTS: [(&str, &str); 36] = [
     ("Hunting Bow", "Shoots at whoever is closest."),
     ("Throwing Axe", "Flies through everything, and comes back."),
     ("Old Sword", "Sweeps in front of you, and behind you."),
@@ -428,6 +437,10 @@ static TEXTS: [(&str, &str); 32] = [
     ("Twin Knot", "One more arrow, axe, stone and so on."),
     ("Skald's Tale", "Experience +8 percent."),
     ("Four-Leaf Clover", "Luck +10 percent: more choices, better chests."),
+    ("Wolf's Tooth", "Lucky hits come 4 percent more often, and hurt more."),
+    ("Loki's Spark", "5 percent of all who fall burst, and hurt others."),
+    ("Idun's Apple", "Every new level heals 6 health."),
+    ("War Drum", "Rage comes 15 percent sooner, and lasts longer."),
 ];
 
 /// The charm that each weapon needs, in the order of the weapons.

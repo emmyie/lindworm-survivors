@@ -6,7 +6,7 @@ use crate::mob::Ways;
 use crate::{World, boss, effects, game, hero, hud, mob, pickup, results, settings};
 
 /// The levels, in the order they unlock.
-pub static STAGES: [Level; 3] = [
+pub static STAGES: [Level; 4] = [
     Level {
         name: "Trollwood",
         scene: "levels/trollwood",
@@ -24,6 +24,12 @@ pub static STAGES: [Level; 3] = [
         scene: "levels/fell",
         picture: "fell.png",
         about: "Snow, and something very old beneath it.",
+    },
+    Level {
+        name: "Helheim",
+        scene: "levels/helheim",
+        picture: "helheim.png",
+        about: "The dead walk here, and the ground itself burns.",
     },
 ];
 
@@ -82,6 +88,9 @@ pub struct Stage {
     /// Runs until the results are shown.
     #[hidden]
     pub ending: Timer,
+    /// How many deeds were done in this run.
+    #[hidden]
+    pub deeds: i32,
 }
 
 #[derive(Choice, Default, Debug)]
@@ -146,7 +155,8 @@ pub fn seconds(world: &World) -> i32 {
 pub fn damage(world: &World) -> Fx {
     get(world).map_or(Fx::ONE, |stage| {
         // A quarter more in the end than at the start.
-        stage.damage * (Fx::ONE + Fx::ratio((stage.ticks / 60).min(1200), 2400))
+        let later = Fx::ONE + Fx::ratio((stage.ticks / 60).min(1200), 2400);
+        stage.damage * later * (Fx::ONE + Fx::ratio(12 * game::tier(world), 100))
     })
 }
 
@@ -155,7 +165,8 @@ pub fn health(world: &World) -> Fx {
     get(world).map_or(Fx::ONE, |stage| {
         let minutes = Fx::ratio((stage.ticks / 6).min(9000), 600);
         // Slowly at first, and faster later, as the hero does.
-        stage.health * (Fx::ONE + stage.growth * minutes * (Fx::ONE + minutes / fx!(6)))
+        let later = Fx::ONE + stage.growth * minutes * (Fx::ONE + minutes / fx!(6));
+        stage.health * later * (Fx::ONE + Fx::ratio(35 * game::tier(world), 100))
     })
 }
 
@@ -186,6 +197,10 @@ pub fn begin(world: &mut World) {
     hud::begin(world, hero);
     let music = Sound { volume: fx!(0.5), ..Sound::of(world.stage[id].music.clone()) };
     world.sounds.play_music(music);
+    let tier = game::tier(world);
+    if tier > 0 {
+        announce(world, &format!("Tier {tier}"));
+    }
     world.log.write(format!("{} begins", person.name));
 }
 
@@ -201,10 +216,8 @@ pub fn update(world: &mut World) {
     }
     stage.ticks += 1;
     let (ticks, length, wage) = (stage.ticks, stage.length, stage.wage);
-    if ticks % 3600 == 0
-        && let Some(hero) = hero::find(world)
-    {
-        world.hero[hero].gold += Fx::int(wage);
+    if ticks % 3600 == 0 {
+        hero::earn(world, wage);
     }
     if ticks == length * 60 {
         call_boss(world, id);

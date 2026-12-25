@@ -2,7 +2,7 @@
 
 use lindworm::prelude::*;
 
-use crate::{World, chest, effects, hero, layers, mob, settings, stage, stats};
+use crate::{World, chest, effects, hero, layers, mob, prop, settings, stage, stats};
 
 #[derive(Choice, Default, Debug)]
 pub enum Kind {
@@ -35,12 +35,14 @@ pub struct Pickup {
     pub speed: Fx,
 }
 
-/// With more gems than this, new experience goes into one that is there already.
+/// With more gems than this, a new one takes over what the furthest one is worth.
 const MOST_GEMS: usize = 220;
 /// Closer than this, the hero has it.
 const REACH: Fx = fx!(0.6);
 
 pub fn leave(world: &mut World, scene: &str, position: Vec2, worth: i32) -> EntityId {
+    // Whoever flies can fall above a stone, and nobody could reach into it.
+    let position = prop::push_out(&prop::solids(world), position, fx!(0.3));
     let position = stage::keep_inside(world, position, fx!(0.5));
     let id = world.add_scene(scene, position);
     world.pickup[id].worth = worth;
@@ -51,25 +53,33 @@ pub fn leave_gem(world: &mut World, position: Vec2, xp: i32) {
     if xp <= 0 {
         return;
     }
-    let is_gem = |(_, pickup): &(EntityId, &Pickup)| pickup.kind == Kind::Gem;
-    if world.pickup.iter().filter(is_gem).count() >= MOST_GEMS {
-        // The one that is furthest away becomes worth more.
-        let goal = hero::position(world).unwrap_or_default();
-        let gems = world.pickup.iter().filter(is_gem).map(|(id, _)| id);
-        let far = gems.max_by_key(|id| (world.place[*id].position - goal).length_squared());
-        if let Some(id) = far {
-            let worth = world.pickup[id].worth + xp;
-            world.pickup[id].worth = worth;
-            world.sprite[id].frame = gem_frame(worth);
-        }
-        return;
-    }
-    let id = leave(world, "pickups/gem", position, xp);
-    world.sprite[id].frame = gem_frame(xp);
+    let (more, is_pulled) = make_room(world);
+    let worth = xp + more;
+    let id = leave(world, "pickups/gem", position, worth);
+    world.pickup[id].is_pulled = is_pulled;
+    world.sprite[id].frame = gem_frame(worth);
     if world.random.below(100) < 5 {
         let near = position + vec2!(0.5, 0.2);
         leave(world, "pickups/coin", near, 1);
     }
+}
+
+/// With too many gems, the one furthest away goes. Returns what it was worth, for the new
+/// one, and whether it was flying to the hero: whoever is defeated always leaves something,
+/// and nothing is lost far behind.
+fn make_room(world: &mut World) -> (i32, bool) {
+    // One without worth is gone already, but still there until the end of the system.
+    let is_gem = |(_, it): &(EntityId, &Pickup)| it.kind == Kind::Gem && it.worth > 0;
+    if world.pickup.iter().filter(is_gem).count() < MOST_GEMS {
+        return (0, false);
+    }
+    let goal = hero::position(world).unwrap_or_default();
+    let gems = world.pickup.iter().filter(is_gem).map(|(id, _)| id);
+    let far = gems.max_by_key(|id| (world.place[*id].position - goal).length_squared());
+    let Some(far) = far else { return (0, false) };
+    world.objects.remove(far);
+    let far = &mut world.pickup[far];
+    (std::mem::take(&mut far.worth), far.is_pulled)
 }
 
 fn gem_frame(worth: i32) -> i32 {
@@ -147,15 +157,14 @@ fn take(world: &mut World, hero: EntityId, kind: Kind, worth: i32) {
             world.sounds.play(quiet("gem.wav"));
         }
         Kind::Gold => {
-            let greed = stats::of(world, hero).greed;
-            world.hero[hero].gold += Fx::int(worth) * greed;
+            hero::earn(world, worth);
             world.sounds.play(quiet("coin.wav"));
         }
-        Kind::Food => {
-            hero::heal(world, Fx::int(worth));
+        Kind::Food if hero::eat(world, worth) => {
             effects::ring(world, position, fx!(1.5), Color::hex(0x9BE08A));
             world.sounds.play("eat.wav");
         }
+        Kind::Food => world.sounds.play(quiet("deny.wav")),
         Kind::Magnet => {
             pull_all(world);
             world.sounds.play("magnet.wav");

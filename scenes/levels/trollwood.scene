@@ -3,6 +3,7 @@ lindworm-scene 1
 object 1eada7c3 Trollwood
   stage
     boss bosses/troll_king
+    growth 0.22
     music trollwood.ogg
 
 object 92f81858 Ground

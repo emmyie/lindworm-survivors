@@ -1,0 +1,12 @@
+lindworm-scene 1
+
+object 487a478c Ghost fire
+  place
+  sprite
+    order 560
+    picture ghost_fire.png
+    size 2.0 2.0
+  animation
+    frames burn
+  lifetime
+    seconds 0.55

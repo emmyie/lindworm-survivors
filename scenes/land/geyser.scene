@@ -1,0 +1,10 @@
+lindworm-scene 1
+
+object a77bcc02 Ghost fire to come
+  place
+  sprite
+    color 7ff0b8
+    order -790
+    picture ring.png
+    size 3.8 3.8
+  geyser

@@ -2,7 +2,7 @@
 
 use lindworm::prelude::*;
 
-use crate::{World, hero, layers, save, stage, ui};
+use crate::{World, deeds, hero, layers, save, stage, ui};
 
 /// It is in the main scene, which stays for the whole game.
 #[derive(Component)]
@@ -20,6 +20,9 @@ pub struct Game {
     /// The number of the level, from 0.
     #[hidden]
     pub stage: i32,
+    /// How much harder than usual it is, from 0 to [`MOST_TIER`].
+    #[hidden]
+    pub tier: i32,
     #[hidden]
     pub has_begun: bool,
 }
@@ -32,6 +35,8 @@ pub struct Curtain {
 }
 
 const CURTAIN: Fx = fx!(0.5);
+/// The hardest tier.
+pub const MOST_TIER: i32 = 5;
 
 /// Opens the title, unless a level is open already, as with "Play this scene".
 pub fn begin(world: &mut World) {
@@ -77,8 +82,7 @@ pub fn open_title(world: &mut World) {
 
 /// Starts a run with the hero and the level that were chosen.
 pub fn start(world: &mut World) {
-    let Some(stage) = world.game.iter().next().map(|(_, game)| game.stage) else { return };
-    let scene = stage::STAGES[stage.clamp(0, 2) as usize].scene;
+    let scene = stage::STAGES[chosen_stage(world) as usize].scene;
     world.sounds.play("press.wav");
     change_level(world, scene.into());
 }
@@ -115,6 +119,12 @@ pub fn chosen_hero(world: &World) -> usize {
     chosen.clamp(0, hero::HEROES.len() as i32 - 1) as usize
 }
 
+/// The number of the level that was chosen in the menu.
+pub fn chosen_stage(world: &World) -> i32 {
+    let chosen = world.game.iter().next().map_or(0, |(_, game)| game.stage);
+    chosen.clamp(0, stage::STAGES.len() as i32 - 1)
+}
+
 /// The number of the level that is played. "Play this scene" can open any of them.
 pub fn stage_number(world: &World) -> i32 {
     let open = world.level().unwrap_or_default();
@@ -145,9 +155,31 @@ pub fn has_stage(world: &World, number: i32) -> bool {
     number == 0 || opens_all(world) || save::number(world, &save::wins(number - 1)) > 0
 }
 
+/// How much harder the run is than usual, from 0.
+pub fn tier(world: &World) -> i32 {
+    world.game.iter().next().map_or(0, |(_, game)| game.tier)
+}
+
+/// Multiplies all gold at a tier.
+pub fn pay(tier: i32) -> Fx {
+    Fx::ONE + Fx::ratio(3 * tier, 10)
+}
+
+/// The hardest tier of a level that can be played. Whoever wins one opens the next.
+pub fn open_tiers(world: &World, stage: i32) -> i32 {
+    if opens_all(world) {
+        return MOST_TIER;
+    }
+    if save::number(world, &save::wins(stage)) == 0 {
+        return 0;
+    }
+    save::number(world, &save::tiers(stage)).clamp(1, MOST_TIER)
+}
+
 /// Writes down what a run brought. Called once, when it ends.
 pub fn keep(world: &mut World) {
     let Some(id) = hero::find(world) else { return };
+    deeds::settle(world);
     let (gold, kills) = (world.hero[id].gold.floor(), world.hero[id].kills);
     let stage = stage_number(world);
     let (seconds, is_won) = (stage::seconds(world), stage::is_won(world));
@@ -159,6 +191,9 @@ pub fn keep(world: &mut World) {
     }
     if is_won {
         save::add(world, &save::wins(stage), 1);
+        save::add(world, &save::hero_wins(chosen_hero(world) as i32), 1);
+        let open = open_tiers(world, stage).max(tier(world) + 1).min(MOST_TIER);
+        save::set_number(world, &save::tiers(stage), open);
     }
     remember(world, id, gold);
 }

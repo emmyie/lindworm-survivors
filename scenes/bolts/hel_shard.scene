@@ -1,0 +1,14 @@
+lindworm-scene 1
+
+object cca197d6 Shard of Hel
+  place
+  sprite
+    order 520
+    picture hel_shard.png
+    size 2.125 0.875
+  lifetime
+    seconds 5
+  bolt
+    damage 17
+    radius 0.36
+    speed 6.8

@@ -7,7 +7,7 @@ choose what to become. A run lasts ten minutes and ends with a boss.
 
 - **Theme:** Nordic folklore. Hunters against draugr, trolls and wisps, with a giant lindworm
   as the final boss.
-- **Runs:** three levels of 10 minutes. Each has its own mobs, look and boss. The next one
+- **Runs:** levels of 10 minutes, three at first. Each has its own mobs, look and boss. The next one
   unlocks when you win.
 - **Aiming:** all automatic. The player only moves.
 - **Progress:** gold buys permanent upgrades and unlocks heroes with their own weapons.
@@ -15,6 +15,14 @@ choose what to become. A run lasts ten minutes and ends with a boss.
 - **Sound:** synthesized by a script in this project. No outside samples and no paid services.
 - **Difficulty:** fair, and rising with each level. Level 1 can be won within a few tries.
   Level 3 wants a good build and some upgrades.
+
+## Decided by the owner for 0.1.1, 2026-12-25
+
+- **Reasons for one more run:** deeds, rage, relics and harder tiers, all four of them.
+- **Items:** four new charms and no new weapons.
+- **A fourth level** after Worm's Fell: Helheim, the hardest one.
+- **The Barrows** get a little easier between 2:30 and 4:10. Their end stays tough.
+- **Sound:** the style is right, so new sounds and songs follow it.
 
 ## What makes the genre work
 
@@ -34,8 +42,17 @@ From the research on Vampire Survivors and the games after it:
 ## The run
 
 - 5 weapons with 7 levels, 5 charms with 5 levels.
-- Level-up: choose 1 of 3, or of 4 with luck. Rerolls come from the shop.
-- Elites drop chests: 1, 3 or 5 upgrades, and an evolution if one is ready.
+- Level-up: choose 1 of 3, or of 4 with luck. Rerolls come from the shop. When few items are
+  left, two small bonuses without a highest level fill up the choice.
+- Elites drop chests: 1, 3 or 5 upgrades, and an evolution if one is ready. After the chest
+  comes a relic: 1 of 3, each with something it gives and something it takes.
+- **Rage:** a bar below the health fills with everyone defeated, and gets empty without. When
+  it is full, there are 8 seconds of more damage, speed and reach for gems. It takes 60 mobs
+  at the start, and 90 more with every minute, which is about ten rages in a good run.
+- **Experience is never lost.** No more than 220 gems lie around. After that, a new one takes
+  over what the furthest one is worth. At first it was the other way around: the furthest one
+  got it all. In a late level, half of everyone defeated left nothing in view, and it looked
+  like a bug.
 - At 10:00 everything is swept away and the boss comes. Defeating it wins the run.
 - Lanterns on the way hold gold, food, a magnet rune, a frost rune or a thunder rune.
 
@@ -52,15 +69,31 @@ From the research on Vampire Survivors and the games after it:
 | Tame Raven | Dives at mobs | Magpie's Eye | Hugin and Munin |
 | Nettle Wreath | Hurts whatever is near | Healing Herbs | Wreath of Hel |
 
-Two charms have no evolution: Iron Mail and Four-Leaf Clover.
+Six charms have no evolution: Iron Mail, Four-Leaf Clover, and the four that a deed opens:
+
+| Charm | What it does | Deed that opens it |
+|---|---|---|
+| Wolf's Tooth | More lucky hits, that hurt more | Evolve a weapon |
+| Loki's Spark | Some of those who fall burst, and hurt others | Win Trollwood |
+| Idun's Apple | Every new level heals | Defeat 500 in one run |
+| War Drum | Rage comes sooner, and lasts longer | Defeat 10000 in all |
+
+A deed can be done in any run, and counts at once. Whoever played before there were deeds gets
+those that the saved numbers already prove.
 
 | Level | Mobs | Boss |
 |---|---|---|
 | Trollwood | Vatte, night raven, wolf, wisp, troll | The Troll King |
 | The Barrows | Draugr, myling, gast, bone archer, barrow wight | The Barrow King |
 | Worm's Fell | Frost wolf, rime wisp, wormling, valravn, rime troll | The Lindworm |
+| Helheim | Shade, hound of Hel, mara, dead seeress, bone giant | Hel |
 
-The barrows have walls above and below. The other two levels never end.
+The barrows have walls above and below. The other levels never end. In Helheim, ghost fire
+breaks out of the ground where the hero stands. A ring shows where, and it burns mobs too.
+
+**Tiers:** a level that was won can be played at tier 1, and winning a tier opens the next, up
+to 5. For each tier, mobs have 35 percent more health and hurt 12 percent more. All gold rises
+by 30 percent, and experience by 10.
 
 ## How hard it is
 
@@ -76,9 +109,18 @@ measuring:
 
 | Level | Gold spent before | Runs that the bot wins, of 32 |
 |---|---|---|
-| Trollwood | 0 | 20 |
-| The Barrows | 1500 | 13 |
-| Worm's Fell | 3000 | 10 |
+| Trollwood | 0 | 25 |
+| The Barrows | 0 | 7 |
+| The Barrows | 1500 | 23 |
+| Worm's Fell | 3000 | 12 |
+| Helheim | 5000 | 16 |
+
+In 0.1.0, the bot won none of 32 runs in the barrows without upgrades, and most ended between
+2:30 and 4:30. Two things made it hard: the experience that lay out of view, and the third and
+fourth minute. Now fewer and weaker mobs come until 5:10, and tougher ones after that.
+
+Rage, relics and the experience that is not lost any more make the hero stronger, so mobs grow
+faster in every level than they did in 0.1.0.
 
 ## How it is built
 

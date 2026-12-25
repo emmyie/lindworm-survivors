@@ -1,8 +1,9 @@
-//! The menus whose rows come from a list: heroes, levels, the shop and the book. Their
-//! scenes hold the frame, and the rest is added here.
+//! The menus whose rows come from a list: heroes, levels, tiers, the shop, deeds and the
+//! book. Their scenes hold the frame, and the rest is added here.
 
 use lindworm::prelude::*;
 
+use crate::deeds::{self, DEEDS};
 use crate::gifts::{self, GIFTS};
 use crate::hero::HEROES;
 use crate::items::{Item, WEAPONS};
@@ -16,7 +17,9 @@ pub enum List {
     #[default]
     Heroes,
     Levels,
+    Tiers,
     Shop,
+    Deeds,
     Book,
 }
 
@@ -50,7 +53,9 @@ pub fn fill(world: &mut World, menu: EntityId) {
     match screen.shows {
         List::Heroes => heroes(world, menu, order),
         List::Levels => levels(world, menu, order),
+        List::Tiers => tiers(world, menu, order),
         List::Shop => shop(world, menu, order),
+        List::Deeds => deeds(world, menu, order),
         List::Book => book(world, menu, order),
     }
 }
@@ -92,24 +97,77 @@ fn heroes(world: &mut World, menu: EntityId, order: i32) {
 
 fn levels(world: &mut World, menu: EntityId, order: i32) {
     for (level, number) in STAGES.iter().zip(0..) {
-        let x = fx!(12.2) * Fx::int(number) - fx!(12.2);
-        let place = (Vec2::new(x, fx!(1.6)), vec2!(11.5, 9));
+        let x = fx!(9.8) * Fx::int(number) - fx!(14.7);
+        let place = (Vec2::new(x, fx!(1.6)), vec2!(9.4, 8));
         let id = card(world, menu, place, Row::new(Does::PickStage, number), order);
         let is_open = game::has_stage(world, number);
-        let view = (vec2!(0, 1), vec2!(10.5, 6));
+        let view = (vec2!(0, 1.1), vec2!(8.75, 5));
         let picture = ui::icon(world, id, view, (level.picture, 0), order + 2);
         if !is_open {
             world.sprite[picture].color = Color::hex(0x282838);
         }
         let pen = Pen { size: fx!(0.625), color: ui::TEXT, side: 0, order: order + 3 };
-        ui::text(world, id, vec2!(0, -3.1), pen, level.name);
+        ui::text(world, id, vec2!(0, -2.3), pen, level.name);
         if save::number(world, &save::wins(number)) > 0 {
             let pen = Pen { color: ui::GOOD, size: fx!(0.46875), ..pen };
-            ui::text(world, id, vec2!(0, -3.95), pen, "Won");
+            ui::text(world, id, vec2!(0, -3.2), pen, "Won");
         }
         // The last one that is open is what most players want.
         if is_open {
             world.menu[menu].chosen = Some(id);
+        }
+    }
+}
+
+fn tiers(world: &mut World, menu: EntityId, order: i32) {
+    let open = game::open_tiers(world, game::chosen_stage(world));
+    for number in 0..=game::MOST_TIER {
+        let x = fx!(6) * Fx::int(number) - fx!(15);
+        let place = (Vec2::new(x, fx!(2)), vec2!(5.5, 6));
+        let id = card(world, menu, place, Row::new(Does::PickTier, number), order);
+        let is_open = number <= open;
+        // One more skull for each of them.
+        for skull in 0..number {
+            let across = fx!(1.6) * (Fx::int(skull % 2) - fx!(0.5));
+            let is_alone = skull == number - 1 && skull % 2 == 0;
+            let x = if is_alone { Fx::ZERO } else { across };
+            let at = Vec2::new(x, fx!(1.9) - fx!(1.2) * Fx::int(skull / 2));
+            let picture = ui::icon(world, id, (at, vec2!(1.6, 1.15)), ("skulls.png", 0), order + 2);
+            if !is_open {
+                world.sprite[picture].color = Color::hex(0x303040);
+            }
+        }
+        let color = if is_open { ui::TEXT } else { ui::FAINT };
+        let pen = Pen { size: fx!(0.625), color, side: 0, order: order + 2 };
+        let name = if number == 0 { "Normal".to_owned() } else { format!("Tier {number}") };
+        ui::text(world, id, vec2!(0, -2.2), pen, &name);
+        // The hardest one that is open is what most players want.
+        if is_open {
+            world.menu[menu].chosen = Some(id);
+        }
+    }
+}
+
+/// Two rows with ten each.
+fn deeds(world: &mut World, menu: EntityId, order: i32) {
+    for (deed, number) in DEEDS.iter().zip(0..) {
+        let x = fx!(3.6) * Fx::int(number % 10) - fx!(16.2);
+        let y = fx!(4.6) - fx!(4.4) * Fx::int(number / 10);
+        let place = (Vec2::new(x, y), vec2!(3.2, 3.8));
+        let id = card(world, menu, place, Row::new(Does::Nothing, DEED + number), order);
+        let size = match deed.picture.0 {
+            "coin.png" => vec2!(1.75, 1.75),
+            "barrow_king.png" | "hel_queen.png" => vec2!(2.5, 3),
+            "worm_head.png" => vec2!(2.75, 2.25),
+            _ => vec2!(2.5, 2.5),
+        };
+        let is_done = deeds::is_done(world, deed);
+        let picture = ui::icon(world, id, (vec2!(0, 0.2), size), deed.picture, order + 2);
+        if is_done {
+            let pen = Pen { size: fx!(0.3125), color: ui::GOLD, side: 0, order: order + 3 };
+            ui::text(world, id, vec2!(0, -1.55), pen, "Done");
+        } else {
+            world.sprite[picture].color = Color::hex(0x404050);
         }
     }
 }
@@ -137,25 +195,39 @@ pub struct Pips {
 
 /// Each column is one recipe: a weapon, its charm, and what they become.
 fn book(world: &mut World, menu: EntityId, order: i32) {
-    let single = [Item::IronMail, Item::Clover];
     for (weapon, column) in WEAPONS.into_iter().zip(0..) {
         let recipe = [Some(weapon), weapon.pair(), weapon.evolution()];
         for (item, row) in recipe.into_iter().flatten().zip(0..) {
             entry(world, menu, item, (column, row), order);
         }
     }
-    for (item, row) in single.into_iter().zip(0..) {
-        entry(world, menu, item, (10, row), order);
+    for (item, place) in SINGLE.into_iter().zip(0..) {
+        entry(world, menu, item, (10 + place / 3, place % 3), order);
     }
 }
 
+/// The charms that no evolution needs.
+const SINGLE: [Item; 6] = [
+    Item::IronMail,
+    Item::Clover,
+    Item::WolfsTooth,
+    Item::LokisSpark,
+    Item::IdunsApple,
+    Item::WarDrum,
+];
+/// Rows that do nothing tell about an item, or about a deed from this number on.
+const DEED: i32 = 1000;
+
 fn entry(world: &mut World, menu: EntityId, item: Item, (column, row): (i32, i32), order: i32) {
-    let x = fx!(3.3) * Fx::int(column) - fx!(16.5);
+    let x = fx!(3.1) * Fx::int(column) - fx!(17.05);
     let y = fx!(5.2) - fx!(3.3) * Fx::int(row);
     let place = (Vec2::new(x, y), vec2!(2.8, 2.8));
     let id = card(world, menu, place, Row::new(Does::Nothing, item.frame()), order);
     let icon = (Vec2::ZERO, vec2!(2.5, 2.5));
-    ui::icon(world, id, icon, ("items.png", item.frame()), order + 2);
+    let picture = ui::icon(world, id, icon, ("items.png", item.frame()), order + 2);
+    if deeds::key_to(world, item).is_some() {
+        world.sprite[picture].color = Color::hex(0x303040);
+    }
 }
 
 /// What there is to say about a row.
@@ -201,6 +273,27 @@ fn about(world: &World, does: Does, number: i32) -> About {
             name: "Refund".to_owned(),
             lines: ["Gives all gold back that you spent here.".to_owned(), none(), none()],
         },
+        Does::PickTier => {
+            let name = if number == 0 { "Normal".to_owned() } else { format!("Tier {number}") };
+            let (first, second) = if number == 0 {
+                ("As you know it.".to_owned(), none())
+            } else {
+                let mobs = format!(
+                    "Mobs have {} percent more health, and hurt {} percent more.",
+                    35 * number,
+                    12 * number
+                );
+                let pay = format!("Gold +{} percent, experience +{}.", 30 * number, 10 * number);
+                (mobs, pay)
+            };
+            let third = if number <= game::open_tiers(world, game::chosen_stage(world)) {
+                "Choose with {start}".to_owned()
+            } else {
+                format!("Win tier {} first.", number - 1)
+            };
+            About { name, lines: [first, second, third] }
+        }
+        Does::Nothing if number >= DEED => about_deed(world, &DEEDS[(number - DEED) as usize]),
         Does::Nothing => {
             let Some(item) = item_of(number) else {
                 return About { name: none(), lines: [none(), none(), none()] };
@@ -212,15 +305,33 @@ fn about(world: &World, does: Does, number: i32) -> About {
                 _ if item.is_evolved() => "Comes from a chest, when the weapon is full.".to_owned(),
                 _ => none(),
             };
-            About { name: item.name().to_owned(), lines: [item.about().to_owned(), recipe, none()] }
+            let key = deeds::key_to(world, item);
+            let key = key.map_or_else(none, |deed| format!("Not found yet: {}", deed.about));
+            About { name: item.name().to_owned(), lines: [item.about().to_owned(), recipe, key] }
         }
         _ => About { name: none(), lines: [none(), none(), none()] },
     }
 }
 
+fn about_deed(world: &World, deed: &deeds::Deed) -> About {
+    let mut pays = format!("Pays {} gold.", deed.gold);
+    if let Some(item) = deed.opens {
+        pays = format!("Pays {} gold, and opens the charm {}.", deed.gold, item.name());
+    }
+    let (now, most) = deeds::progress(world, &deed.goal);
+    let state = if deeds::is_done(world, deed) {
+        "Done".to_owned()
+    } else if now > 0 {
+        format!("{} of {most}", now.min(most))
+    } else {
+        String::new()
+    };
+    About { name: deed.name.to_owned(), lines: [deed.about.to_owned(), pays, state] }
+}
+
 fn item_of(frame: i32) -> Option<Item> {
     let recipes = WEAPONS.into_iter().flat_map(|it| [Some(it), it.pair(), it.evolution()]);
-    let all = recipes.flatten().chain([Item::IronMail, Item::Clover]);
+    let all = recipes.flatten().chain(SINGLE);
     all.into_iter().find(|item| item.frame() == frame)
 }
 

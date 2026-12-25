@@ -10,7 +10,7 @@ use super::{Run, SECOND, scenes, scenes_at};
 use crate::bots::steer;
 use crate::items::{Item, WEAPONS};
 use crate::menu::Does;
-use crate::{World, arsenal, chest, gifts, hero, save, stage, ui};
+use crate::{World, arsenal, chest, gifts, hero, relics, save, stage, ui};
 
 /// Writes what can be seen at some moments of a run, so that `tools/look.py` can draw it
 /// without a window. Set `LOOK` to a level, a seed, and the seconds, such as
@@ -51,7 +51,13 @@ fn look_at_menus() {
     save::set_number(&mut run.world, save::GOLD, 1234);
     run.wait(1);
     store(&run.world, "menu-title");
-    for (does, name) in [(Does::Shop, "shop"), (Does::Book, "book"), (Does::Settings, "settings")] {
+    let menus = [
+        (Does::Shop, "shop"),
+        (Does::Deeds, "deeds"),
+        (Does::Book, "book"),
+        (Does::Settings, "settings"),
+    ];
+    for (does, name) in menus {
         run.click(does, 0);
         store(&run.world, &format!("menu-{name}"));
         run.press("pause");
@@ -60,7 +66,11 @@ fn look_at_menus() {
     store(&run.world, "menu-heroes");
     run.click(Does::PickHero, 0);
     store(&run.world, "menu-stages");
+    save::set_number(&mut run.world, &save::wins(0), 1);
+    save::set_number(&mut run.world, &save::tiers(0), 3);
     run.click(Does::PickStage, 0);
+    store(&run.world, "menu-tiers");
+    run.click(Does::PickTier, 0);
     run.play_until(60, |world| !world.offer.ids().is_empty());
     run.wait(30);
     store(&run.world, "menu-level-up");
@@ -77,6 +87,8 @@ fn look_at_menus() {
     run.wait(200);
     store(&run.world, "menu-chest");
     run.click(Does::CloseChest, 0);
+    store(&run.world, "menu-relic");
+    run.press("start");
     run.wait(60);
     hero::hurt(&mut run.world, 9999);
     run.wait(200);
@@ -134,17 +146,17 @@ fn spend(world: &mut World, mut gold: i32) -> i32 {
 }
 
 /// How whole runs of the bot go. Set `BALANCE` to a level, the number of runs, how much
-/// gold was spent in the shop before, and the number of the hero, such as
-/// `levels/barrows 8 1500 0`.
+/// gold was spent in the shop before, the number of the hero, and the tier, such as
+/// `levels/barrows 8 1500 0 1`.
 #[test]
 #[ignore = "only prints"]
 fn balance() {
     let wanted = std::env::var("BALANCE").expect("set BALANCE, such as `levels/barrows 8 1500 0`");
     let words: Vec<&str> = wanted.split_whitespace().collect();
     let number = |index: usize| words.get(index).map_or(0, |word| word.parse().unwrap());
-    let (level, part, hero) = (words[0], number(2), number(3));
+    let (level, part, hero, tier) = (words[0], number(2), number(3), number(4));
     std::thread::scope(|scope| {
-        let play = |seed| move || whole_run(level, seed, part, hero);
+        let play = |seed| move || whole_run(level, seed, part, (hero, tier));
         let runs: Vec<_> = (1..=number(1) as u64).map(|seed| scope.spawn(play(seed))).collect();
         let mut won = 0;
         for run in runs {
@@ -156,11 +168,11 @@ fn balance() {
     });
 }
 
-fn whole_run(level: &str, seed: u64, part: i32, hero: i32) -> String {
+fn whole_run(level: &str, seed: u64, part: i32, (hero, tier): (i32, i32)) -> String {
     let mut run = Run::new(seed, &scenes_at(level));
     spend(&mut run.world, part);
     for (_, game) in run.world.game.iter_mut() {
-        game.hero = hero;
+        (game.hero, game.tier) = (hero, tier);
     }
     let (mut minutes, mut last, mut slowest) = (Vec::new(), String::new(), 0);
     let (mut boss, mut second) = (0, -1);
@@ -188,7 +200,10 @@ fn whole_run(level: &str, seed: u64, part: i32, hero: i32) -> String {
             weapons.map(|it| format!("{:?}{}:{}k", it.item, it.level, it.done / 1000)).collect();
         let charms = arsenal::charms(world).into_iter().map(|id| &world.charm[id]);
         items.extend(charms.map(|charm| format!("{:?}{}", charm.item, charm.level)));
-        last = format!("{} kills, {} gold: {}", it.kills, it.gold.floor(), items.join(" "));
+        let relics = it.relics.iter().map(|relic| relics::RELICS[*relic as usize].name);
+        items.extend(relics.map(str::to_owned));
+        let (gold, rages) = (it.gold.floor(), it.rages);
+        last = format!("{} kills, {gold} gold, {rages} rages: {}", it.kills, items.join(" "));
     }
     let end = if stage::is_won(&run.world) { "WON" } else { "lost" };
     let time = ui::time(stage::seconds(&run.world));

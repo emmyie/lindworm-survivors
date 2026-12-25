@@ -1,0 +1,8 @@
+lindworm-scene 1
+
+object b8e00e4b Heap of bones
+  place
+  sprite
+    order -700
+    picture bone_heap.png
+    size 2.25 1.625

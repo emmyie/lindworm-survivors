@@ -349,6 +349,57 @@ def deny(rng):
     return dsp.filt(out, ("lp", 750.0), ("lp", 1400.0))
 
 
+@effect(0.9, -7, 0.15)
+def deed(rng):
+    out = np.zeros(_n(0.9))
+    # A bugle call in C: three short steps up and a long top note.
+    for at, note, seconds in ((0.0, "G4", 0.09), (0.11, "C5", 0.09), (0.22, "E5", 0.13), (0.39, "G5", 0.4)):
+        _put(out, ins.horn(ins.hz(note), seconds, rng, attack=0.018), at, 0.75)
+        _put(out, ins.pluck(ins.hz(note), min(0.45, 0.88 - at), rng, ring=0.6, bright=0.65), at, 0.45)
+    for note in ("C4", "E4"):
+        _put(out, ins.horn(ins.hz(note), 0.4, rng, attack=0.03), 0.39, 0.35)
+    _put(out, ins.membrane(rng, 110.0, 0.3, slap=0.5, ring=0.22), 0.39, 0.35)
+    return _room(dsp.filt(out, ("lp", 5500.0), ("hp", 140.0)), rng, 0.5, 0.14)
+
+
+@effect(0.8, -7, 0.15)
+def relic(rng):
+    n = _n(0.8)
+    t = np.arange(n) / SR
+    out = np.zeros(n)
+    _put(out, ins.bell(ins.hz("D4"), 0.8, rng, ring=1.3), 0.0, 1.0)
+    # A second bell a tritone up, late and soft: something is not right.
+    _put(out, ins.bell(ins.hz("G#4"), 0.68, rng, ring=1.0), 0.12, 0.4)
+    shimmer = np.zeros(n)
+    for f in (ins.hz("D6"), ins.hz("D6") * 1.007, ins.hz("G#6"), ins.hz("A6") * 0.996, ins.hz("D7") * 1.003):
+        shimmer += np.sin(2 * np.pi * f * t + rng.uniform(0, 6.28))
+    shimmer *= 0.65 + 0.35 * np.sin(2 * np.pi * 11.0 * t)
+    out += shimmer * dsp.points(n, [(0, 0), (0.25, 0.07), (0.45, 0.06), (0.8, 0)])
+    return _room(dsp.filt(out, ("lp", 6000.0), ("hp", 100.0)), rng, 0.7, 0.2)
+
+
+# --- the hero -------------------------------------------------------------------
+
+
+@effect(0.9, -6, 0.14)
+def rage(rng):
+    n = _n(0.9)
+    t = np.arange(n) / SR
+    out = np.zeros(n)
+    _put(out, ins.war_drum(rng), 0.0, 1.0)
+    f = dsp.points(n, [(0, 62), (0.5, 118), (0.9, 108)])
+    throat = dsp.osc("saw", f, top=5000) + 0.6 * dsp.osc("pulse", f * 0.503, top=3000, duty=0.3)
+    throat += 0.35 * dsp.noise(rng, n)
+    throat *= 0.65 + 0.35 * np.sin(2 * np.pi * 31 * t)
+    vowel = dsp.points(n, [(0, 320), (0.55, 760), (0.9, 600)])
+    growl = dsp.sweep(throat, vowel, q=2.6) + 0.55 * dsp.sweep(throat, vowel * 2.0, q=3.0)
+    growl = np.tanh(growl / np.max(np.abs(growl)) * 2.5)
+    out += growl * dsp.points(n, [(0, 0), (0.06, 0.15), (0.5, 0.75), (0.68, 0.6), (0.9, 0)])
+    for note, level in (("D3", 0.4), ("A3", 0.3)):
+        _put(out, ins.horn(ins.hz(note), 0.55, rng, attack=0.2), 0.14, level)
+    return _room(dsp.filt(out, ("hp", 45.0), ("lp", 4200.0)), rng, 0.5, 0.14)
+
+
 # --- foes -----------------------------------------------------------------------
 
 
@@ -408,6 +459,19 @@ def cast(rng):
     tone *= 0.7 + 0.3 * np.sin(2 * np.pi * 17 * t)
     out = whisper * 1.3 + tone * 0.45
     return out * dsp.points(n, [(0, 0), (0.11, 1), (0.25, 0.7), (0.4, 0)])
+
+
+@effect(0.6, -11, 0.1)
+def geyser(rng):
+    n = _n(0.6)
+    out = _tone(0.6, dsp.points(n, [(0, 105), (0.08, 62), (0.6, 45)]), 0.3, 0.006) * 0.7
+    air = dsp.sweep(dsp.noise(rng, n), dsp.points(n, [(0, 350), (0.16, 1500), (0.6, 500)]), q=1.4)
+    out += air * dsp.points(n, [(0, 0), (0.13, 1.0), (0.28, 0.55), (0.6, 0)]) * 1.1
+    # The ghost in the fire: two thin voices that rise and waver.
+    rise = dsp.points(n, [(0, 1.0), (0.6, 1.35)])
+    ghost = dsp.sine(ins.hz("C5") * rise) + 0.7 * dsp.sine(ins.hz("F#5") * 1.004 * rise)
+    out += ghost * dsp.points(n, [(0, 0), (0.18, 0.06), (0.6, 0)])
+    return dsp.filt(out, ("lp", 4000.0), ("hp", 40.0))
 
 
 @effect(0.8, -5, 0.1)

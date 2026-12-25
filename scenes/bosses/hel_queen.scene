@@ -1,0 +1,25 @@
+lindworm-scene 1
+
+object 18941fe7 Hel
+  place
+  sprite
+    picture hel_queen.png
+    size 5.0 6.0
+  animation
+    frames walk
+  mob
+    damage 22
+    flies true
+    health 7500
+    leaves Nothing
+    radius 1.4
+    smoke 9ff0c8
+    speed 2.9
+    ways Other
+    weight 0
+    xp 0
+  boss
+    fire land/geyser
+    helper mobs/shade
+    kind Hel
+    throws bolts/hel_shard

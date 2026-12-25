@@ -1,0 +1,19 @@
+lindworm-scene 1
+
+object 247dc63e Mara
+  place
+  sprite
+    picture mara.png
+    size 2.25 2.75
+  animation
+    frames walk
+  mob
+    damage 12
+    flies true
+    health 46
+    radius 0.7
+    smoke 8a78b8
+    speed 2.8
+    ways Weave
+    weight 2
+    xp 4

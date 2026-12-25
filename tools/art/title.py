@@ -203,9 +203,20 @@ def preview(name, ground, things, tint=None):
     save(name, c)
 
 
+def helheim():
+    preview("helheim", "ground_helheim", [
+        ("broken_gate", 1, 0, 50, 68, 0), ("broken_gate", 1, 0, 122, 66, 1),
+        ("thorn_tree", 1, 0, 8, 56, 0), ("soul_stone", 1, 0, 156, 50, 0),
+        ("hel_queen", 6, 0, 84, 90, 0),
+        ("mara", 5, 0, 31, 69, 0), ("bone_giant", 5, 1, 142, 82, 1), ("shade", 5, 1, 47, 93, 0),
+        ("hel_hound", 5, 0, 121, 95, 1), ("seeress", 5, 0, 17, 87, 0),
+        ("ghost_lilies", 1, 0, 70, 101, 0), ("bone_heap", 1, 0, 154, 95, 0)])
+
+
 def draw():
     logo()
     backdrop()
+    helheim()
     preview("trollwood", "ground_forest", [
         ("pine", 1, 0, 22, 50, 0), ("old_pine", 1, 0, 146, 58, 0), ("pine", 1, 0, 112, 30, 0),
         ("troll", 5, 1, 122, 78, 1), ("wolf", 5, 0, 92, 90, 1), ("vatte", 5, 0, 74, 60, 1),

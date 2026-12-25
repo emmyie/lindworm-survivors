@@ -45,7 +45,7 @@ pub fn open(world: &mut World) {
     let next = stage::STAGES.get(number as usize + 1);
     let words = match (is_won, next) {
         (true, Some(next)) if is_first => format!("The way to {} is open.", next.name),
-        (true, None) => "The lindworm is dead. They will sing about you.".to_owned(),
+        (true, None) => "Even Hel lets you go. They will sing about you.".to_owned(),
         (true, _) => "The land is quiet again.".to_owned(),
         (false, _) => "Your gold is safe. Spend it, and come back stronger.".to_owned(),
     };
@@ -55,12 +55,19 @@ pub fn open(world: &mut World) {
             text.text = words;
         }
     }
-    let rows = [
+    let mut rows = vec![
         ("Time", ui::time(stage::seconds(world))),
         ("Level", result.level.to_string()),
         ("Defeated", result.kills.to_string()),
         ("Gold", format!("+{}", result.gold)),
     ];
+    let (tier, deeds) = (game::tier(world), world.stage[stage].deeds);
+    if tier > 0 {
+        rows.push(("Tier", tier.to_string()));
+    }
+    if deeds > 0 {
+        rows.push(("Deeds done", deeds.to_string()));
+    }
     let pen = Pen { size: fx!(0.625), color: ui::FAINT, side: -1, order: FRAME + 2 };
     for ((name, value), number) in rows.into_iter().zip(0..) {
         let y = fx!(3.6) - fx!(1.15) * Fx::int(number);

@@ -5,6 +5,8 @@ Each sheet has four frames for walking and one that is bright, for the moment of
 
 import math
 
+import numpy as np
+
 from .kit import Canvas, ramp, save
 
 BONE = ramp(0xCFC6AE)
@@ -308,7 +310,235 @@ def wormling(step):
     return c
 
 
+# Helheim. Its dead are pale green and cold violet, and have a light edge, so that they
+# can be seen on its dark ground.
+
+GHOST = ramp(0x7FC9A0, 6)
+PALE = ramp(0xB8E8CC, 6)
+DUSK = ramp(0x6A4C9A, 6)
+GREEN_EYE = (170, 255, 190)
+
+
+def rim(c, color):
+    """Cold light on the upper edges."""
+    there = c.solid()
+    above = there.copy()
+    above[1:] &= there[:-1]
+    above[0] = False
+    c.fill(there & ~above, color)
+
+
+def fade(c, start, end, least=100):
+    """Lets a figure get thinner toward the ground, as a ghost does."""
+    part = np.clip((c.y - start) / (end - start), 0, 1)
+    painted = c.pixels[..., 3] > 0
+    c.pixels[..., 3][painted] = (c.pixels[..., 3] * (1 - part * (1 - least / 255)))[painted]
+
+
+def keep_ghost(name, frames, speed, shadow, faded):
+    """As `keep`, but the white shape is made before the feet fade away."""
+    for canvas in frames:
+        canvas.outline()
+    done = frames + [frames[0].white()]
+    for canvas in done:
+        fade(canvas, *faded)
+        canvas.shadow(*shadow)
+    save(name, done, walk=dict(frames=[0, 3], speed=speed), hit=dict(frames=[4, 4], speed=1))
+
+
+def shade(step):
+    """A bent one in a shroud. Its head hangs before its back."""
+    c = Canvas(32, 34)
+    s, b = SWING[step], [0, 1, 0, 1][step]
+    cloth = ramp(0x5E9C86, 6)
+    c.limb(17, 16 + b, 25 + s, 23 + b, 1.5, 0.9, GHOST, -0.25)
+    c.poly([(8, 16 + b), (11, 10 + b), (17, 9 + b), (21, 14 + b), (21, 24 + b), (19 + s, 30), (16, 26),
+            (13 - s, 31), (11, 26), (6 - s, 29), (7, 22 + b)], cloth, 0.02, slope=(-0.4, -0.8))
+    c.line(11, 17 + b, 13 - s, 28, cloth[1])
+    c.line(16, 18 + b, 17 + s, 26, cloth[1])
+    # The shroud over its head, and a thin face in it
+    c.blob(20, 13 + b, 6, 5.8, cloth, light=0.14)
+    c.blob(22, 14 + b, 4.6, 5, [(14, 30, 36), (20, 40, 46)])
+    c.blob(22.8, 14.4 + b, 3.4, 4.2, PALE, light=0.02)
+    c.poly([(20, 12 + b), (22.6, 12.4 + b), (22.4, 15 + b), (20.4, 14.6 + b)], [(14, 30, 36)] * 2)
+    c.poly([(24, 12.4 + b), (26, 12 + b), (25.8, 14.6 + b), (24, 15 + b)], [(14, 30, 36)] * 2)
+    c.dots([(21, 13 + b), (24, 13 + b)], GREEN_EYE)
+    c.poly([(22.2, 16 + b), (24.4, 16 + b), (24, 19 + b), (22.6, 19 + b)], [(14, 30, 36)] * 2)
+    hand = (27 - s, 24 + b)
+    c.limb(15, 17 + b, *hand, 1.8, 1.1, PALE, -0.02)
+    for dx in (0, 2):
+        c.line(hand[0] + dx - 1, hand[1], hand[0] + dx, hand[1] + 3, PALE[4])
+    return c
+
+
+def hound(step):
+    """A lean black dog of Hel. Its ribs show."""
+    c = Canvas(36, 26)
+    s = [3, 1, -3, -1][step]
+    b = [-1, 0, -1, 0][step]
+    fur = ramp(0x221E2E, 6)
+    c.limb(11, 14 + b, 10 - s, 22, 1.6, 0.9, fur, -0.3)
+    c.limb(23, 14 + b, 23 + s, 22, 1.6, 0.9, fur, -0.3)
+    c.limb(9, 11 + b, 2.4, 7 + b + s * 0.4, 1.4, 0.8, fur, 0.05)
+    # A deep chest and a thin waist
+    c.blob(11.4, 12.4 + b, 4.6, 3.8, fur)
+    c.limb(12, 11.6 + b, 20, 11.6 + b, 2.6, 3.2, fur)
+    c.blob(21, 12.8 + b, 5.8, 5.2, fur)
+    c.limb(23, 11 + b, 27, 8 + b, 3, 2.6, fur)
+    c.blob(27.6, 8.4 + b, 3.8, 3.2, fur, light=0.08)
+    c.limb(29, 9 + b, 34, 9.6 + b, 1.8, 1.0, fur, 0.06)
+    c.limb(28, 12 + b, 33, 13 + b, 1.0, 0.7, fur, -0.05)
+    c.poly([(24.6, 6 + b), (23, 0.8 + b), (27.6, 5 + b)], fur, 0.1)
+    c.poly([(27.6, 5.6 + b), (29, 1 + b), (30.6, 6.4 + b)], fur)
+    c.limb(13, 14 + b, 13 + s, 22, 1.8, 1.0, fur, 0.08)
+    c.limb(24, 15 + b, 25 - s, 22, 1.8, 1.0, fur, 0.08)
+    rim(c, (112, 96, 156))
+    for number, x in enumerate((16, 19, 22)):
+        c.path([(x, 10 + b), (x + 1.4, 12 + b), (x + 1.2, 14 + b), (x, 15.6 + b - (number == 0))], (176, 232, 196))
+    c.dots([(30, 11 + b), (32, 11 + b)], (220, 244, 226))
+    eyes(c, [(28.6, 7.6 + b)], (190, 255, 150), (60, 170, 90))
+    return c
+
+
+def mara(step):
+    """A nightmare: she flies bent forward, and ends in smoke."""
+    c = Canvas(36, 44)
+    s, b = SWING[step], [0, -1, -2, -1][step]
+    smoke, skin, hair = ramp(0x6E4EA8, 6), ramp(0xB9B0E0, 6), ramp(0x9ED8C0, 6)
+    # Locks of hair that stream far back
+    for root, bend, tip, thick in [((23, 7), (13, 2), (3, 5 - s), 2.4), ((22, 9), (12, 9), (1, 11 + s), 2.8),
+                                   ((21, 11), (14, 15), (5, 20 - s), 2.4), ((22, 13), (17, 19), (10, 25 + s), 1.8)]:
+        c.limb(root[0], root[1] + b, bend[0], bend[1] + b, thick, thick * 0.8, hair, -0.06)
+        c.limb(bend[0], bend[1] + b, tip[0], tip[1] + b, thick * 0.8, 0.5, hair, -0.14)
+    # The arm on the other side
+    c.limb(22, 19 + b, 30, 14 + b - s, 1.6, 1.0, skin, -0.3)
+    # The body turns into a tail of smoke
+    c.poly([(18, 17 + b), (26, 18 + b), (25, 25 + b), (22, 31 + b), (23 + s, 38 + b), (18, 34 + b),
+            (13 - s, 41 + b), (13, 34 + b), (6 + s, 36 + b - s), (13, 29 + b), (15, 23 + b)],
+           smoke, 0.03, slope=(-0.3, -0.8))
+    c.path([(20, 24 + b), (17, 29 + b), (18 + s, 34 + b)], smoke[4])
+    c.path([(16, 25 + b), (13, 31 + b), (9 + s, 34 + b)], smoke[1])
+    c.dots([(5 - s, 30 + b), (9, 40 + b + s), (21 - s, 41 + b)], smoke[4])
+    c.blob(21.6, 20 + b, 4.6, 4.6, smoke, light=0.1)
+    # Face
+    c.blob(24, 10.6 + b, 4.4, 5, skin, light=0.05)
+    c.poly([(19, 8 + b), (22, 4.6 + b), (27.6, 5.6 + b), (29, 9 + b), (24, 8 + b), (21, 14 + b)], hair, 0.1)
+    c.dots([(23, 10 + b), (24, 10 + b), (27, 10 + b), (23, 11 + b), (27, 11 + b)], (30, 12, 50))
+    c.dots([(24, 11 + b)], (255, 120, 200))
+    c.dots([(27, 9 + b)], (255, 120, 200))
+    c.dots([(25, 13 + b), (26, 13 + b), (25, 14 + b)], (44, 18, 56))
+    # The arm with long claws
+    hand = (30, 23 + b + s)
+    c.limb(22, 19 + b, *hand, 2.2, 1.3, skin)
+    for dx, dy in [(5, -3), (5.4, 0.6), (4, 3.6)]:
+        c.line(hand[0], hand[1], hand[0] + dx, hand[1] + dy, (226, 255, 240))
+    return c
+
+
+def seeress(step):
+    """A dead woman who saw what comes. Her staff holds a green light."""
+    c = Canvas(32, 34)
+    s, b = SWING[step] * 1.6, BOB[step]
+    robe, trim, skin = ramp(0x523A7C, 6), ramp(0x8E78B8), ramp(0xB4D8C4, 6)
+    c.blob(12.4 - s, 29.4, 2.4, 1.4, DUSK, light=-0.15)
+    c.blob(18.4 + s, 29.4, 2.4, 1.4, DUSK)
+    c.poly([(10.6, 13 + b), (20, 13 + b), (23 + s * 0.5, 29), (19, 27.6), (16, 29.6), (12, 27.6), (6 - s * 0.5, 29)], robe, 0.02)
+    c.path([(15.6, 15 + b), (16 + s * 0.4, 27)], trim[3])
+    c.line(10.6, 20 + b, 20.6, 20 + b, trim[2])
+    for x in (12, 14.6, 17.4):
+        c.dots([(x, 21 + b), (x, 22 + b)], PALE[4])
+    # Hood with a point that hangs back
+    c.poly([(10, 14 + b), (10, 7 + b), (13, 3 + b), (18, 2 + b), (22, 5 + b), (22.6, 13 + b), (16, 15 + b)], robe, 0.14)
+    c.poly([(12, 5 + b), (7, 8 + b), (8, 16 + b), (11.6, 10 + b)], robe, -0.02)
+    # A mantle of pale cloth with a torn edge
+    c.poly([(9, 13 + b), (16, 12 + b), (22, 14 + b), (22, 18 + b), (19, 16.6 + b), (16.6, 19.4 + b),
+            (13.6, 17 + b), (10.6, 19.6 + b), (8, 17 + b)], ramp(0x6FB498, 6), 0.08)
+    c.blob(18.4, 9.6 + b, 3.6, 4.2, [(16, 12, 30)] * 2)
+    c.blob(18.8, 11 + b, 2.6, 2.8, skin, light=0.02)
+    c.line(16, 8.4 + b, 22, 8.4 + b, trim[4])
+    c.dots([(18, 10 + b), (20.4, 10 + b)], GREEN_EYE)
+    c.dot(19, 12.6 + b, (40, 50, 60))
+    # Staff
+    x = 26 + s * 0.3
+    c.limb(x - 1, 30, x, 8 + b, 1.0, 0.9, ramp(0x8A7260))
+    c.path([(x, 8 + b), (x - 2.6, 5 + b), (x - 2, 2 + b)], (168, 142, 116))
+    c.path([(x, 8 + b), (x + 3, 6 + b), (x + 3, 2.6 + b)], (168, 142, 116))
+    for dx, dy in [(-3, 0), (4, 0), (0, -3), (0, 4)]:
+        c.dot(x + dx + (step % 2) * (dy != 0), 4.4 + dy + b, (90, 230, 150), 140)
+    c.blob(x + 0.4, 4.6 + b, 2.4, 2.4, ramp(0x58E088), light=0.2)
+    c.dots([(x, 3.6 + b), (x, 4.6 + b), (x + 1, 3.6 + b)], (240, 255, 230))
+    c.limb(14, 15 + b, x - 0.6, 18.6 + b, 1.8, 1.2, robe, 0.12)
+    c.blob(x - 0.4, 18.6 + b, 1.5, 1.5, skin)
+    return c
+
+
+def rib_cage(c, b):
+    old = ramp(0xAFCBB4, 6)
+    c.blob(25, 24 + b, 10, 10, [(26, 20, 44), (36, 28, 58)])
+    c.blob(27, 25 + b, 3, 3.6, ramp(0x50D880), light=0.15)
+    c.limb(23, 15 + b, 22, 35 + b, 2.0, 2.0, old, -0.1)
+    for number, y in enumerate((17.6, 22.4, 27.2)):
+        wide = 13 - number * 1.6
+        c.limb(23, y + b, 23 + wide * 0.75, y + 0.6 + b, 1.5, 1.5, old, 0.08)
+        c.limb(23 + wide * 0.75, y + 0.6 + b, 23 + wide * 0.86, y + 3 + b, 1.4, 0.9, old, 0.02)
+        c.limb(22, y + b, 22 - wide * 0.7, y + 2 + b, 1.5, 1.1, old, -0.08)
+
+
+def bone_giant(step):
+    """The bones of a giant, with the thigh of another one as a club."""
+    c = Canvas(52, 52)
+    s, b = SWING[step] * 3, BOB[step]
+    old = ramp(0xAFCBB4, 6)
+    # The arm on the other side
+    c.limb(34, 18 + b, 42 + s, 26 + b, 2.6, 2.0, old, -0.22)
+    c.limb(42 + s, 26 + b, 44 + s, 34 + b, 2.0, 2.2, old, -0.22)
+    c.blob(44 + s, 35 + b, 2.8, 2.8, old, light=-0.2)
+    # Legs with knees
+    for hip, foot, light in [(21, 18 - s, -0.15), (29, 32 + s, 0.02)]:
+        knee = ((hip + foot) / 2 + 2, 41 + b * 0.5)
+        c.limb(hip, 36 + b, *knee, 2.8, 2.0, old, light)
+        c.limb(*knee, foot, 47, 2.2, 1.8, old, light)
+        c.blob(*knee, 2.8, 2.6, old, light=light)
+        c.blob(foot + 2, 47.4, 4.6, 2, old, light=light)
+    rib_cage(c, b)
+    c.poly([(17, 34 + b), (33, 34 + b), (30, 38 + b), (20, 38 + b)], old, -0.05)
+    c.poly([(20, 36 + b), (30, 36 + b), (29, 44 + b), (26, 41 + b), (23, 45 + b), (21, 41 + b)], DUSK, -0.1)
+    # Skull
+    c.blob(33, 10 + b, 7.4, 7, old, light=0.04)
+    c.poly([(30, 14 + b), (42, 13 + b), (41, 19.4 + b), (33, 20 + b)], old, -0.02)
+    c.line(32, 16 + b, 41, 15.6 + b, (26, 20, 44))
+    for x in (34, 36, 38, 40):
+        c.dot(x, 16.6 + b, (26, 20, 44))
+    c.blob(34.6, 10 + b, 2.2, 2.4, [(20, 14, 36)] * 2)
+    c.blob(40, 10 + b, 1.8, 2.2, [(20, 14, 36)] * 2)
+    eyes(c, [(35, 10 + b), (40, 10 + b)], GREEN_EYE)
+    c.dots([(34, 10 + b), (35, 11 + b)], (80, 220, 130))
+    c.dots([(38, 13 + b)], (20, 14, 36))
+    c.path([(29, 4 + b), (31, 6 + b), (30, 8 + b)], old[1])
+    # Shoulders, and the arm with the club
+    c.blob(16, 17 + b, 4.4, 4, old)
+    c.blob(33, 18 + b, 3.4, 3, old, light=-0.1)
+    hand = (10 - s * 0.6, 33 + b)
+    club = ramp(0xD8D2B8, 6)
+    c.limb(hand[0] + 3, hand[1] + 6, hand[0] - 2, hand[1] - 16, 1.6, 2.8, club, 0.02)
+    c.blob(hand[0] - 4.4, hand[1] - 18, 3.6, 3.6, club)
+    c.blob(hand[0] + 0.6, hand[1] - 19, 3.4, 3.4, club)
+    c.limb(16, 18 + b, 9 - s * 0.3, 25 + b, 2.8, 2.0, old, 0.06)
+    c.limb(9 - s * 0.3, 25 + b, *hand, 2.0, 2.2, old, 0.06)
+    c.blob(*hand, 3, 3, old, light=0.05)
+    return c
+
+
+def draw_dead_realm():
+    keep_ghost("shade", [shade(step) for step in range(4)], 6, (15, 31, 8, 2), (19, 32))
+    keep("hel_hound", [hound(step) for step in range(4)], 10, (18, 23, 13, 2.2))
+    keep_ghost("mara", [mara(step) for step in range(4)], 6, (17, 42.6, 7.6, 1.3), (25, 42))
+    keep("seeress", [seeress(step) for step in range(4)], 5, (16, 30.4, 8, 2.2))
+    keep("bone_giant", [bone_giant(step) for step in range(4)], 5, (26, 48.4, 17, 3.2))
+
+
 def draw():
+    draw_dead_realm()
     keep("vatte", [vatte(step) for step in range(4)], 8, (11.6, 21, 6, 1.9))
     night = ramp(0x3E4668)
     keep("night_raven", [bird(step, 24, night, 0xC9A24A, (255, 90, 80)) for step in range(4)], 11, (11.5, 22.6, 4.4, 1.2))

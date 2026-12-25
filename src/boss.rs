@@ -3,7 +3,7 @@
 
 use lindworm::prelude::*;
 
-use crate::{World, bolt, effects, hero, mob, pickup, settings, stage, worm};
+use crate::{World, bolt, effects, geyser, hero, mob, pickup, settings, stage, worm};
 
 #[derive(Choice, Default, Debug)]
 pub enum Kind {
@@ -14,6 +14,8 @@ pub enum Kind {
     King,
     /// Moved by `worm.rs`.
     Worm,
+    /// Throws spirals, calls ghost fire and the dead, and vanishes.
+    Hel,
 }
 
 #[derive(Component)]
@@ -23,6 +25,8 @@ pub struct Boss {
     pub throws: SceneFile,
     /// Who comes to help it.
     pub helper: SceneFile,
+    /// The ghost fire that it calls out of the ground, if it does.
+    pub fire: SceneFile,
     /// Runs until it does the next thing.
     #[hidden]
     pub waits: Timer,
@@ -44,6 +48,7 @@ const WALKS: i32 = 0;
 const AIMS: i32 = 1;
 const CHARGES: i32 = 2;
 const FADES: i32 = 3;
+const SPINS: i32 = 4;
 
 pub fn appear(world: &mut World, scene: &SceneFile) {
     let Some(goal) = hero::position(world) else { return };
@@ -101,6 +106,8 @@ pub fn update(world: &mut World) {
         } else if is_done {
             finish(world, id, way, is_angry);
         }
+        // One that fades is somewhere else now.
+        let position = world.place[id].position;
         let speed = world.mob[id].speed;
         let haste = if is_angry { fx!(1.25) } else { Fx::ONE };
         let boss = &world.boss[id];
@@ -112,14 +119,18 @@ pub fn update(world: &mut World) {
         let next = position + velocity * STEP;
         world.place[id].position = keep_close(next, goal);
         world.sprite[id].flip = way.x < Fx::ZERO;
-        if kind == Kind::King {
+        if world.boss[id].act == SPINS && world.tick.is_multiple_of(9) {
+            spin(world, id, position, is_angry);
+        }
+        if matches!(kind, Kind::King | Kind::Hel) {
             let is_faint = world.boss[id].act == FADES;
             let opacity = if is_faint { fx!(0.25) } else { Fx::ONE };
             world.mob[id].damage = if is_faint { 0 } else { 22 };
             let sprite = &mut world.sprite[id];
             sprite.color = sprite.color.with_opacity(opacity);
         }
-        let animation = if world.boss[id].act == AIMS { "aim" } else { "walk" };
+        let is_aiming = matches!(world.boss[id].act, AIMS | SPINS);
+        let animation = if is_aiming { "aim" } else { "walk" };
         if !world.mob[id].is_white() {
             world.animation[id].play(animation);
         }
@@ -148,10 +159,14 @@ fn rest(world: &mut World, id: EntityId, is_angry: bool) {
 fn choose(world: &mut World, id: EntityId, way: Vec2, is_angry: bool) {
     let kind = world.boss[id].kind;
     world.boss[id].way = way;
-    match (kind, world.boss[id].turn % 3) {
-        (Kind::King, 1) => {
+    match (kind, world.boss[id].turn % turns(kind)) {
+        (Kind::King, 1) | (Kind::Hel, 3) => {
             world.sounds.play("cast.wav");
             start(world, id, FADES, fx!(1));
+        }
+        (Kind::Hel, 1) => {
+            world.sounds.play("cast.wav");
+            start(world, id, SPINS, if is_angry { fx!(3.4) } else { fx!(2.6) });
         }
         _ => start(world, id, AIMS, if is_angry { fx!(0.55) } else { fx!(0.8) }),
     }
@@ -160,7 +175,8 @@ fn choose(world: &mut World, id: EntityId, way: Vec2, is_angry: bool) {
 /// What it was about to do happens now, or is over.
 fn finish(world: &mut World, id: EntityId, way: Vec2, is_angry: bool) {
     let position = world.place[id].position;
-    let (kind, act, turn) = (world.boss[id].kind, world.boss[id].act, world.boss[id].turn % 3);
+    let (kind, act) = (world.boss[id].kind, world.boss[id].act);
+    let turn = world.boss[id].turn % turns(kind);
     let throws = world.boss[id].throws.clone();
     match (kind, act, turn) {
         (Kind::Troll, AIMS, 1 | 2) => {
@@ -174,7 +190,17 @@ fn finish(world: &mut World, id: EntityId, way: Vec2, is_angry: bool) {
             stomp(world, position, &throws, if is_angry { 20 } else { 14 });
             helpers(world, id, 6);
         }
-        (Kind::King, FADES, _) => {
+        (Kind::Hel, AIMS, 2) => {
+            let fire = world.boss[id].fire.clone();
+            let goal = hero::position(world).unwrap_or(position);
+            geyser::call(world, &fire, goal, if is_angry { 7 } else { 5 });
+            world.sounds.play("cast.wav");
+        }
+        (Kind::Hel, AIMS, _) => {
+            helpers(world, id, if is_angry { 18 } else { 12 });
+            circle(world, position, &throws, if is_angry { 18 } else { 12 });
+        }
+        (Kind::King | Kind::Hel, FADES, _) => {
             // It comes out of the ground on the other side of the hero.
             let new = hero::position(world).unwrap_or(position) + way * fx!(6);
             effects::puff(world, position, Color::hex(0x7FC9A0), fx!(3));
@@ -192,6 +218,24 @@ fn finish(world: &mut World, id: EntityId, way: Vec2, is_angry: bool) {
         _ => {}
     }
     rest(world, id, is_angry);
+}
+
+/// How many things it does, one after the other.
+fn turns(kind: Kind) -> i32 {
+    if kind == Kind::Hel { 4 } else { 3 }
+}
+
+/// Throws to several sides, a little further around every time.
+fn spin(world: &mut World, id: EntityId, position: Vec2, is_angry: bool) {
+    let throws = world.boss[id].throws.clone();
+    let arms = if is_angry { 4 } else { 3 };
+    let first = (world.tick % 3600) as i32 * 2;
+    for arm in 0..arms {
+        let way = Angle::degrees((first + 360 * arm / arms) % 360).direction();
+        bolt::add(world, &throws, position, way);
+    }
+    let sound = Sound { volume: fx!(0.25), vary: fx!(0.1), ..Sound::of("spit.wav") };
+    world.sounds.play(sound);
 }
 
 fn stomp(world: &mut World, position: Vec2, throws: &SceneFile, count: i32) {

@@ -1,0 +1,10 @@
+lindworm-scene 1
+
+object 89160cb7 Rock of bones
+  place
+  sprite
+    picture hel_rock.png
+    size 3.25 2.375
+  solid
+    at 0 -0.3375
+    radius 1.15

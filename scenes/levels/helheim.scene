@@ -1,0 +1,343 @@
+lindworm-scene 1
+
+object c5b89080 Helheim
+  stage
+    boss bosses/hel_queen
+    damage 1.2
+    growth 0.92
+    health 0.85
+    music helheim.ogg
+    wage 35
+
+object 3a65376f Ground
+  in c5b89080
+  ground
+    tile land/ground_helheim
+
+object fccf9c91 Thorn trees
+  in c5b89080
+  decor
+    chance 7
+    scene land/thorn_tree
+
+object 0b781801 Rocks of bones
+  in c5b89080
+  decor
+    chance 5
+    scene land/hel_rock
+
+object dea65ded Broken gates
+  in c5b89080
+  decor
+    chance 2
+    scene land/broken_gate
+
+object 4abca6ca Soul stones
+  in c5b89080
+  decor
+    chance 2
+    scene land/soul_stone
+
+object 1642c7c2 Heaps of bones
+  in c5b89080
+  decor
+    chance 5
+    scene land/bone_heap
+
+object c6124338 Ghost lilies
+  in c5b89080
+  decor
+    chance 6
+    scene land/ghost_lilies
+
+object 1416feb9 Lanterns
+  in c5b89080
+  lanterns
+    scene mobs/soul_lantern
+
+object 1f0e7649 Ghost fire
+  in c5b89080
+  geysers
+    every 6
+    from 45
+    scene land/geyser
+
+object b7ee89cc Weather
+  in c5b89080
+  weather
+    count 34
+    flake land/spirit
+    swing 0.9
+    wind 0.2 0.9
+
+object 4b503d82 Waves
+
+object 015845da 0:00 shade
+  in 4b503d82
+  wave
+    count 14
+    every 1.0
+    mob mobs/shade
+    to 70
+
+object dd7840dd 1:00 shade
+  in 4b503d82
+  wave
+    count 24
+    every 0.7
+    from 60
+    mob mobs/shade
+    to 180
+
+object 466b3aa6 1:25 hel hound
+  in 4b503d82
+  wave
+    count 7
+    every 1.8
+    from 85
+    mob mobs/hel_hound
+    to 200
+
+object 0e100556 1:55 mara flock
+  in 4b503d82
+  wave
+    count 9
+    from 115
+    mob mobs/mara
+    shape Flock
+
+object e1ec2370 2:10 mara
+  in 4b503d82
+  wave
+    count 8
+    every 1.5
+    from 130
+    mob mobs/mara
+    to 250
+
+object 0b426605 2:30 shade elite
+  in 4b503d82
+  wave
+    count 1
+    from 150
+    health 14
+    mob mobs/shade
+    shape Elite
+
+object a75829d2 3:00 shade
+  in 4b503d82
+  wave
+    count 38
+    every 0.5
+    from 180
+    mob mobs/shade
+    to 310
+
+object 1fd39103 3:15 seeress
+  in 4b503d82
+  wave
+    count 7
+    every 2.6
+    from 195
+    mob mobs/seeress
+    to 340
+
+object df1b5028 3:30 hel hound circle
+  in 4b503d82
+  wave
+    count 16
+    from 210
+    mob mobs/hel_hound
+    shape Circle
+
+object f534ce58 3:50 hel hound elite
+  in 4b503d82
+  wave
+    count 1
+    from 230
+    health 16
+    mob mobs/hel_hound
+    shape Elite
+
+object e7f1f833 4:15 mara flock
+  in 4b503d82
+  wave
+    count 20
+    from 255
+    mob mobs/mara
+    shape Flock
+
+object 7f78d15b 4:25 hel hound
+  in 4b503d82
+  wave
+    count 22
+    every 0.8
+    from 265
+    mob mobs/hel_hound
+    to 390
+
+object fea4d119 4:50 seeress elite
+  in 4b503d82
+  wave
+    count 1
+    from 290
+    health 16
+    mob mobs/seeress
+    shape Elite
+
+object df6ccdd0 5:05 bone giant
+  in 4b503d82
+  wave
+    count 4
+    every 4.0
+    from 305
+    mob mobs/bone_giant
+    to 460
+
+object 820c5306 5:10 shade
+  in 4b503d82
+  wave
+    count 62
+    every 0.3
+    from 310
+    mob mobs/shade
+    to 440
+
+object c295d77c 5:35 mara
+  in 4b503d82
+  wave
+    count 18
+    every 0.9
+    from 335
+    mob mobs/mara
+    to 480
+
+object b22d3d31 5:55 shade circle
+  in 4b503d82
+  wave
+    count 40
+    from 355
+    mob mobs/shade
+    shape Circle
+
+object 07d82d79 6:05 bone giant elite
+  in 4b503d82
+  wave
+    count 1
+    from 365
+    health 5
+    mob mobs/bone_giant
+    shape Elite
+
+object 963346d7 6:20 seeress
+  in 4b503d82
+  wave
+    count 12
+    every 1.8
+    from 380
+    mob mobs/seeress
+    to 540
+
+object ced59677 6:50 hel hound flock
+  in 4b503d82
+  wave
+    count 26
+    from 410
+    mob mobs/hel_hound
+    shape Flock
+
+object 0b1167a4 7:10 hel hound
+  in 4b503d82
+  wave
+    count 44
+    every 0.35
+    from 430
+    mob mobs/hel_hound
+    to 560
+
+object bb79b9de 7:20 mara elite
+  in 4b503d82
+  wave
+    count 1
+    from 440
+    health 40
+    mob mobs/mara
+    shape Elite
+
+object ed6f0a1e 7:40 bone giant
+  in 4b503d82
+  wave
+    count 10
+    every 2.4
+    from 460
+    mob mobs/bone_giant
+    to 600
+
+object be298e66 7:55 mara circle
+  in 4b503d82
+  wave
+    count 26
+    from 475
+    mob mobs/mara
+    shape Circle
+
+object a8231276 8:10 shade
+  in 4b503d82
+  wave
+    count 84
+    every 0.18
+    from 490
+    mob mobs/shade
+    to 600
+
+object 72cc407a 8:35 bone giant elite
+  in 4b503d82
+  wave
+    count 1
+    from 515
+    health 7
+    mob mobs/bone_giant
+    shape Elite
+
+object 9292f33b 8:40 mara
+  in 4b503d82
+  wave
+    count 30
+    every 0.5
+    from 520
+    mob mobs/mara
+    to 600
+
+object e0f9b207 8:55 hel hound flock
+  in 4b503d82
+  wave
+    count 36
+    from 535
+    mob mobs/hel_hound
+    shape Flock
+
+object aeff3015 9:20 seeress elite
+  in 4b503d82
+  wave
+    count 1
+    from 560
+    health 45
+    mob mobs/seeress
+    shape Elite
+
+object a4261897 9:35 bone giant circle
+  in 4b503d82
+  wave
+    count 9
+    from 575
+    mob mobs/bone_giant
+    shape Circle
+
+object 38689d1e 10:12 shade
+  in 4b503d82
+  wave
+    count 10
+    every 1.2
+    from 612
+    mob mobs/shade
+    to 3000

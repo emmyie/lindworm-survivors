@@ -1,15 +1,18 @@
 # Lindworm Survivors
 
-A survivors-like, made in one prompt in the
-[Lindworm engine](https://github.com/emmyie/Lindworm), version 0.1.6.
+A survivors-like in the [Lindworm engine](https://github.com/emmyie/Lindworm), version 0.1.7.
+Its first version was made in one prompt.
 
 You only walk. Your weapons fight by
 themselves, and with every level you choose what to become. After ten minutes the boss comes.
 
-- **3 levels**, each with 5 kinds of mobs, a look, music and a boss of its own. Winning one
-  opens the next.
+- **4 levels**, each with 5 kinds of mobs, a look, music and a boss of its own. Winning one
+  opens the next, and **5 harder tiers** of the same level that pay more.
 - **6 heroes**, 5 of them for gold.
-- **10 weapons** with 7 levels, **12 charms** with 5 levels, and **10 evolutions**.
+- **10 weapons** with 7 levels, **16 charms** with 5 levels, and **10 evolutions**.
+- **12 relics** from champions, each with a price, for one run.
+- **Rage**: defeat many quickly, and you are faster and stronger for a few seconds.
+- **20 deeds** that pay gold, and open 4 of the charms.
 - **14 upgrades** that stay for every run.
 - Everything works with keys, the mouse or a controller.
 
@@ -23,7 +26,7 @@ and unpack it. The web version is a single page that opens in a browser.
 To open the game in the editor:
 
 1. Install the newest [Rust](https://rustup.rs) and the editor of
-   [Lindworm 0.1.6](https://github.com/emmyie/Lindworm/releases/tag/v0.1.6).
+   [Lindworm 0.1.7](https://github.com/emmyie/Lindworm/releases/tag/v0.1.7).
 2. Clone this repository, open its folder in the editor, and press F5. The editor also
    corrects the path to the engine in `Cargo.toml`, which `cargo test` needs.
 
@@ -33,7 +36,7 @@ To export it yourself, press Ctrl E in the editor. Then start one of these:
 - `exports/windows/lindworm-survivors.exe`
 - `exports/web/index.html`, in a browser
 
-The editor forgets gold, upgrades and unlocked heroes and levels after every run. The
+The editor forgets gold, upgrades, deeds and unlocked heroes and levels after every run. The
 exported games remember them. To try things out in the editor, set `test_gold` or
 `test_opens_all` on `Game` in the scene `main`, and take that back before you export.
 
@@ -58,6 +61,9 @@ carry chests. Every card names what belongs together, and so does the book of it
 | Waves, and how hard a level is | the objects in `scenes/levels` |
 | Weapons, charms and evolutions | the tables in `src/items.rs` |
 | Upgrades and their prices | `src/gifts.rs` |
+| Relics | their texts in `src/relics.rs`, and what they do in `src/stats.rs` |
+| Rage | `src/rage.rs` |
+| Deeds | `src/deeds.rs` |
 | Pictures | `tools/art`, then `python3 tools/make_pictures.py` |
 | Sounds and music | `tools/audio`, then `python3 tools/make_sounds.py` |
 
@@ -69,7 +75,8 @@ or the file, not both.
 `cargo test --release` takes a few seconds. These tools only run when they are asked for:
 
 ```sh
-# 32 whole runs of the bot: level, runs, gold spent in the shop before, number of the hero
+# 32 whole runs of the bot: level, runs, gold spent in the shop before, number of the hero,
+# and the tier if you like
 BALANCE="levels/barrows 32 1500 0" cargo test --release tools::balance -- --ignored --nocapture
 # What each weapon does alone against a crowd
 cargo test --release tools::weapons -- --ignored --nocapture

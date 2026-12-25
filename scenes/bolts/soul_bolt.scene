@@ -1,0 +1,15 @@
+lindworm-scene 1
+
+object f2877669 Soul bolt
+  place
+  sprite
+    order 520
+    picture soul_bolt.png
+    size 1.25 1.25
+  lifetime
+    seconds 5
+  bolt
+    damage 12
+    radius 0.34
+    speed 6
+    spin 120

@@ -1,0 +1,10 @@
+lindworm-scene 1
+
+object 7bfc525f Thorn tree
+  place
+  sprite
+    picture thorn_tree.png
+    size 4.5 5.0
+  solid
+    at 0 -1.88
+    radius 0.45

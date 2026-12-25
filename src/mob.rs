@@ -3,7 +3,11 @@
 use lindworm::prelude::*;
 
 use crate::grid::Grid;
-use crate::{World, bolt, boss, effects, hero, layers, pickup, prop, stage, worm};
+use crate::items::Item;
+use crate::shot::Blast;
+use crate::{
+    World, arsenal, bolt, boss, effects, hero, layers, pickup, prop, rage, relics, stage, worm,
+};
 
 #[derive(Choice, Default, Debug)]
 pub enum Ways {
@@ -350,10 +354,12 @@ pub fn hit(world: &mut World, id: EntityId, strike: Strike) -> bool {
         return hit(world, head, Strike { damage: strike.damage * fx!(0.6), ..strike });
     }
     let position = world.place[id].position;
-    let luck = hero::find(world).map_or(Fx::ONE, |id| world.hero[id].luck);
-    let is_lucky = Fx::ratio(world.random.below(1000) as i32, 1000) < fx!(0.05) * luck;
+    let (lucky_part, lucky_times) = hero::find(world)
+        .map(|id| &world.hero[id])
+        .map_or((Fx::ZERO, Fx::ONE), |hero| (hero.lucky_part, hero.lucky_times));
+    let is_lucky = Fx::ratio(world.random.below(1000) as i32, 1000) < lucky_part;
     let vary = world.random.between(fx!(0.9), fx!(1.1));
-    let times = if is_lucky { fx!(2) } else { Fx::ONE };
+    let times = if is_lucky { lucky_times } else { Fx::ONE };
     let damage = (strike.damage * vary * times).floor().max(1);
 
     let mob = &mut world.mob[id];
@@ -402,6 +408,9 @@ fn fall(world: &mut World, id: EntityId) {
         && let Some(hero) = hero::find(world)
     {
         world.hero[hero].kills += 1;
+        relics::kiss(world);
+        rage::feed(world, mob.is_elite);
+        burst(world, id);
     }
     match mob.leaves {
         Leaves::Gem => pickup::leave_gem(world, position, mob.xp),
@@ -413,6 +422,35 @@ fn fall(world: &mut World, id: EntityId) {
         boss::fall(world, id);
     }
     world.objects.remove(id);
+}
+
+/// Some of those who fall burst, with the charm of Loki. The fire hurts others, who may
+/// burst as well.
+fn burst(world: &mut World, id: EntityId) {
+    let level = arsenal::level(world, Item::LokisSpark);
+    if level == 0 || world.random.below(100) as i32 >= 5 * level {
+        return;
+    }
+    let (position, damage) = (world.place[id].position, part_of_health(world, id, fx!(0.5)));
+    let fire = world.add_scene("shots/spark", position);
+    let blast = Blast {
+        damage: damage + fx!(10),
+        push: fx!(5),
+        radius: fx!(0.3),
+        most: fx!(2.4),
+        speed: fx!(10),
+        ..Blast::default()
+    };
+    world.blast.set(fire, blast);
+    let sound = Sound { volume: fx!(0.25), vary: fx!(0.2), ..Sound::of("flask.wav") };
+    world.sounds.play_at(sound, position);
+}
+
+/// A part of the full health of a mob. Champions have so much that it would be too strong.
+pub fn part_of_health(world: &World, id: EntityId, part: Fx) -> Fx {
+    let mob = &world.mob[id];
+    let part = if mob.is_elite { part * fx!(0.2) } else { part };
+    Fx::int(multiplied(mob.health, part).min(9000))
 }
 
 /// Everyone in view goes at once, without leaving anything but experience.

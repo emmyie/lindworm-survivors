@@ -1,4 +1,4 @@
-"""The five pieces. All are written here note by note."""
+"""The six pieces. All are written here note by note."""
 
 from . import dsp
 from . import instruments as ins
@@ -17,6 +17,10 @@ CHORDS = {
     "D": ("D3", "A3", "D4", "F#4"),
     "E": ("E2", "B2", "E3", "G#3"),
     "B": ("B2", "F#3", "B3", "D#4"),
+    "Cm": ("C3", "G3", "C4", "Eb4"),
+    "Ab": ("G#2", "D#3", "G#3", "C4"),
+    "Fm": ("F2", "C3", "F3", "G#3"),
+    "Eb": ("D#3", "A#3", "D#4", "G4"),
 }
 
 
@@ -430,4 +434,96 @@ def boss():
     return song
 
 
-SONGS = {f.__name__: f for f in (title, trollwood, barrows, fell, boss)}
+# --- helheim: level 4, the realm of the dead, C minor ---------------------------
+
+
+def helheim():
+    song = Song("helheim", bpm=96, bars=40, room=3.0, room_level=0.75, echo_beats=1.5, echo_back=0.34)
+    song.track("drone", ("hp", 50.0), ("peak", 200.0, 1.0, 3.0), ("lp", 800.0), gain=-14.0, room=0.2)
+    song.track("throat", ("hp", 60.0), ("lp", 2000.0), gain=-12.5, room=0.3)
+    song.track("bass", ("hp", 40.0), ("lp", 900.0), gain=-9.5, room=0.04)
+    song.track("pluck", ("hp", 100.0), ("lp", 3000.0), gain=-11.0, pan=-0.35, room=0.25, echo=0.12)
+    song.track("cold", ("hp", 220.0), ("lp", 2800.0), gain=-15.0, room=0.45)
+    body(song, "fiddle", gain=-11.0, pan=0.08, room=0.35, echo=0.14)
+    song.track("horns", ("hp", 120.0), ("lp", 2200.0), gain=-12.5, pan=-0.2, room=0.45, echo=0.1)
+    song.track("flute", ("hp", 300.0), ("lp", 4200.0), gain=-13.0, pan=0.32, room=0.55, echo=0.28)
+    song.track("bell", ("hp", 180.0), ("lp", 4600.0), gain=-13.0, pan=0.3, room=0.55, echo=0.25)
+    song.track("chip", ("hp", 300.0), ("lp", 2800.0), gain=-21.0, pan=-0.4, room=0.3, echo=0.35)
+    song.track("drum", ("hp", 45.0), ("lp", 3800.0), gain=-3.0, room=0.22)
+    song.track("war", ("hp", 42.0), ("lp", 2800.0), gain=-4.5, room=0.3)
+    song.track("bones", ("hp", 800.0), ("lp", 6000.0), gain=-13.0, room=0.4, echo=0.15)
+
+    a = "Cm Cm Bb Cm Cm Ab Fm G".split()
+    b = "Eb Cm Bb Ab Eb Fm G G".split()
+    # Intro, A, A', B that lifts, a thin part, A''.
+    chords = "Cm Cm Ab G".split() + a + a + b + "Cm Cm Ab G".split() + a
+    assert len(chords) == song.bars, f"{song.name}: {len(chords)} chords for {song.bars} bars"
+    scale = {0, 2, 3, 5, 7, 8, 10}
+    for bar, chord in enumerate(chords):
+        pool = notes(chord)
+        intro = bar < 4
+        lift = 20 <= bar < 28
+        thin = 28 <= bar < 32
+
+        # The pulse of the frame drum never stops.
+        if thin:
+            song.pattern("drum", bar, "X..o....X..o....", lambda: ins.frame_drum(song.rng), level=0.85)
+        else:
+            song.pattern("drum", bar, "X..x..o.X.x...o.", lambda: ins.frame_drum(song.rng), level=0.8 if intro else 1.0)
+        if not intro and not thin:
+            song.pattern("drum", bar, "....x.......x.o." if bar % 4 != 3 else "....x.......xooX", lambda: ins.frame_drum(song.rng, low=False), level=0.85, pan=0.2)
+            song.pattern("war", bar, "X.......x......." if not lift else "X.....x.X.......", lambda: ins.war_drum(song.rng), level=0.85)
+        if bar % 2 == 1:
+            song.pattern("bones", bar, "......o.....x.o.", lambda: ins.bone(song.rng, 1900.0 * song.rng.uniform(0.85, 1.2)), pan=-0.45 if bar % 4 == 1 else 0.45)
+
+        if not thin:
+            if intro:
+                song.add("bass", bar * 4, ins.bass(hz(low(chord)), 3.6 * song.beat, song.rng), 0.7, loose=0.003)
+            else:
+                walking_bass(song, bar, chord, chords[(bar + 1) % len(chords)], scale)
+            order = [0, None, 1, 2, 3, None, 2, 1] if not lift else [0, 1, 2, 3, 2, 1, 2, 1]
+            arpeggio(song, "pluck", bar, chord, order, 0.8, level=0.7 if intro else 1.0, ring=1.1, bright=0.4)
+        if not intro:
+            # A cold breath of strings above, held for the bar.
+            held(song, "cold", bar, 1, [CHORDS[chord][2], CHORDS[chord][3]], ins.strings, level=1.0 if lift else 0.7, attack=0.5)
+
+    for bar in range(0, 40, 4):
+        held(song, "drone", bar, 4, ["C2", "G2"], ins.drone, fade=1.2)
+    for bar in (0, 4, 8, 28):
+        held(song, "throat", bar, 4, ["C2"], ins.throat, fade=1.0, overtones=(8, 9, 10, 8), level=0.8)
+
+    # The song of the dead: a long note that falls, twice, then climbs and sinks.
+    dead = (
+        "G4:2 D#4:1 F4:1 | G4:1.5 G#4:.5 G4:2 | F4:2 D4:1 D#4:1 | C4:3 -:1 | "
+        "G4:2 D#4:1 F4:1 | G4:1.5 A#4:.5 C5:2 | A#4:1 G#4:1 G4:1 F4:1 | G4:4"
+    )
+    rise = (
+        "D#5:1.5 D5:.5 A#4:2 | C5:1 D5:1 D#5:2 | F5:1.5 D#5:.5 D5:1 A#4:1 | C5:3 -:1 | "
+        "D#5:1.5 F5:.5 G5:2 | F5:1 D#5:1 C5:2 | D5:1 D#5:1 F5:1 D5:1 | B4:2 D5:2"
+    )
+    # The intro tolls the first words of it.
+    song.melody("bell", ins.bell, "G4:4 | -:4 | D#4:4 | D4:4", 0, level=0.8, length=2.0)
+    # A: the fiddle sings it alone.
+    song.melody("fiddle", ins.bowed, dead, 4, length=0.97)
+    # A': again, the horn low under it and a far flute above.
+    song.melody("fiddle", ins.bowed, dead, 12, length=0.97)
+    song.melody("horns", ins.horn, dead, 12, octave=-1, level=0.6)
+    song.melody("chip", ins.chip, dead, 12, level=0.6, length=0.6, shape="tri")
+    song.melody("flute", ins.flute, "-:4 | -:2 C5:2 | -:4 | -:2 G5:1 D#5:1 | -:4 | -:4 | -:4 | -:2 D5:1 B4:1", 12, level=0.8)
+    # B: it lifts into the major, everyone climbs.
+    song.melody("fiddle", ins.bowed, rise, 20, length=0.95)
+    song.melody("flute", ins.flute, rise, 20, level=0.6)
+    song.melody("horns", ins.horn, "D#4:2 G4:2 | D#4:4 | D4:2 F4:2 | D#4:4 | G4:2 A#4:2 | G#4:4 | G4:4 | D4:2 G4:2", 20, level=0.9)
+    song.melody("chip", ins.chip, rise, 20, level=0.5, length=0.5)
+    # The thin part: drum, drone and throat; the bell remembers the song.
+    song.melody("bell", ins.bell, "G4:2 D#4:2 | -:4 | G#4:2 G4:2 | D4:4", 28, level=0.85, length=2.0)
+    song.melody("flute", ins.flute, "-:4 | -:2 C5:1.5 D5:.5 | D#5:4 | D5:2 B4:2", 28, level=0.6)
+    # A'': the song once more, with all.
+    song.melody("fiddle", ins.bowed, dead, 32, length=0.97, level=1.05)
+    song.melody("horns", ins.horn, dead, 32, octave=-1, level=0.75)
+    song.melody("bell", ins.bell, dead, 32, level=0.45, length=1.4)
+    song.melody("chip", ins.chip, dead, 32, level=0.6, octave=1, length=0.5)
+    return song
+
+
+SONGS = {f.__name__: f for f in (title, trollwood, barrows, fell, boss, helheim)}

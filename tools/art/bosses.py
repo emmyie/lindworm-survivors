@@ -6,7 +6,9 @@ bright one for hits.
 
 import math
 
-from .kit import Canvas, ramp, save
+import numpy as np
+
+from .kit import Canvas, grow, ramp, save
 
 BONE = ramp(0xCFC6AE)
 GOLD = ramp(0xD9A441, 6)
@@ -156,6 +158,193 @@ def barrow_king(step):
     return c
 
 
+# Hel is drawn twice, once as if all of her lived and once as if all of her were dead.
+# Then her dead side, the right one, is cut from the second picture.
+
+ALIVE = dict(skin=ramp(0xE8B9A0, 6), hair=ramp(0xD8C47A, 6), gown=ramp(0x6C3E8C, 7), under=ramp(0x9C78B8, 6),
+             cape=ramp(0x3C2A62, 7), trim=GOLD)
+DEAD = dict(skin=ramp(0x4A6490, 6), hair=ramp(0x2E2C50, 6), gown=ramp(0x343864, 7), under=ramp(0x46548A, 6),
+            cape=ramp(0x2C2854, 7), trim=ramp(0x8AB8A8, 6))
+SOUL = ramp(0x58E098, 6)
+MIDDLE = 40
+
+
+def soul_flame(c, x, y, size, step):
+    lean = [0, 1, 0, -1][step % 4]
+    c.poly([(x - size, y), (x - size * 0.6, y - size), (x - size * 0.7 + lean, y - size * 2.1),
+            (x, y - size * 1.2), (x + lean, y - size * 2.6), (x + size * 0.7, y - size * 1.1),
+            (x + size, y)], SOUL, 0.1, slope=(0, 0.6))
+    c.blob(x, y, size, size, SOUL, light=0.14)
+    c.blob(x, y + size * 0.15, size * 0.5, size * 0.55, ramp(0xD8FFE4), light=0.25)
+
+
+def hel_hands(step):
+    """Where her hands are: far up while she calls the dead."""
+    if step == 4:
+        return (10, 22), (70, 22)
+    s = [0, 1, 0, -1][step] * 2
+    return (13 + s, 50), (67 + s, 49)
+
+
+def hel_figure(step, part):
+    c = Canvas(80, 96)
+    aims = step == 4
+    s = 0 if aims else [0, 1, 0, -1][step] * 2
+    b = 0 if aims else [0, -1, -2, -1][step]
+    skin, hair, gown, under = part["skin"], part["hair"], part["gown"], part["under"]
+    cape, trim = part["cape"], part["trim"]
+    # A torn cape and a high collar behind her
+    c.poly([(30, 30 + b), (50, 30 + b), (59, 52 + b), (66 - s, 86), (58, 78), (54 + s, 90), (46, 82),
+            (34, 82), (26 - s, 90), (22, 78), (14 + s, 86), (21, 52 + b)], cape, -0.06, slope=(-0.3, -0.8))
+    for side in (-1, 1):
+        c.poly([(40 + side * 4, 32 + b), (40 + side * 18, 14 + b), (40 + side * 15, 24 + b), (40 + side * 19, 31 + b)], cape, 0.2)
+        c.path([(40 + side * 5, 30 + b), (40 + side * 17, 15 + b)], trim[2])
+    # Long hair
+    c.poly([(31, 16 + b), (49, 16 + b), (53, 34 + b), (51 + s, 52 + b), (47, 44 + b), (33, 44 + b),
+            (29 - s, 52 + b), (27, 34 + b)], hair, 0.02, slope=(-0.2, -0.8))
+    for x in (30, 33, 47, 50):
+        c.path([(x + (40 - x) * 0.25, 18 + b), (x, 32 + b), (x + (x - 40) * 0.1, 45 + b)], hair[1])
+    # The gown: narrow at the waist, wide and torn at the hem
+    c.poly([(33, 31 + b), (47, 31 + b), (45, 46 + b), (50, 58 + b), (60 + s, 88), (53, 85), (49 - s, 93),
+            (44, 87), (40, 92), (35, 87), (31 + s, 93), (27, 85), (20 + s, 89), (30, 58 + b), (35, 46 + b)],
+           gown, 0.0, slope=(-0.55, -0.6))
+    # Its folds, and a lighter cloth down the middle
+    c.poly([(38, 49 + b), (42, 49 + b), (47 + s, 85), (43, 81), (40, 87), (36, 81), (33 + s, 85)], under, -0.05)
+    for top, foot in [(35, 26), (37, 32), (43, 48), (45, 55)]:
+        c.line(top, 50 + b, foot + s, 84, gown[1])
+        c.line(top + 1, 50 + b, foot + 1 + s, 82, gown[4])
+    # A hem with a pattern
+    hem = [(22 + s, 82), (29, 80), (35, 83), (40, 81), (45, 83), (51, 80), (58 + s, 82)]
+    c.path(hem, trim[2])
+    c.path([(x, y - 3) for x, y in hem], gown[4])
+    for x, y in hem[1:-1]:
+        c.dots([(x, y - 2), (x, y - 1)], trim[4])
+    # Chest and neck
+    c.poly([(34, 30 + b), (46, 30 + b), (44, 45 + b), (36, 45 + b)], gown, 0.14)
+    c.poly([(37, 27 + b), (43, 27 + b), (46, 31 + b), (40, 38 + b), (34, 31 + b)], skin, 0.02)
+    c.path([(33, 31 + b), (40, 40 + b), (47, 31 + b)], trim[3])
+    c.blob(40, 40 + b, 2.2, 2.6, SOUL, light=0.15)
+    # A belt that hangs low
+    c.path([(35, 46 + b), (40, 49 + b), (45, 46 + b)], trim[4])
+    c.path([(35, 47 + b), (40, 50 + b), (45, 47 + b)], trim[2])
+    c.path([(40, 50 + b), (40 + s * 0.5, 62 + b)], trim[3])
+    c.blob(40 + s * 0.5, 63 + b, 1.8, 2.2, trim, light=0.05)
+    # Head
+    c.blob(40, 19 + b, 8.6, 9.4, skin, light=0.07)
+    c.poly([(31, 19 + b), (31.4, 12 + b), (36, 9 + b), (44, 9 + b), (48.6, 12 + b), (49, 19 + b),
+            (45, 13.6 + b), (40, 12.4 + b), (35, 13.6 + b)], hair, 0.1)
+    # Arms in wide sleeves
+    for hand, side in zip(hel_hands(step), (-1, 1)):
+        shoulder = (40 + side * 8, 33 + b)
+        hx, hy = hand[0], hand[1] + b
+        elbow = (40 + side * (19 if aims else 17), (34 if aims else 45) + b)
+        c.limb(*shoulder, *elbow, 3.6, 3.2, gown, 0.1)
+        sleeve = [(elbow[0], elbow[1] - 3), (hx - side * 1.5, hy + (3 if aims else -2)),
+                  (elbow[0] + side * 2, elbow[1] + 16), (elbow[0] - side * 4, elbow[1] + 3)]
+        c.poly(sleeve, gown, 0.04)
+        c.path([sleeve[1], sleeve[2]], trim[3])
+        c.limb(*elbow, hx, hy, 2.6, 1.7, skin, 0.02)
+        c.blob(hx, hy, 2.6, 2.4, skin, light=0.06)
+        for finger in (-1, 0, 1):
+            c.line(hx + side, hy + finger, hx + side * 4, hy + finger * 2.4 - (2 if aims else 0), skin[4])
+    # Shoulders
+    for side in (-1, 1):
+        c.blob(40 + side * 9, 32 + b, 4.6, 3.6, cape, light=0.2)
+        c.path([(40 + side * 5, 30 + b), (40 + side * 9, 28.6 + b), (40 + side * 13, 31 + b)], trim[3])
+        c.poly([(40 + side * 9, 29 + b), (40 + side * 17, 24 + b), (40 + side * 13, 32 + b)], cape, 0.25)
+    return c
+
+
+def hel_queen(step):
+    c = hel_figure(step, ALIVE)
+    dead = hel_figure(step, DEAD)
+    c.pixels[:, MIDDLE:] = dead.pixels[:, MIDDLE:]
+    aims = step == 4
+    b = 0 if aims else [0, -1, -2, -1][step]
+    bone = ramp(0xC4D6C4, 6)
+    # The living side of her face
+    c.line(34, 16 + b, 38, 16.6 + b, (130, 86, 60))
+    c.dots([(35, 18 + b), (36, 18 + b), (37, 18 + b)], (250, 248, 240))
+    c.dots([(36, 18 + b), (36, 19 + b)], (60, 120, 190))
+    c.dot(35, 22 + b, (232, 140, 140))
+    c.dots([(38, 24 + b), (39, 24 + b)], (180, 60, 80))
+    c.dot(39, 21 + b, ALIVE["skin"][1])
+    # The dead side: bone about a deep eye, bare teeth, ribs
+    c.poly([(42, 16 + b), (47, 15 + b), (47.6, 20 + b), (45, 22 + b), (42, 21 + b)], bone, -0.04)
+    c.blob(44.4, 18.4 + b, 2.2, 2, [(10, 8, 22)] * 2)
+    c.dots([(44, 18 + b), (45, 18 + b)], (190, 255, 200))
+    c.dot(44, 19 + b, (80, 230, 140))
+    c.dot(41, 21 + b, (16, 14, 34))
+    for x in (40, 41, 42, 43, 44):
+        c.dot(x, 24 + b, bone[5] if x % 2 == 0 else (16, 14, 34))
+    c.line(40, 23 + b, 44, 23 + b, (16, 14, 34))
+    c.path([(46, 13 + b), (45, 15 + b), (47, 17 + b)], (16, 14, 34))
+    for y, wide in [(33, 5), (36, 4), (39, 3)]:
+        c.line(41, y + 1 + b, 41 + wide, y - 0.4 + b, bone[4])
+        c.line(41, y + 2 + b, 41 + wide, y + 0.6 + b, bone[1])
+    # The bare hand
+    hx, hy = hel_hands(step)[1]
+    elbow = (59 if aims else 57, (34 if aims else 45) + b)
+    c.limb(*elbow, hx, hy + b, 1.4, 1.2, bone, 0.02)
+    c.blob(hx, hy + b, 2.2, 2, bone)
+    for finger in (-1, 0, 1):
+        c.line(hx + 1, hy + b + finger, hx + 4, hy + b + finger * 2.4 - (2 if aims else 0), bone[5])
+    # The crown: a band with thorns and two antlers
+    for side in (-1, 1):
+        wood = ramp(0x8A7AB0, 6) if side < 0 else ramp(0x6A8A90, 6)
+        root = (40 + side * 6, 11 + b)
+        bend = (40 + side * 14, 7 + b)
+        tip = (40 + side * 17, 1 + b + 1)
+        c.limb(*root, *bend, 1.7, 1.3, wood, 0.05)
+        c.limb(*bend, *tip, 1.3, 0.6, wood, 0.05)
+        c.limb(40 + side * 11, 8.6 + b, 40 + side * 10, 2 + b, 1.0, 0.55, wood, 0.05)
+        c.limb(*bend, 40 + side * 22, 6 + b, 1.0, 0.55, wood)
+    c.poly([(32, 12.6 + b), (33, 7 + b), (36, 10 + b), (38, 4 + b), (40, 9 + b), (42, 3 + b), (44, 10 + b),
+            (47, 7 + b), (48, 12.6 + b), (40, 11 + b)], ramp(0x5A4A80, 6), 0.1)
+    c.blob(40, 10.6 + b, 1.8, 1.8, SOUL, light=0.2)
+    # The dead reach up about the hem of her gown
+    for number, (x, y) in enumerate([(19, 88), (31, 91), (52, 91), (62, 87)]):
+        rise = (number + step) % 4
+        c.blob(x, y - rise, 2.2, 2.0, SOUL, light=-0.12)
+        c.path([(x, y - rise + 2), (x - 1, y - rise + 4), (x, y - rise + 5)], SOUL[1])
+        c.dots([(x - 1, y - rise), (x + 1, y - rise)], (14, 40, 40))
+    # Green light in both hands
+    size = 5 if aims else 3.4
+    for number, (x, y) in enumerate(hel_hands(step)):
+        side = -1 if number == 0 else 1
+        soul_flame(c, x + side * 1, y + b - (5 if aims else 5.6), size, step + number * 2)
+    return c
+
+
+def keep_hel(frames):
+    """As `keep`, with a cold light on her edges, because her ground is dark."""
+    for canvas in frames:
+        edge(canvas)
+        canvas.outline()
+    white = frames[0].white()
+    there = white.solid()
+    white.fill(there & ~grow(~there), (255, 244, 232))
+    frames.append(white)
+    for canvas in frames:
+        canvas.glow((90, 220, 160), 2, 80)
+        canvas.shadow(40, 92, 23, 3.4)
+    save("hel_queen", frames, walk=dict(frames=[0, 3], speed=5), aim=dict(frames=[4, 4], speed=1),
+         hit=dict(frames=[5, 5], speed=1))
+
+
+def edge(c):
+    there = c.solid()
+    left = there.copy()
+    left[:, 1:] &= there[:, :-1]
+    right = there.copy()
+    right[:, :-1] &= there[:, 1:]
+    above = there.copy()
+    above[1:] &= there[:-1]
+    for mask, color in [(there & ~left, (168, 130, 220)), (there & ~right, (100, 190, 170)), (there & ~above, (150, 160, 220))]:
+        mix = (c.pixels[..., :3][mask].astype(int) + np.array(color)) // 2
+        c.pixels[..., :3][mask] = mix
+
+
 # The lindworm looks to the right, and is turned by the game. So it is lit from above only
 # a little, and mostly from its middle.
 
@@ -262,6 +451,7 @@ def head(opens, bright=False):
 def draw():
     keep("troll_king", [troll_king(step) for step in range(5)], (51, 97, 36, 6))
     keep("barrow_king", [barrow_king(step) for step in range(5)], (38, 92, 22, 3.4))
+    keep_hel([hel_queen(step) for step in range(5)])
     closed, opened = head(False), head(True)
     save("worm_head", [closed, opened, closed.white()], walk=dict(frames=[0, 0], speed=1),
          aim=dict(frames=[1, 1], speed=1), hit=dict(frames=[2, 2], speed=1))

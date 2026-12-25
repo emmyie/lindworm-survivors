@@ -48,6 +48,16 @@ pub fn wins(stage: i32) -> String {
     format!("wins {}", stage + 1)
 }
 
+/// How often a hero won. Heroes count from 0.
+pub fn hero_wins(hero: i32) -> String {
+    format!("hero wins {hero}")
+}
+
+/// How many tiers of a level are open.
+pub fn tiers(stage: i32) -> String {
+    format!("tiers {}", stage + 1)
+}
+
 /// The longest time in a level, in seconds.
 pub fn best(stage: i32) -> String {
     format!("best {}", stage + 1)

@@ -1,0 +1,10 @@
+lindworm-scene 1
+
+object f53d71de Broken gate
+  place
+  sprite
+    picture broken_gate.png
+    size 3.5 4.5
+  solid
+    at 0 -1.63
+    radius 1.15

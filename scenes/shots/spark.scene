@@ -1,0 +1,9 @@
+lindworm-scene 1
+
+object ff915335 Spark of Loki
+  place
+  sprite
+    color ffb060
+    order 600
+    picture wave.png
+    size 1.0 1.0

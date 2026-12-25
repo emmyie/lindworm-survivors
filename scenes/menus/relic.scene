@@ -1,0 +1,45 @@
+lindworm-scene 1
+
+object e81bb59e Relic
+  place
+  menu
+    wakes 0.35
+
+object a2e2b4f3 Dark
+  in e81bb59e
+  place
+  shape
+    border_color 3e3b52
+    color 06060eb0
+    size 80 40
+
+object f2511a93 Frame
+  in e81bb59e
+  place
+  shape
+    border 0.125
+    border_color 5a5070
+    color 12111cf4
+    order 1
+    size 27.5 20.4
+
+object 4a8efc2f Heading
+  in e81bb59e
+  place
+    position 0 8.7
+  text
+    color f2c860
+    order 6
+    size 1.25
+    text A relic, and its price
+
+object e21b6016 Skip
+  from parts/button
+  in e81bb59e
+  place
+    position 0 -8.6
+  shape
+    size 10 1.5
+  row
+    does Skip
+    label Leave them

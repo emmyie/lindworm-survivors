@@ -196,6 +196,43 @@ def clover(c):
         c.dot(10 + dx * 0.8, 8.6 + dy * 0.8, (170, 220, 130))
 
 
+def wolf_tooth(c):
+    c.path([(2.6, 2), (6, 6), (9.6, 7)], LEATHER[3])
+    c.path([(17.4, 2), (14, 6), (10.4, 7)], LEATHER[3])
+    c.poly([(6.6, 8), (13.6, 8), (13.4, 12), (11.4, 16), (7.4, 18.6), (9, 14.6), (7.4, 11)], BONE, 0.12)
+    c.limb(7.4, 8, 12.8, 8, 1.6, 1.6, GOLD)
+
+
+def spark(c):
+    green, orange = ramp(0x6CC83C), ramp(0xF08028)
+    c.poly([(10, 18.6), (3.6, 15), (2, 9), (5.4, 11), (4.6, 3.6), (8.6, 8), (10.6, 0.8), (12.8, 7.4), (16.6, 3.4),
+            (15.4, 10.4), (18.4, 8.4), (16.8, 15)], green, 0.1)
+    c.poly([(10, 18), (5.6, 14.4), (5.8, 10.4), (8, 12), (9.8, 5.4), (12, 11), (14.4, 8.6), (14.6, 14.4)], orange, 0.1)
+    c.blob(10, 14.4, 2.6, 2.8, ramp(0xFFE070), light=0.25)
+    c.dots([(2, 4), (17, 1), (18, 17)], (255, 190, 80))
+
+
+def apple(c):
+    gold = ramp(0xF2C038, 6)
+    c.blob(7.6, 11.6, 5.2, 6, gold, light=0.02)
+    c.blob(12.4, 11.6, 5.2, 6, gold, light=0.02)
+    c.limb(10, 6.6, 11, 2.6, 0.9, 0.8, WOOD)
+    c.blob(14.2, 3.8, 3.4, 1.8, LEAF, tilt=-0.35, light=0.08)
+    c.dots([(5, 9), (5, 10), (6, 8)], (255, 248, 200))
+
+
+def drum(c):
+    c.blob(9, 11.6, 7.6, 7.2, ramp(0x8A4A34))
+    c.blob(9, 11, 5.8, 5.4, ramp(0xDDC79C), light=0.1)
+    red = (150, 44, 40)
+    c.line(9, 7.4, 9, 14.6, red)
+    c.path([(6.4, 9), (9, 11.4), (11.6, 9)], red)
+    for x, y in [(3, 8), (3, 15), (9, 18), (15, 15), (9, 4.6)]:
+        c.dot(x, y, GOLD[3])
+    c.limb(12, 9, 17.4, 3.4, 0.9, 0.9, WOOD, 0.1)
+    c.blob(17.2, 3.4, 2, 2, BONE, light=0.05)
+
+
 def evolved(picture, color, *args):
     def paint(c):
         picture(c, *args)
@@ -243,6 +280,7 @@ ITEMS = [
     evolved(two_ravens, (150, 170, 255)),
     evolved(wreath, (150, 255, 190), ramp(0x5E7E8E), (150, 255, 200)),
     whetstone, feather, moon_dial, amber, mead, herbs, mail, boots, eye, knot, tale, clover,
+    wolf_tooth, spark, apple, drum,
 ]
 
 
@@ -332,6 +370,164 @@ def twins(c):
 GIFTS = [fist, heart, shield, drop, glass, rings, lambda c: boots(c), hand, book, coins, clover, dice, phoenix, twins]
 
 
+# Relics are rarer than charms: each has gold on it or light around it.
+
+def around(angle):
+    return math.cos(math.radians(angle)), math.sin(math.radians(angle))
+
+
+def glass_eye(c):
+    c.poly([(4, 13), (16, 13), (13, 16), (13.6, 18.4), (6.4, 18.4), (7, 16)], GOLD, 0.05)
+    c.blob(10, 8.8, 6.8, 6.8, ramp(0xC4E4EE, 6), light=0.04)
+    c.blob(11, 9.4, 3.4, 3.4, ramp(0x2E9C90))
+    c.blob(11.4, 9.6, 1.6, 1.6, [(14, 16, 30)] * 2)
+    c.dots([(6, 5), (7, 5), (6, 6), (7, 4)], (255, 255, 255))
+
+
+def giant_belt(c):
+    hide = ramp(0x8A4A2A)
+    # A broad strap that bends around
+    c.poly([(0.6, 4.6), (4, 7), (10, 8), (16, 7), (19.4, 4.6), (19.4, 10.6), (16, 13.4), (10, 14.4), (4, 13.4), (0.6, 10.6)], hide, 0.02)
+    c.path([(1, 6.4), (4, 8.6), (10, 9.6), (16, 8.6), (19, 6.4)], hide[4])
+    c.dots([(2, 9), (4, 11), (16, 11), (18, 9)], (40, 20, 22))
+    # The buckle: a gold frame with a pin
+    gold = ramp(0xF0B838, 6)
+    c.poly([(5.6, 5), (14.4, 5), (14.4, 17), (5.6, 17)], gold, 0.08)
+    c.poly([(8, 7.6), (12, 7.6), (12, 14.4), (8, 14.4)], [(60, 30, 26)] * 2)
+    c.limb(8, 11, 13.4, 11, 0.8, 0.8, STEEL, 0.2)
+
+
+def horseshoe(c):
+    iron = ramp(0x9AA6C4, 6)
+    for angle in range(120, 421, 8):
+        x, y = around(angle)
+        c.blob(10 + x * 6.4, 10 + y * 7, 1.9, 1.9, iron, light=0.05 - 0.05 * y)
+    for x in (6.6, 13.4):
+        c.limb(x - 1.4, 16.4, x + 1.4, 16.4, 1.5, 1.5, iron, 0.15)
+    for angle in (160, 200, 245, 295, 340, 380):
+        x, y = around(angle)
+        c.dot(10 + x * 6.4, 10 + y * 7, GOLD[4])
+
+
+def odin_eye(c):
+    c.poly([(10, 1), (19.2, 17.6), (0.8, 17.6)], GOLD, 0.05)
+    c.poly([(10, 4.6), (16.2, 15.8), (3.8, 15.8)], ramp(0x2C3060), 0)
+    c.poly([(4.8, 12.4), (8, 10), (12, 10), (15.2, 12.4), (12, 14.8), (8, 14.8)], ramp(0xF0ECE0), 0.15)
+    c.blob(10, 12.4, 2.2, 2.2, ramp(0x40B0E0), light=0.1)
+    c.dot(10, 12, (14, 16, 30))
+    c.line(10, 6.4, 10, 8, (255, 232, 150))
+
+
+def fafnir(c):
+    gold = ramp(0xD8A030, 6)
+    for x, y in [(4.4, 16), (10, 16.8), (15.6, 16), (7.2, 13.6), (13, 13.6)]:
+        c.blob(x, y, 3.6, 2, gold, light=0.05)
+        c.line(x - 1.4, y, x + 1.4, y, gold[1])
+    for angle in range(0, 360, 12):
+        x, y = around(angle)
+        c.blob(10 + x * 5, 7.4 + y * 5, 1.5, 1.5, gold, light=0.08 - y * 0.08)
+    c.poly([(10, 0.6), (12.6, 3), (10, 5.4), (7.4, 3)], ramp(0x50D860), 0.15)
+
+
+def die(c, x, y, color):
+    side = ramp(color)
+    c.poly([(x - 5, y - 2.6), (x, y - 5.4), (x + 5, y - 2.6), (x, y + 0.4)], side, 0.3)
+    c.poly([(x - 5, y - 2.6), (x, y + 0.4), (x, y + 6.4), (x - 5, y + 3.4)], side, 0)
+    c.poly([(x + 5, y - 2.6), (x, y + 0.4), (x, y + 6.4), (x + 5, y + 3.4)], side, -0.3)
+    c.path([(x - 4, y - 2), (x, y + 0.4), (x + 4, y - 2)], side[4])
+    c.line(x, y + 1, x, y + 5, side[3])
+    for px, py in [(x - 0.5, y - 3), (x - 3, y + 0.6), (x - 2, y + 3), (x + 2.6, y + 2)]:
+        c.dots([(px, py)], (255, 244, 190))
+
+
+def loki_dice(c):
+    die(c, 13.6, 6, 0x34945A)
+    c.outline()
+    die(c, 7, 12.4, 0xA83044)
+
+
+def frost_heart(c):
+    ice = ramp(0x74B8F0, 6)
+    c.poly([(10, 18.4), (2, 9.6), (2, 5), (5.6, 2.6), (10, 6), (14.4, 2.6), (18, 5), (18, 9.6)], ice, 0.02)
+    c.poly([(10, 6), (14, 9.6), (10, 16), (6, 9.6)], ice, 0.22)
+    c.path([(10, 6), (8.6, 10), (11, 12), (10, 18)], (232, 248, 255))
+    c.path([(3, 8), (8.6, 10)], ice[4])
+    c.path([(11, 12), (16, 8)], ice[1])
+    c.dots([(5, 5), (6, 4), (4, 6)], (255, 255, 255))
+
+
+def chain(c):
+    iron = ramp(0x8C90B4, 6)
+    for number, (x, y) in enumerate([(4.4, 15.6), (8.4, 11.6), (12.4, 7.6), (16, 4)]):
+        wide, high = (3.4, 2.2) if number % 2 else (2.4, 3.4)
+        for angle in range(0, 360, 15):
+            a, b = around(angle)
+            turn = 0.7071
+            u, v = a * (wide + 0.4), b * (high - 0.6)
+            c.blob(x + (u + v) * turn, y + (v - u) * turn, 1.05, 1.05, GOLD if number == 3 else iron, light=0.05)
+
+
+def gungnir(c):
+    c.limb(1.6, 18.6, 7, 13, 1.1, 1.1, WOOD)
+    blade = ramp(0xC4D4EC, 6)
+    c.poly([(18.8, 1), (16.4, 9.6), (9.4, 13.4), (8, 12), (6.6, 10.6), (10.4, 3.6)], blade, 0.05)
+    c.poly([(18.8, 1), (16.4, 9.6), (9.4, 13.4), (8, 12)], blade, -0.2)
+    c.line(8.6, 11.4, 17.6, 2.2, (250, 252, 255))
+    c.dots([(11, 7), (10, 8), (13, 10), (12, 11)], (232, 170, 60))
+    c.limb(5.4, 11.4, 8.6, 14.6, 1.4, 1.4, GOLD, 0.1)
+    c.dots([(3, 12), (4, 12), (8, 17), (8, 16)], (200, 60, 60))
+
+
+def banner(c):
+    c.limb(3.4, 18.6, 3.4, 2, 0.9, 0.9, WOOD)
+    c.poly([(4, 3), (18.6, 4.4), (15.6, 8), (18.4, 12), (13, 11.4), (11, 15.6), (8.4, 12), (4, 13.4)], ramp(0xC03A34), 0.04)
+    dark = [(24, 18, 32)] * 2
+    c.blob(9.4, 8.6, 3, 2, dark, tilt=-0.3)
+    c.poly([(8, 8), (6, 4.4), (10.4, 7)], dark)
+    c.blob(12.4, 7, 1.7, 1.6, dark)
+    c.poly([(13.4, 6), (15.8, 7.6), (13.4, 8)], dark)
+    c.poly([(8, 9), (5, 12), (9, 10.6)], dark)
+    c.limb(4, 3, 17, 4.2, 0.7, 0.7, GOLD, 0.15)
+    c.blob(3.4, 1.8, 1.6, 1.6, GOLD, light=0.15)
+
+
+def kiss(c):
+    lip = ramp(0x8CE0B0, 6)
+    c.poly([(1.4, 10), (5, 5.6), (8, 5), (10, 7), (12, 5), (15, 5.6), (18.6, 10), (10, 10.6)], lip, -0.02)
+    c.poly([(1.4, 10.6), (10, 11.2), (18.6, 10.6), (15, 15), (10, 16.6), (5, 15)], lip, 0.1)
+    c.path([(2, 10), (6, 10.4), (10, 11), (14, 10.4), (18, 10)], (30, 56, 60))
+    c.dots([(6, 7), (7, 7), (7, 13), (8, 13), (9, 13)], (232, 255, 240))
+    c.dots([(10, 1), (9, 2), (10, 2), (11, 2), (10, 3)], GOLD[4])
+
+
+def bear_skin(c):
+    fur = ramp(0x8A5A38, 6)
+    for side in (-1, 1):
+        c.blob(10 + side * 6, 4.4, 2.8, 2.8, fur)
+        c.blob(10 + side * 6, 4.6, 1.2, 1.2, ramp(0x5A3A30))
+        c.limb(10 + side * 5, 11, 10 + side * 7.4, 16.6, 2.4, 1.6, fur, -0.1)
+        c.dots([(10 + side * 7.4 - 1, 18.4), (10 + side * 7.4 + 1, 18.4)], BONE[4])
+    c.blob(10, 9, 6.8, 6, fur, light=0.04)
+    c.blob(10, 12, 3.4, 3, ramp(0xC8A074))
+    c.blob(10, 10.6, 1.6, 1.1, [(30, 20, 28)] * 2)
+    c.dots([(6.6, 7.6), (13.4, 7.6)], (255, 210, 90))
+    c.dots([(8, 14.6), (11.6, 14.6)], BONE[4])
+    c.limb(7, 17, 13, 17, 1.1, 1.1, GOLD, 0.1)
+
+
+RELICS = [
+    (glass_eye, (130, 220, 255)), (giant_belt, (255, 200, 90)), (horseshoe, (150, 210, 255)),
+    (odin_eye, (255, 214, 110)), (fafnir, (130, 230, 90)), (loki_dice, (255, 190, 80)),
+    (frost_heart, (120, 200, 255)), (chain, (180, 130, 255)), (gungnir, (255, 220, 130)),
+    (banner, (255, 150, 90)), (kiss, (110, 240, 180)), (bear_skin, (255, 180, 100)),
+]
+
+
+def relic(paint, light):
+    c = finished(paint)
+    return c.glow(light, 2, 150)
+
+
 def finished(paint):
     c = Canvas(20, 20)
     paint(c)
@@ -343,4 +539,5 @@ def finished(paint):
 
 def draw():
     save("items", [finished(paint) for paint in ITEMS], 8)
+    save("relics", [relic(*it) for it in RELICS], 6)
     save("gifts", [finished(paint) for paint in GIFTS], 7)

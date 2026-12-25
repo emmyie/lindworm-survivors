@@ -4,7 +4,8 @@ object bef7b684 The Barrows
   stage
     boss bosses/barrow_king
     damage 1.0
-    health 1.0
+    growth 0.22
+    health 0.8
     music barrows.ogg
     room 0 24
     wage 15
@@ -87,7 +88,7 @@ object 2324b924 0:00 draugr
 object 6b6dd733 0:55 draugr
   in b0d3ed12
   wave
-    count 28
+    count 24
     every 0.6
     from 55
     mob mobs/draugr
@@ -119,20 +120,20 @@ object cf80a1ff 2:05 draugr elite
     mob mobs/draugr
     shape Elite
 
-object 167f821a 2:20 bone archer
+object 167f821a 2:30 bone archer
   in b0d3ed12
   wave
-    count 5
-    every 2.8
-    from 140
+    count 4
+    every 3.2
+    from 150
     mob mobs/bone_archer
     to 260
 
 object e5ac55e3 3:00 draugr
   in b0d3ed12
   wave
-    count 34
-    every 0.5
+    count 28
+    every 0.6
     from 180
     mob mobs/draugr
     to 310
@@ -140,7 +141,7 @@ object e5ac55e3 3:00 draugr
 object f2cf961c 2:50 myling flock
   in b0d3ed12
   wave
-    count 18
+    count 13
     from 170
     mob mobs/myling
     shape Flock
@@ -150,15 +151,15 @@ object e8dc7c36 3:25 bone archer elite
   wave
     count 1
     from 205
-    health 14
+    health 11
     mob mobs/bone_archer
     shape Elite
 
 object 3f31405e 3:35 gast
   in b0d3ed12
   wave
-    count 6
-    every 2.4
+    count 4
+    every 3
     from 215
     mob mobs/gast
     to 340
@@ -166,7 +167,7 @@ object 3f31405e 3:35 gast
 object 81e79a21 3:55 draugr circle
   in b0d3ed12
   wave
-    count 24
+    count 14
     from 235
     mob mobs/draugr
     shape Circle
@@ -174,7 +175,7 @@ object 81e79a21 3:55 draugr circle
 object 1ee68903 4:10 myling
   in b0d3ed12
   wave
-    count 18
+    count 14
     every 0.7
     from 250
     mob mobs/myling
@@ -203,6 +204,7 @@ object 86dc5f5c 5:10 draugr
     count 60
     every 0.3
     from 310
+    health 1.55
     mob mobs/draugr
     to 440
 
@@ -212,6 +214,7 @@ object 9bf824ba 5:10 barrow wight
     count 4
     every 4
     from 310
+    health 1.55
     mob mobs/barrow_wight
     to 460
 
@@ -221,6 +224,7 @@ object 3c86ef9b 5:30 bone archer
     count 10
     every 2
     from 330
+    health 1.55
     mob mobs/bone_archer
     to 480
 
@@ -229,6 +233,7 @@ object c8021200 5:50 myling circle
   wave
     count 34
     from 350
+    health 1.55
     mob mobs/myling
     shape Circle
 
@@ -237,7 +242,7 @@ object 5e1e2fb9 6:10 barrow wight elite
   wave
     count 1
     from 370
-    health 6
+    health 9.3
     mob mobs/barrow_wight
     shape Elite
 
@@ -246,6 +251,7 @@ object 023ceb13 6:20 gast
   wave
     count 18
     from 380
+    health 1.55
     mob mobs/gast
     to 540
 
@@ -254,6 +260,7 @@ object 6deaf257 6:55 gast flock
   wave
     count 16
     from 415
+    health 1.55
     mob mobs/gast
     shape Flock
 
@@ -263,6 +270,7 @@ object 6fe10c30 7:10 myling
     count 40
     every 0.35
     from 430
+    health 1.55
     mob mobs/myling
     to 560
 
@@ -271,7 +279,7 @@ object c38f8bfa 7:25 draugr elite
   wave
     count 1
     from 445
-    health 55
+    health 85.25
     mob mobs/draugr
     shape Elite
 
@@ -281,6 +289,7 @@ object 29a0eb6f 7:40 barrow wight
     count 9
     every 2.5
     from 460
+    health 1.55
     mob mobs/barrow_wight
     to 600
 
@@ -289,6 +298,7 @@ object d8c6bad2 7:55 draugr circle
   wave
     count 46
     from 475
+    health 1.55
     mob mobs/draugr
     shape Circle
 
@@ -298,6 +308,7 @@ object a564734e 8:10 draugr
     count 80
     every 0.18
     from 490
+    health 1.55
     mob mobs/draugr
     to 600
 
@@ -306,7 +317,7 @@ object ad06ece5 8:35 barrow wight elite
   wave
     count 1
     from 515
-    health 8
+    health 12.4
     mob mobs/barrow_wight
     shape Elite
 
@@ -315,6 +326,7 @@ object e66b9823 8:50 myling flock
   wave
     count 40
     from 530
+    health 1.55
     mob mobs/myling
     shape Flock
 
@@ -323,7 +335,7 @@ object 95fe4e87 9:25 gast elite
   wave
     count 1
     from 565
-    health 30
+    health 46.5
     mob mobs/gast
     shape Elite
 
@@ -332,6 +344,7 @@ object 716d3f2f 9:35 barrow wight circle
   wave
     count 8
     from 575
+    health 1.55
     mob mobs/barrow_wight
     shape Circle
 
@@ -341,6 +354,7 @@ object 8dea7db6 8:40 bone archer
     count 14
     every 1.2
     from 520
+    health 1.55
     mob mobs/bone_archer
     to 600
 

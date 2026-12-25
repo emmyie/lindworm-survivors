@@ -222,6 +222,104 @@ def flying():
     save("ice_star", c.outline((40, 30, 90)).glow((255, 100, 150), 2, 120))
 
 
+def dead_realm():
+    """What flies and burns in Helheim, and what Hel throws."""
+    c = Canvas(20, 20)
+    bone = ramp(0x98E8BC, 6)
+    c.poly([(9, 5), (0.6, 8), (5, 10), (1, 14), (10, 15)], ramp(0x3CA878), 0.05)
+    c.blob(11.4, 9, 5.6, 5.2, bone, light=0.05)
+    c.poly([(9, 12), (15.6, 12), (14, 16), (10.4, 16)], bone, -0.02)
+    dark = (16, 40, 44)
+    c.dots([(10, 9), (11, 9), (10, 10), (11, 10), (14, 9), (15, 9), (14, 10), (15, 10), (13, 12)], dark)
+    c.dots([(11, 14), (13, 14)], dark)
+    save("soul_bolt", c.outline((20, 60, 56)).glow((100, 255, 160), 3, 130))
+
+    c = Canvas(34, 14)
+    c.poly([(2, 7), (9, 3.4), (22, 2.6), (32.4, 7), (22, 11.4), (9, 10.6)], ramp(0x8A58D8, 6), 0.05)
+    c.poly([(8, 7), (16, 4.6), (30, 7), (16, 9.4)], ramp(0x80E8B0), 0.15)
+    c.line(9, 7, 27, 7, (236, 255, 244))
+    save("hel_shard", c.outline((30, 16, 60)).glow((110, 240, 170), 2, 140))
+
+    ghost_fire()
+    rage()
+    soul_lantern()
+
+
+def ghost_fire():
+    frames = []
+    for step in range(4):
+        c = Canvas(32, 32)
+        far = np.hypot(c.x - 16, (c.y - 16))
+        c.fill(far < 15.4, (18, 58, 52), 120)
+        c.fill(far < 12.4, (30, 104, 82), 150)
+        for number in range(9):
+            x, y = around(number * 137)
+            reach = 3 + (number * 5 % 9)
+            px, py = 16 + x * reach, 18 + y * reach * 0.86
+            tall = 4 + (number + step) % 4 * 1.6
+            for size, color in [(2.7, (56, 176, 128)), (1.7, (124, 232, 172)), (0.8, (224, 255, 236))]:
+                c.poly([(px - size, py), (px + (step % 2 - 0.5), py - tall * size / 2.4), (px + size, py), (px, py + size)], [color] * 2)
+        frames.append(c)
+    save("ghost_fire", frames, burn=dict(frames=[0, 3], speed=9))
+
+
+def rage():
+    """A ring of flames on the ground around the hero, so the far ones are drawn first."""
+    frames = []
+    for step in range(4):
+        c = Canvas(48, 48)
+        u, v = (c.x - 24) / 21, (c.y - 29) / 13
+        far = np.hypot(u, v)
+        c.fill((far < 1.05) & (far > 0.66), (150, 30, 24), 90)
+        c.fill((far < 0.95) & (far > 0.76), (220, 74, 28), 160)
+        places = sorted((around(number * 360 / 16 + 6) + (number,) for number in range(16)), key=lambda it: it[1])
+        for x, y, number in places:
+            px, py = 24 + x * 18, 29 + y * 11
+            beat = (number + step) % 4
+            tall = [6, 9, 11.4, 8][beat] * (1 + y * 0.12)
+            lean = [-1.2, 0, 1.4, 0.4][(beat + number) % 4]
+            for size, color in [(1, (168, 34, 30)), (0.68, (238, 96, 30)), (0.36, (255, 196, 70))]:
+                c.poly([(px - 3.4 * size, py), (px - 1.8 * size, py - tall * size * 0.45), (px + lean, py - tall * size),
+                        (px + 2.2 * size, py - tall * size * 0.4), (px + 3.4 * size, py), (px, py + 2.4 * size)], [color] * 2)
+            if beat == 2:
+                c.dot(px + lean, py - tall - 3, (255, 160, 60))
+        frames.append(c)
+    save("rage", frames, burn=dict(frames=[0, 3], speed=10))
+
+
+def soul_lantern():
+    frames = []
+    wood, iron = ramp(0x6A5878), ramp(0x8A84A8)
+    for step in range(3):
+        c = Canvas(24, 36)
+        # A crooked post with an arm that the lantern hangs from
+        c.limb(6, 33.4, 8, 22, 1.8, 1.5, wood)
+        c.limb(8, 22, 5.4, 13, 1.5, 1.3, wood)
+        c.limb(5.4, 13, 8, 4.4, 1.3, 1.2, wood)
+        c.limb(8, 4.4, 15, 3, 1.2, 0.9, wood)
+        c.limb(3.4, 33.6, 10, 33.4, 1.4, 1.4, wood)
+        c.line(15, 3, 15, 8, iron[3])
+        c.poly([(10.6, 12), (19.4, 12), (18.4, 22), (11.6, 22)], ramp(0x1E6E58), 0.05)
+        c.poly([(9.6, 12.4), (15, 7), (20.4, 12.4)], iron, 0.02)
+        c.limb(11.6, 22.4, 18.4, 22.4, 1.1, 1.1, iron)
+        # The soul: a little face that rises and sinks
+        y = 16.4 + [0, -0.8, 0][step]
+        c.blob(15, y, 2.8, 3, SOUL_GREEN, light=0.2)
+        c.poly([(13, y + 1), (15 + step - 1, y + 5.6), (17, y + 1)], SOUL_GREEN, 0.1)
+        c.dots([(14, y), (16, y)], (16, 60, 50))
+        for x in (11, 19):
+            c.line(x, 13, x - (0.6 if x > 15 else -0.6), 21, iron[2])
+        c.outline().glow((110, 255, 170), 3 + step % 2, 100)
+        frames.append(c)
+    frames.append(frames[0].white())
+    for c in frames:
+        c.shadow(9, 34, 7, 1.6)
+    save("soul_lantern", frames, walk=dict(frames=[0, 2], speed=6), hit=dict(frames=[3, 3], speed=1))
+
+
+SOUL_GREEN = ramp(0x70F0A8)
+
+
 def pickups():
     frames = []
     for color, size in [(0x4FA0E8, 0), (0x58C860, 1), (0xE05058, 2), (0xE0A8FF, 3)]:
@@ -328,6 +426,7 @@ def draw():
     flying()
     pickups()
     lanterns()
+    dead_realm()
     for name, size in [("flake", 1.6), ("firefly", 1.0), ("mote", 1.2)]:
         c = Canvas(8, 8)
         c.blob(4, 4, size, size, [(255, 255, 255)] * 2)

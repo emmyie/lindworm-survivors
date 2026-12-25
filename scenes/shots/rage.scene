@@ -1,0 +1,10 @@
+lindworm-scene 1
+
+object ff758236 Flames of rage
+  place
+  sprite
+    order -740
+    picture rage.png
+    size 3.6 3.6
+  animation
+    frames burn

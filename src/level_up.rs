@@ -2,10 +2,11 @@
 
 use lindworm::prelude::*;
 
+use crate::hero::Hero;
 use crate::items::{CHARMS, Item, WEAPONS};
 use crate::menu::Does;
 use crate::ui::{self, Pen};
-use crate::{World, arsenal, hero, layers, menu, stage};
+use crate::{World, arsenal, hero, layers, menu, relics, stage};
 
 /// The top of the scene `menus/level_up`.
 #[derive(Component)]
@@ -21,9 +22,16 @@ const FRAME: i32 = layers::MENU + 10;
 /// Chosen when nothing is left to learn.
 const GOLD: i32 = 25;
 const HEALTH: i32 = 30;
-/// Numbers of the two cards that are no items.
+/// What the two without a highest level add each time: percent of damage, and health.
+pub const STRENGTH: i32 = 3;
+pub const VIGOR: i32 = 5;
+/// Numbers of the cards that are no items.
 pub const TAKES_GOLD: i32 = 100;
 pub const TAKES_FOOD: i32 = 101;
+/// These two fill up the choice when few items are left. They have no highest level, so that
+/// a new level is always worth something.
+pub const TAKES_STRENGTH: i32 = 102;
+pub const TAKES_VIGOR: i32 = 103;
 
 /// Opens the choice when there is enough experience.
 pub fn check(world: &mut World) {
@@ -37,6 +45,8 @@ pub fn check(world: &mut World) {
     hero.xp -= needed;
     hero.level += 1;
     let level = hero.level;
+    let apple = arsenal::level(world, Item::IdunsApple);
+    hero::heal(world, Fx::int(6 * apple));
     world.log.write(format!("Level {level}"));
     world.sounds.play(Sound { volume: fx!(0.6), ..Sound::of("level_up.wav") });
     let menu = ui::open(world, "menus/level_up");
@@ -55,8 +65,15 @@ fn deal(world: &mut World, menu: EntityId) {
     old.into_iter().for_each(|id| world.objects.remove(id));
     let items = choose(world);
     let mut cards: Vec<i32> = items.iter().map(|item| item.frame()).collect();
-    if cards.is_empty() {
-        cards = vec![TAKES_GOLD, TAKES_FOOD];
+    if cards.len() < 3 {
+        cards.extend([TAKES_STRENGTH, TAKES_VIGOR]);
+    }
+    if items.is_empty() {
+        cards.push(TAKES_GOLD);
+        let is_kissed = |(_, hero): (EntityId, &Hero)| relics::has(hero, relics::HELS_KISS);
+        if !world.hero.iter().any(is_kissed) {
+            cards.push(TAKES_FOOD);
+        }
     }
     let count = cards.len() as i32;
     for (card, number) in cards.into_iter().zip(0..) {
@@ -98,39 +115,69 @@ fn choose(world: &mut World) -> Vec<Item> {
 }
 
 fn show(world: &mut World, menu: EntityId, at: Vec2, card: i32, item: Option<Item>) -> EntityId {
-    let row = ui::panel(world, menu, (at, vec2!(25, 3.1)), ui::PANEL, FRAME);
-    world.row.set(row, menu::Row::new(Does::TakeCard, card));
-    let pen = Pen { size: fx!(0.625), color: ui::TEXT, side: -1, order: FRAME + 2 };
-    let small = Pen { size: fx!(0.46875), ..pen };
-    let left = fx!(-9);
-    let at = |y: Fx| Vec2::new(left, y);
+    let row = menu::Row::new(Does::TakeCard, card);
     let Some(item) = item else {
         let (picture, name, about) = match card {
-            TAKES_GOLD => ("coin.png", "Gold", format!("{GOLD} gold for the shop.")),
-            _ => ("food.png", "Supper", format!("Heals {HEALTH} health.")),
+            TAKES_GOLD => (("coin.png", 0), "Gold", format!("{GOLD} gold for the shop.")),
+            TAKES_FOOD => (("food.png", 0), "Supper", format!("Heals {HEALTH} health.")),
+            TAKES_STRENGTH => {
+                let about = format!("Damage +{STRENGTH} percent, as often as you like.");
+                (("gifts.png", 0), "Old Strength", about)
+            }
+            _ => {
+                let about = format!("Health +{VIGOR}, as often as you like.");
+                (("gifts.png", 1), "Old Vigor", about)
+            }
         };
-        ui::icon(world, row, (vec2!(-10.9, 0), vec2!(2, 2)), (picture, 0), FRAME + 2);
-        ui::text(world, row, at(fx!(0.6)), pen, name);
-        ui::text(world, row, at(fx!(-0.4)), small, &about);
+        let row = self::card(world, menu, at, row, Card { picture, name });
+        line(world, row, 0, ui::TEXT, &about);
         return row;
     };
-    let icon = ("items.png", item.frame());
-    ui::icon(world, row, (vec2!(-10.9, 0), vec2!(2.5, 2.5)), icon, FRAME + 2);
-    ui::text(world, row, at(fx!(0.85)), pen, item.name());
+    let picture = ("items.png", item.frame());
+    let row = self::card(world, menu, at, row, Card { picture, name: item.name() });
     let level = arsenal::level(world, item) + 1;
     let (words, color) = match level {
         1 => ("New".to_owned(), ui::GOLD),
         _ if level == item.most() => ("Full".to_owned(), ui::GOLD),
         _ => (format!("Level {level}"), ui::GOOD),
     };
-    let tag = Pen { color, side: 1, ..small };
+    let tag = Pen { size: fx!(0.46875), color, side: 1, order: FRAME + 2 };
     ui::text(world, row, vec2!(12, 0.85), tag, &words);
-    ui::text(world, row, at(fx!(-0.15)), small, &item.gain(level));
+    line(world, row, 0, ui::TEXT, &item.gain(level));
     if let Some(hint) = hint(world, item) {
-        let faint = Pen { color: ui::FAINT, size: fx!(0.46875), ..pen };
-        ui::text(world, row, at(fx!(-0.95)), faint, &hint);
+        line(world, row, 1, ui::FAINT, &hint);
     }
     row
+}
+
+/// What a card shows at its left and its top.
+pub struct Card {
+    /// A picture, and its frame.
+    pub picture: (&'static str, i32),
+    pub name: &'static str,
+}
+
+/// Adds a wide card to a menu, without its lines.
+pub fn card(
+    world: &mut World,
+    menu: EntityId,
+    at: Vec2,
+    row: menu::Row,
+    Card { picture, name }: Card,
+) -> EntityId {
+    let id = ui::panel(world, menu, (at, vec2!(25, 3.1)), ui::PANEL, FRAME);
+    world.row.set(id, row);
+    ui::icon(world, id, (vec2!(-10.9, 0), vec2!(2.5, 2.5)), picture, FRAME + 2);
+    let pen = Pen { size: fx!(0.625), color: ui::TEXT, side: -1, order: FRAME + 2 };
+    ui::text(world, id, vec2!(-9, 0.85), pen, name);
+    id
+}
+
+/// Writes a line below the name of a card. `number` is 0 or 1.
+pub fn line(world: &mut World, card: EntityId, number: i32, color: Color, words: &str) {
+    let pen = Pen { size: fx!(0.46875), color, side: -1, order: FRAME + 2 };
+    let y = fx!(-0.15) - fx!(0.8) * Fx::int(number);
+    ui::text(world, card, Vec2::new(fx!(-9), y), pen, words);
 }
 
 /// How the item helps with an evolution.
@@ -148,11 +195,22 @@ fn hint(world: &World, item: Item) -> Option<String> {
 pub fn take(world: &mut World, card: i32) {
     match card {
         TAKES_GOLD => {
-            if let Some(hero) = hero::find(world) {
-                world.hero[hero].gold += Fx::int(GOLD);
+            hero::earn(world, GOLD);
+        }
+        TAKES_FOOD => {
+            hero::eat(world, HEALTH);
+        }
+        TAKES_STRENGTH | TAKES_VIGOR => {
+            if let Some(id) = hero::find(world) {
+                let hero = &mut world.hero[id];
+                if card == TAKES_STRENGTH {
+                    hero.strength += 1
+                } else {
+                    hero.vigor += 1
+                }
+                hero::heal(world, Fx::int(if card == TAKES_VIGOR { VIGOR } else { 0 }));
             }
         }
-        TAKES_FOOD => hero::heal(world, Fx::int(HEALTH)),
         _ => {
             let item = WEAPONS.iter().chain(&CHARMS).find(|item| item.frame() == card);
             if let Some(item) = item {

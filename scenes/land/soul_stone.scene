@@ -1,0 +1,10 @@
+lindworm-scene 1
+
+object 426be11a Soul stone
+  place
+  sprite
+    picture soul_stone.png
+    size 2.5 3.75
+  solid
+    at 0 -1.255
+    radius 0.85

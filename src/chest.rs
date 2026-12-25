@@ -46,8 +46,8 @@ pub fn open(world: &mut World) {
         items.push(item);
     }
     // One that has nothing to teach has more gold.
-    let gold = GOLD * if items.is_empty() { 3 } else { 1 };
-    world.hero[hero].gold += Fx::int(gold);
+    let gold = hero::earn(world, GOLD * if items.is_empty() { 3 } else { 1 });
+    world.hero[hero].relics_due += 1;
     let has_evolved = items.first().is_some_and(|item| item.is_evolved());
     world.sounds.play(if has_evolved { "evolve.wav" } else { "chest.wav" });
     let menu = ui::open(world, "menus/chest");

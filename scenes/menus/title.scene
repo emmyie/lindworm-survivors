@@ -17,7 +17,7 @@ object 0879bccf Play
   from parts/button
   in 11763590
   place
-    position 13 -0.6
+    position 13 -0.2
   row
     does Play
     label Play
@@ -26,16 +26,25 @@ object 75d48463 Upgrades
   from parts/button
   in 11763590
   place
-    position 13 -2.4
+    position 13 -1.85
   row
     does Shop
     label Upgrades
+
+object ed975245 Deeds
+  from parts/button
+  in 11763590
+  place
+    position 13 -3.5
+  row
+    does Deeds
+    label Deeds
 
 object c0859aeb Book of items
   from parts/button
   in 11763590
   place
-    position 13 -4.2
+    position 13 -5.15
   row
     does Book
     label Book of items
@@ -44,7 +53,7 @@ object da15e28c Settings
   from parts/button
   in 11763590
   place
-    position 13 -6
+    position 13 -6.8
   row
     does Settings
     label Settings
@@ -53,7 +62,7 @@ object abba590e Quit
   from parts/button
   in 11763590
   place
-    position 13 -7.8
+    position 13 -8.45
   row
     does Quit
     label Quit

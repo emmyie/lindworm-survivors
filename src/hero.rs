@@ -4,7 +4,7 @@ use lindworm::prelude::*;
 
 use crate::items::Item;
 use crate::stats::Stats;
-use crate::{World, effects, game, gifts, layers, prop, settings, stage, stats};
+use crate::{World, effects, game, gifts, layers, prop, relics, settings, stage, stats};
 
 /// Everyone who can be played. Their scenes hold their numbers.
 pub static HEROES: [Person; 6] = [
@@ -105,9 +105,14 @@ pub struct Hero {
     pub growth: Fx,
     #[hidden]
     pub health: Fx,
-    /// Taken from the stats in every tick, because every hit asks for it.
+    /// These three are taken from the stats in every tick, because every hit asks for them.
     #[hidden]
     pub luck: Fx,
+    /// How likely a hit is a lucky one, and how much more it hurts.
+    #[hidden]
+    pub lucky_part: Fx,
+    #[hidden]
+    pub lucky_times: Fx,
     #[hidden]
     pub looks_left: bool,
     #[hidden]
@@ -132,6 +137,35 @@ pub struct Hero {
     /// The levels of what was bought in the shop.
     #[hidden]
     pub gifts: Vec<i32>,
+    /// The numbers of the relics that were chosen, and how many choices are still to come.
+    #[hidden]
+    pub relics: Vec<i32>,
+    #[hidden]
+    pub relics_due: i32,
+    /// How often the player took more damage and more health, when few items were left.
+    #[hidden]
+    pub strength: i32,
+    #[hidden]
+    pub vigor: i32,
+    /// How full the bar of rage is, from 0 to 1.
+    #[hidden]
+    pub rage: Fx,
+    /// Runs as long as a rage does.
+    #[hidden]
+    pub raging: Timer,
+    #[hidden]
+    pub rage_lasts: Fx,
+    /// Runs until the bar gets emptier.
+    #[hidden]
+    pub calm: Timer,
+    /// How often there was a rage.
+    #[hidden]
+    pub rages: i32,
+    #[hidden]
+    pub flames: Option<EntityId>,
+    /// Ticks since something hurt the hero.
+    #[hidden]
+    pub unhurt: i32,
 }
 
 /// How large the hero is for mobs.
@@ -163,6 +197,26 @@ pub fn most_health(world: &World) -> i32 {
     find(world).map_or(0, |id| stats::of(world, id).health)
 }
 
+/// Something to eat. Returns whether it helped.
+pub fn eat(world: &mut World, health: i32) -> bool {
+    let has = |relic: usize| world.hero.iter().any(|(_, hero)| relics::has(hero, relic));
+    if has(relics::HELS_KISS) {
+        return false;
+    }
+    let part = if has(relics::FROST_HEART) { 2 } else { 1 };
+    heal(world, Fx::ratio(health, part));
+    true
+}
+
+/// Adds gold, and more of it with greed, a relic or a harder tier. Returns how much it was.
+pub fn earn(world: &mut World, gold: i32) -> i32 {
+    let Some(id) = find(world) else { return 0 };
+    let gold = Fx::int(gold) * stats::of(world, id).greed;
+    let hero = &mut world.hero[id];
+    hero.gold = (hero.gold + gold).min(fx!(30000));
+    gold.floor()
+}
+
 pub fn heal(world: &mut World, health: Fx) {
     let most = Fx::int(most_health(world));
     for (_, hero) in world.hero.iter_mut() {
@@ -179,7 +233,9 @@ pub fn walk(world: &mut World) {
     position = stage::keep_inside(world, position, RADIUS);
     world.place[id].position = position;
     let hero = &mut world.hero[id];
-    hero.luck = stats.luck;
+    (hero.luck, hero.lucky_part, hero.lucky_times) =
+        (stats.luck, stats.lucky_part, stats.lucky_times);
+    hero.unhurt += 1;
     if way.x != Fx::ZERO {
         hero.looks_left = way.x < Fx::ZERO;
     }
@@ -212,6 +268,7 @@ pub fn hurt(world: &mut World, damage: i32) {
     let hero = &mut world.hero[id];
     hero.safe.start(fx!(0.16));
     hero.flash.start(fx!(0.12));
+    hero.unhurt = 0;
     hero.health -= Fx::int((damage - armor).max(1));
     let is_over = hero.health <= Fx::ZERO;
     world.sounds.play(Sound { volume: fx!(0.7), vary: fx!(0.08), ..Sound::of("hurt.wav") });
@@ -240,6 +297,9 @@ fn fall(world: &mut World, id: EntityId) {
     world.shake_camera(fx!(0.6) * settings::shake(world));
     stage::lose(world);
     game::keep(world);
+    if let Some(flames) = world.hero[id].flames {
+        world.objects.remove(flames);
+    }
     world.objects.remove(id);
 }
 

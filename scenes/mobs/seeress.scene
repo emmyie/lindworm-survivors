@@ -1,0 +1,20 @@
+lindworm-scene 1
+
+object d4fce7d4 Dead seeress
+  place
+  sprite
+    picture seeress.png
+    size 2.0 2.125
+  animation
+    frames walk
+  mob
+    damage 9
+    every 4
+    health 38
+    radius 0.48
+    shoots bolts/soul_bolt
+    smoke 9fd8b8
+    speed 2.4
+    ways Shoot
+    weight 1.2
+    xp 4

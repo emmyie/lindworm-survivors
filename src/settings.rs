@@ -3,8 +3,8 @@
 
 use lindworm::prelude::*;
 
-use crate::World;
 use crate::menu::Does;
+use crate::{World, deeds};
 
 /// Rows of pixels. With 0, the picture is as sharp as the window.
 const RESOLUTIONS: [i32; 5] = [0, 720, 900, 1080, 1440];
@@ -100,6 +100,7 @@ pub fn words(world: &World, does: Does) -> String {
         }
         Does::Vsync => switch(settings.vsync),
         Does::DamageNumbers => switch(shows_numbers(world)),
+        Does::Deeds => format!("{} of {}", deeds::count_done(world), deeds::DEEDS.len()),
         Does::KeysToWalk => "{move}".to_owned(),
         Does::KeyToPause => "{pause}".to_owned(),
         Does::Reroll => {

@@ -1,0 +1,8 @@
+lindworm-scene 1
+
+object c2399c2a Ghost lilies
+  place
+  sprite
+    order -700
+    picture ghost_lilies.png
+    size 1.75 1.375

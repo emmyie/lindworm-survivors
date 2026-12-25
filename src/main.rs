@@ -10,8 +10,10 @@ mod bolt;
 mod boss;
 mod bots;
 mod chest;
+mod deeds;
 mod effects;
 mod game;
+mod geyser;
 mod gifts;
 mod grid;
 mod hero;
@@ -23,6 +25,8 @@ mod menu;
 mod mob;
 mod pickup;
 mod prop;
+mod rage;
+mod relics;
 mod results;
 mod save;
 mod screens;
@@ -66,6 +70,8 @@ lindworm::project! {
         stone: shot::Stone,
         bird: shot::Bird,
         aura: shot::Aura,
+        geysers: geyser::Geysers,
+        geyser: geyser::Geyser,
         pickup: pickup::Pickup,
         fading: effects::Fading,
         hud: hud::Hud,
@@ -107,8 +113,12 @@ lindworm::project! {
         shot::hunt,
         mob::bite,
         bolt::fly,
+        geyser::update,
         pickup::update,
+        rage::update,
         level_up::check,
+        relics::check,
+        deeds::update,
         pickup::show,
         prop::show,
         mob::show,

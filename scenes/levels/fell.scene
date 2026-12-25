@@ -4,7 +4,7 @@ object 0ec90f65 Worm's Fell
   stage
     boss bosses/worm_head
     damage 1.1
-    growth 0.46
+    growth 0.56
     health 0.85
     music fell.ogg
     wage 25

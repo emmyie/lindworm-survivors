@@ -10,7 +10,7 @@ object 49abd869 The Barrow King
   mob
     damage 20
     flies true
-    health 7500
+    health 11000
     leaves Nothing
     radius 1.4
     smoke 7fc9a0
